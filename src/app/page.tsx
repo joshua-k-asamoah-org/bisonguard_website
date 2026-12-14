@@ -1,18 +1,20 @@
-import Hero from "@/components/home/hero";
-import { HomeAreas, HomeCollaborate, HomeFaq, HomeIntro, HomePartners, HomeProducts, HomeProject, HomeWhy } from "@/components/home/sections";
+import HeroVideo from "@/components/home/hero-video";
+import { HomeFaq, HomePartners, HomeProject } from "@/components/home/sections";
+import { HomeAbout, HomeApproach, HomeClients, HomeCta, HomePlatforms, HomeServices } from "@/components/home/v3";
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <HomeIntro />
-      <HomeAreas />
-      <HomeProducts />
-      <HomeWhy />
+      <HeroVideo />
+      <HomeAbout />
+      <HomeServices />
+      <HomeApproach />
+      <HomePlatforms />
       <HomeProject />
+      <HomeClients />
       <HomePartners />
       <HomeFaq />
-      <HomeCollaborate />
+      <HomeCta />
     </>
   );
 }
