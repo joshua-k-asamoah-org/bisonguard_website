@@ -145,7 +145,8 @@ export default function Hero() {
       ref={ref}
       aria-roledescription="carousel"
       aria-label="What we build"
-      className="relative isolate -mt-[4.5rem] h-[100svh] min-h-[38rem] touch-pan-y overflow-clip bg-deep lg:max-h-[60rem]"
+      data-hero-dark
+      className="theme-dark relative isolate -mt-[4.5rem] h-[100svh] min-h-[38rem] touch-pan-y overflow-clip bg-deep lg:max-h-[60rem]"
       onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
       onPointerLeave={() => setHover(false)}
       onPanEnd={onPanEnd}

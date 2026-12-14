@@ -8,7 +8,7 @@ import { CookieSettingsLink } from "@/components/cookie-consent";
 export default function SiteFooter() {
   const columns = nav.filter((n) => n.panel);
   return (
-    <footer className="border-t border-white/10 bg-deep text-white">
+    <footer className="theme-dark border-t border-white/10 bg-deep text-white">
 
       <div className="wrap pt-16 lg:pt-24">
         <div className="grid gap-14 lg:grid-cols-12">

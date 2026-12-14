@@ -96,7 +96,7 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative isolate -mt-[4.5rem] flex min-h-[34rem] flex-col justify-end overflow-clip bg-deep pt-36 pb-14 sm:pb-16 lg:min-h-[40rem] lg:pb-20">
+    <section data-hero-dark className="theme-dark relative isolate -mt-[4.5rem] flex min-h-[34rem] flex-col justify-end overflow-clip bg-deep pt-36 pb-14 sm:pb-16 lg:min-h-[40rem] lg:pb-20">
       <ScanReveal className="absolute inset-0 -z-10">
         <Image src={image.src} alt={image.alt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: image.position }} />
       </ScanReveal>

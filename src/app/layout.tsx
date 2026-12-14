@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-icon.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#12151b" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <SiteHeader />
-        <main id="main" className="pt-[4.5rem]">
+        <main id="main" className="theme-light bg-bg pt-[4.5rem]">
           {children}
         </main>
         <SiteFooter />

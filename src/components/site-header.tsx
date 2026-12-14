@@ -24,6 +24,12 @@ export default function SiteHeader() {
   const triggerRefs = useRef<Record<string, HTMLElement | null>>({});
   const scrollAtOpen = useRef(0);
   const [scrolled, setScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(true);
+
+  // Pages that open on a dark photo hero get a transparent header on top of it.
+  useEffect(() => {
+    setOverHero(!!document.querySelector("[data-hero-dark]"));
+  }, [pathname]);
 
   // Transparent over the top of the page, frosted glass once it scrolls.
   useEffect(() => {
@@ -133,9 +139,9 @@ export default function SiteHeader() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300",
-          scrolled || open || mobileOpen
-            ? "border-white/[0.08] bg-deep"
-            : "border-transparent bg-transparent",
+          scrolled || open || mobileOpen || !overHero
+            ? "theme-light border-line bg-bg/95 backdrop-blur-md"
+            : "theme-dark border-transparent bg-transparent",
         )}
         onPointerLeave={hoverLeave}
         onPointerEnter={hoverStay}

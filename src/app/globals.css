@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
 /*
- * InfiniCity Labs — slate navy with a pale steel-blue accent, square corners,
- * thin rules and large Instrument Sans headings. Light sections
- * (.theme-light) redefine the same tokens on a paper ground.
+ * InfiniCity Labs — a white site in white shades, with the redesign's dark
+ * blue (#12151b) for type, the photo hero, header-over-hero and footer, and
+ * a dark neon orange for actions. The @theme values below are the dark set;
+ * <main> carries .theme-light, so pages are light unless a block opts into
+ * .theme-dark (the hero) or sits outside main (the footer).
  */
 @theme {
   --color-deep: #0d1015;
@@ -15,9 +17,10 @@
   --color-fg-2: #b9c1cd;
   --color-fg-3: #8d9aad;
 
-  --color-primary: #c2d3ed;
-  --color-primary-strong: #e0e9f6;
+  --color-primary: #f25c05;
+  --color-primary-strong: #ff7a2e;
   --color-primary-ink: #12151b;
+  --color-primary-text: #ff7a2e;
   --color-accent: oklch(0.82 0.15 78);
   --color-danger: oklch(0.7 0.19 25);
 
@@ -49,8 +52,8 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5.5rem;
-    color-scheme: dark;
-    background: var(--color-bg);
+    color-scheme: light;
+    background: #ffffff;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -58,7 +61,7 @@
     }
   }
   body {
-    background: var(--color-bg);
+    background: #ffffff;
     color: var(--color-fg);
     font-family: var(--font-sans);
     font-size: 1rem;
@@ -163,27 +166,50 @@
 
   /* Light sections: the same tokens, redrawn for a white ground */
   .theme-light {
-    --color-deep: #e4e7ec;
-    --color-bg: #eef0f4;
-    --color-surface: #f7f8fa;
-    --color-surface-2: #e4e7ec;
-    --color-line: #d3d8e0;
-    --color-fg: #202631;
-    --color-fg-2: #455164;
-    --color-fg-3: #5f6c80;
-    --color-primary: #3d5475;
-    --color-primary-strong: #2c3f5a;
-    --color-primary-ink: #ffffff;
+    --color-deep: #eef1f5;
+    --color-bg: #ffffff;
+    --color-surface: #f6f8fa;
+    --color-surface-2: #eceff4;
+    --color-line: #dfe3ea;
+    --color-fg: #12151b;
+    --color-fg-2: #3f4857;
+    --color-fg-3: #5d6879;
+    --color-primary: #f25c05;
+    --color-primary-strong: #d94f02;
+    --color-primary-ink: #12151b;
+    --color-primary-text: #c2410c;
     color-scheme: light;
-    background: var(--color-bg);
     color: var(--color-fg);
   }
   .theme-light .eyebrow {
     color: var(--color-fg-3);
   }
+  /* Alternate band: a second white shade so long pages have rhythm */
   .theme-soft {
-    --color-bg: #ffffff;
-    --color-surface: #f4f5f8;
+    --color-bg: #f6f8fa;
+    --color-surface: #ffffff;
+  }
+  /* The redesign's dark blue set, for the photo hero and other dark blocks */
+  .theme-dark {
+    --color-deep: #0d1015;
+    --color-bg: #12151b;
+    --color-surface: #1a1e25;
+    --color-surface-2: #242a34;
+    --color-line: #2c323c;
+    --color-fg: #f2f4f7;
+    --color-fg-2: #b9c1cd;
+    --color-fg-3: #8d9aad;
+    --color-primary-text: #ff7a2e;
+    color-scheme: dark;
+    color: var(--color-fg);
+  }
+  /* Orange as text needs a deeper tone on white to stay legible */
+  .theme-light .text-primary,
+  .theme-light.text-primary {
+    color: var(--color-primary-text);
+  }
+  .theme-dark .text-primary {
+    color: var(--color-primary-text);
   }
 
   /* Buttons */
