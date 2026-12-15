@@ -117,7 +117,6 @@ export default function Hero() {
                 See our platforms
               </Link>
             </div>
-            <p className="mt-8 text-sm text-white/70">Spun out of the SMART Lab at North Dakota State University</p>
           </motion.div>
         </div>
       </motion.div>
