@@ -2,11 +2,78 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Logo } from "@/components/logo";
-import { nav, type NavItem, type NavPanel } from "@/content/nav";
-import { apps } from "@/content/apps";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { nav as siteNav, type NavItem, type NavPanel } from "@/content/nav";
 import { cn } from "@/lib/utils";
+
+/** Header labels and order. Dropdown contents come unchanged from content/nav. */
+const HEADER_ITEMS: { id: string; label: string }[] = [
+  { id: "solutions", label: "Services" },
+  { id: "products", label: "Platforms" },
+  { id: "research", label: "Research" },
+  { id: "company", label: "About" },
+];
+/** Services: the four lines of work, linked to the closest solution page. */
+const servicesLinks = [
+  {
+    label: "Roadway data collection and engineering services",
+    href: "/solutions/road-asset-inventory",
+    description: "Road assets and pavement condition, recorded from routine drives",
+  },
+  {
+    label: "Traffic data collection",
+    href: "/solutions/traffic-studies",
+    description: "Counts, turning movements and headways from intersection video",
+  },
+  {
+    label: "Traffic intelligence assessment and analysis",
+    href: "/solutions",
+    description: "Study results turned into engineering reports and recommendations",
+  },
+  {
+    label: "Traffic management solutions",
+    href: "/solutions/traffic-operations",
+    description: "Live camera monitoring, recordings and incident response",
+  },
+];
+
+const nav: NavItem[] = HEADER_ITEMS.flatMap(({ id, label }): NavItem[] => {
+  const item = siteNav.find((n) => n.id === id);
+  if (!item) return [];
+  if (id === "solutions" && item.panel) {
+    return [{ ...item, label, panel: { ...item.panel, groups: [{ links: servicesLinks }] } }];
+  }
+  if (id === "products" && item.panel) {
+    // Platforms: no status badges, and BisonGuard is left out.
+    const groups = item.panel.groups.map((g) => ({
+      ...g,
+      links: g.links.filter((l) => l.label !== "BisonGuard").map((l) => ({ ...l, status: undefined })),
+    }));
+    return [{ ...item, label, panel: { ...item.panel, groups } }];
+  }
+  return [{ ...item, label }];
+});
+
+/** The original InfiniCity Labs wordmark (teal bars, light text), sized for the bar. */
+function HeaderLogo() {
+  return (
+    <Image
+      src="/logo-wordmark.png"
+      alt="InfiniCity Labs"
+      width={1108}
+      height={330}
+      priority
+      sizes="81px"
+      className="h-[22px] w-auto sm:h-6"
+    />
+  );
+}
+
+const SIGN_IN_URL = "https://app.infinicitylabs.org";
+const DEMO_HREF = "/contact";
+const demoButton =
+  "inline-flex min-h-11 items-center justify-center bg-[#CC4410] px-5 text-[0.9375rem] font-semibold text-white transition-colors duration-200 hover:bg-[#b03a0b] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none";
 
 const OPEN_DELAY = 80;
 const CLOSE_GRACE = 200;
@@ -25,9 +92,9 @@ export default function SiteHeader() {
   const scrollAtOpen = useRef(0);
   const [scrolled, setScrolled] = useState(false);
 
-  // Transparent over the top of the page, frosted glass once it scrolls.
+  // Transparent over the top of the page, solid dark blue once it scrolls.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -122,6 +189,10 @@ export default function SiteHeader() {
 
   const isActive = (item: NavItem) => pathname === item.href || pathname.startsWith(item.href + "/");
 
+  // Transparent over the hero; solid dark blue once scrolled or while a panel is open.
+  const solid = scrolled || !!open || mobileOpen;
+  const linkTone = (on: boolean) => (on ? "text-white" : "text-white/80 hover:text-white");
+
   return (
     <>
       <a
@@ -132,10 +203,8 @@ export default function SiteHeader() {
       </a>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300",
-          scrolled || open || mobileOpen
-            ? "border-white/[0.08] bg-deep"
-            : "border-transparent bg-transparent",
+          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-200 motion-reduce:transition-none",
+          solid ? "border-white/[0.08] bg-[#12151c]" : "border-transparent bg-transparent",
         )}
         onPointerLeave={hoverLeave}
         onPointerEnter={hoverStay}
@@ -147,8 +216,8 @@ export default function SiteHeader() {
         }}
       >
         <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
-          <Link href="/" aria-label="InfiniCity Labs — home" className="shrink-0 py-2" onPointerEnter={hoverLeave}>
-            <Logo />
+          <Link href="/" aria-label="InfiniCity Labs home" className="shrink-0 py-2" onPointerEnter={hoverLeave}>
+            <HeaderLogo />
           </Link>
 
           {/* Desktop navigation */}
@@ -182,7 +251,7 @@ export default function SiteHeader() {
                         onKeyDown={(e) => onTriggerKey(item, e)}
                         className={cn(
                           "relative flex cursor-pointer items-center gap-1.5 px-3.5 text-[0.875rem] font-medium transition-colors xl:px-4",
-                          open === item.id || isActive(item) ? "text-fg" : "text-fg-2 hover:text-fg",
+                          linkTone(open === item.id || isActive(item)),
                         )}
                       >
                         {item.label}
@@ -190,7 +259,7 @@ export default function SiteHeader() {
                         <span
                           aria-hidden
                           className={cn(
-                            "absolute inset-x-3.5 bottom-0 h-[2px] origin-left rounded-full bg-primary transition-transform duration-300 xl:inset-x-4",
+                            "absolute inset-x-3.5 bottom-0 h-[2px] origin-left rounded-full bg-[#FF5F1F] transition-transform duration-300 xl:inset-x-4",
                             open === item.id || isActive(item) ? "scale-x-100" : "scale-x-0",
                           )}
                         />
@@ -208,14 +277,14 @@ export default function SiteHeader() {
                       aria-current={isActive(item) ? "page" : undefined}
                       className={cn(
                         "relative flex items-center px-3.5 text-[0.875rem] font-medium transition-colors xl:px-4",
-                        isActive(item) ? "text-fg" : "text-fg-2 hover:text-fg",
+                        linkTone(isActive(item)),
                       )}
                     >
                       {item.label}
                       <span
                         aria-hidden
                         className={cn(
-                          "absolute inset-x-3.5 bottom-0 h-[2px] rounded-full bg-primary xl:inset-x-4",
+                          "absolute inset-x-3.5 bottom-0 h-[2px] rounded-full bg-[#FF5F1F] xl:inset-x-4",
                           isActive(item) ? "block" : "hidden",
                         )}
                       />
@@ -227,28 +296,32 @@ export default function SiteHeader() {
           </nav>
 
           <div className="hidden items-center gap-2 lg:flex">
-            <SignInMenu
-              open={open === "signin"}
-              onToggle={() => setOpen((cur) => (cur === "signin" ? null : "signin"))}
-              onClose={() => setOpen(null)}
+            <a
+              href={SIGN_IN_URL}
               onPointerEnter={hoverLeave}
-            />
-            <Link href="/contact" className="btn btn-primary ml-2 min-h-11" onPointerEnter={hoverLeave}>
-              Contact us
+              className={cn("flex min-h-11 items-center px-3 whitespace-nowrap text-[0.875rem] font-medium transition-colors", linkTone(false))}
+            >
+              Sign in
+            </a>
+            <Link href={DEMO_HREF} className={cn(demoButton, "ml-2 whitespace-nowrap")} onPointerEnter={hoverLeave}>
+              Request a demo
             </Link>
           </div>
 
           {/* Mobile controls */}
           <div className="flex items-center gap-2 lg:hidden">
-            <Link href="/contact" className="btn btn-primary min-h-11 px-4 text-sm">
-              Contact
+            <Link href={DEMO_HREF} className={cn(demoButton, "hidden px-3.5 text-sm whitespace-nowrap sm:inline-flex")}>
+              Request a demo
             </Link>
             <button
               type="button"
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               onClick={() => setMobileOpen(true)}
-              className="btn btn-secondary min-h-11 px-4 text-sm"
+              className={cn(
+                "flex min-h-11 cursor-pointer items-center border px-4 text-sm font-medium active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50",
+                "border-white/40 text-white",
+              )}
             >
               Menu
             </button>
@@ -257,7 +330,7 @@ export default function SiteHeader() {
       </header>
 
       {/* Scrim under an open panel */}
-      {open && open !== "signin" && (
+      {open && (
         <div
           aria-hidden
           className="anim-panel fixed inset-x-0 top-[4.5rem] bottom-0 z-40 hidden bg-deep/55 lg:block"
@@ -354,100 +427,6 @@ function MegaPanel({
 }
 
 /* ------------------------------------------------------------------------ */
-/* Sign-in menu                                                              */
-/* ------------------------------------------------------------------------ */
-
-function SignInMenu({
-  open,
-  onToggle,
-  onClose,
-  onPointerEnter,
-}: {
-  open: boolean;
-  onToggle: () => void;
-  onClose: () => void;
-  onPointerEnter: (e: React.PointerEvent) => void;
-}) {
-  const id = useId();
-  const btn = useRef<HTMLButtonElement>(null);
-  const focusFirst = useRef(false);
-  useEffect(() => {
-    if (open && focusFirst.current) document.getElementById(id)?.querySelector<HTMLElement>("a")?.focus();
-    focusFirst.current = false;
-  }, [open, id]);
-  return (
-    <div
-      className="relative"
-      onBlur={(e) => {
-        if (open && !e.currentTarget.contains(e.relatedTarget as Node)) onClose();
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Escape" && open) {
-          e.stopPropagation();
-          onClose();
-          btn.current?.focus();
-        }
-      }}
-    >
-      <button
-        ref={btn}
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={onToggle}
-        onPointerEnter={onPointerEnter}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowDown") {
-            e.preventDefault();
-            focusFirst.current = true;
-            if (open) document.getElementById(id)?.querySelector<HTMLElement>("a")?.focus();
-            else onToggle();
-          }
-        }}
-        className="flex min-h-11 cursor-pointer items-center gap-1.5 px-3 text-[0.875rem] font-medium text-fg-2 transition-colors hover:text-fg"
-      >
-        Sign in
-        <Chevron open={open} />
-      </button>
-      {open && (
-        <div
-          id={id}
-          className="anim-panel absolute top-[calc(100%+0.75rem)] right-0 w-72 border border-line bg-surface p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)]"
-        >
-          <p className="label px-3 pt-2 pb-3 text-fg-3">Sign in to</p>
-          <ul>
-            {apps.map((app) => (
-              <li key={app.key}>
-                {app.url ? (
-                  <a
-                    href={app.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={onClose}
-                    className="group flex items-center justify-between rounded-lg px-3 py-2.5 text-[0.9375rem] font-semibold text-fg hover:bg-white/[0.06] focus-visible:bg-white/[0.06]"
-                  >
-                    {app.name}
-                    <span aria-hidden className="text-fg-3 group-hover:text-primary">
-                      ↗
-                    </span>
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                ) : (
-                  <span className="flex items-center justify-between px-3 py-2.5 text-[0.9375rem] font-semibold text-fg-3">
-                    {app.name}
-                    <span className="text-xs font-normal">{app.note}</span>
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------------ */
 /* Mobile menu                                                               */
 /* ------------------------------------------------------------------------ */
 
@@ -506,8 +485,8 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
       className="anim-panel fixed inset-0 z-[60] flex flex-col bg-bg lg:hidden"
     >
       <div className="wrap flex h-[4.5rem] shrink-0 items-center justify-between border-b border-line">
-        <Link href="/" onClick={onClose} aria-label="InfiniCity Labs — home">
-          <Logo />
+        <Link href="/" onClick={onClose} aria-label="InfiniCity Labs home">
+          <HeaderLogo />
         </Link>
         <button type="button" onClick={onClose} className="btn btn-secondary min-h-11 px-4 text-sm">
           Close
@@ -564,46 +543,16 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             </li>
           ))}
           <li className="border-b border-line">
-            <button
-              type="button"
-              aria-expanded={section === "signin"}
-              aria-controls="m-signin"
-              onClick={() => setSection((s) => (s === "signin" ? null : "signin"))}
-              className="flex min-h-14 w-full cursor-pointer items-center justify-between text-left text-[1.25rem] font-semibold font-display"
-            >
+            <a href={SIGN_IN_URL} className="flex min-h-14 items-center text-[1.25rem] font-semibold font-display">
               Sign in
-              <Chevron open={section === "signin"} />
-            </button>
-            {section === "signin" && (
-              <ul id="m-signin" className="pb-4">
-                {apps.map((app) => (
-                  <li key={app.key}>
-                    {app.url ? (
-                      <a
-                        href={app.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex min-h-12 items-center justify-between font-semibold"
-                      >
-                        {app.name} <span aria-hidden>↗</span>
-                        <span className="sr-only">(opens in a new tab)</span>
-                      </a>
-                    ) : (
-                      <span className="flex min-h-12 items-center justify-between text-fg-3">
-                        {app.name} <span className="text-sm">{app.note}</span>
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
+            </a>
           </li>
         </ul>
       </nav>
 
       <div className="wrap shrink-0 border-t border-line py-4">
-        <Link href="/contact" onClick={onClose} className="btn btn-primary w-full">
-          Contact us
+        <Link href={DEMO_HREF} onClick={onClose} className={cn(demoButton, "w-full")}>
+          Request a demo
         </Link>
       </div>
     </div>
