@@ -51,7 +51,7 @@ export function TurnflowPage() {
                 <p className="eyebrow">Turnflow · Video → movement → insight</p>
               </Reveal>
               <Reveal delay={0.05}>
-                <h1 id="tf-title" className="mt-5 font-serif text-[2.75rem] leading-[1.05] font-medium tracking-[-0.01em] text-fg sm:text-[4rem] lg:text-[5rem]">
+                <h1 id="tf-title" className="mt-5 font-serif text-[2.375rem] leading-[1.1] font-bold tracking-[-0.01em] text-fg sm:text-[3.25rem] lg:text-[4.25rem]">
                   Every movement tells a story
                 </h1>
               </Reveal>
