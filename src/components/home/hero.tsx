@@ -14,18 +14,21 @@ type Slide = {
   title: string;
   text: string;
   image: { src: string; alt: string; position: string; flip?: boolean };
+  /** Where the slow zoom drifts to, in percent of the frame (x, y) */
+  drift: [number, number];
   /** How much to darken the photo for legible white text (0 to 1) */
   shade: number;
   actions: { label: string; href: string }[];
 };
 
 const SLIDE_MS = 7000;
-const FADE_S = 1.2;
+const FADE_S = 1.6;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const slides: Slide[] = [
   {
     key: "company",
+    drift: [-1.5, -1],
     shade: 0.35,
     tab: "Overview",
     tagline: "What we do",
@@ -40,6 +43,7 @@ const slides: Slide[] = [
   },
   {
     key: "adams",
+    drift: [1.5, -1],
     shade: 0.55,
     tab: "AdAMS",
     tagline: "Asset management",
@@ -54,6 +58,7 @@ const slides: Slide[] = [
   },
   {
     key: "tmc",
+    drift: [-1, 1],
     shade: 0.62,
     tab: "TMC",
     tagline: "Traffic cameras",
@@ -68,6 +73,7 @@ const slides: Slide[] = [
   },
   {
     key: "turnflow",
+    drift: [1, 1],
     shade: 0.6,
     tab: "Turnflow",
     tagline: "Movement counts",
@@ -82,6 +88,7 @@ const slides: Slide[] = [
   },
   {
     key: "roadlogger",
+    drift: [-1.5, 1],
     shade: 0.62,
     tab: "RoadLogger",
     tagline: "Field inspections",
@@ -150,26 +157,25 @@ export default function Hero() {
       onPointerLeave={() => setHover(false)}
       onPanEnd={onPanEnd}
     >
-      {/* Photos crossfade; the active one zooms out very slowly while it is on screen */}
+      {/* Photos crossfade slowly; each one zooms in and drifts a little while it is on screen */}
       <motion.div className="absolute inset-0" style={reduce ? undefined : { y: photoY }}>
         {slides.map((s, i) => {
           const active = i === index;
           const behind = i === prev;
           return (
-            <motion.div
+            <div
               key={s.key}
               aria-hidden={!active}
-              className="absolute inset-0"
-              style={{ zIndex: active ? 2 : behind ? 1 : 0 }}
-              initial={false}
-              animate={{ opacity: active || behind ? 1 : 0 }}
-              transition={{ duration: active && !reduce && prev >= 0 ? FADE_S : 0, ease: "easeInOut" }}
+              className="absolute inset-0 transition-opacity ease-in-out motion-reduce:transition-none"
+              style={{
+                opacity: active || behind ? 1 : 0,
+                zIndex: active ? 2 : behind ? 1 : 0,
+                transitionDuration: prev >= 0 ? `${FADE_S * 1000}ms` : "0ms",
+              }}
             >
-              <motion.div
-                className="absolute inset-0"
-                initial={false}
-                animate={{ scale: active ? 1 : 1.08 }}
-                transition={active && !reduce ? { duration: SLIDE_MS / 1000 + FADE_S, ease: "linear" } : { duration: 0 }}
+              <div
+                className={cn("absolute inset-0", (active || behind) && "hero-kb", hidden && "hero-kb-paused")}
+                style={{ "--dx": `${s.drift[0]}%`, "--dy": `${s.drift[1]}%` } as React.CSSProperties}
               >
                 <Image
                   src={s.image.src}
@@ -181,8 +187,8 @@ export default function Hero() {
                   className={cn("object-cover select-none", s.image.flip && "-scale-x-100")}
                   style={{ objectPosition: s.image.position }}
                 />
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           );
         })}
       </motion.div>
@@ -303,7 +309,17 @@ export default function Hero() {
         </div>
       </motion.div>
 
-      <style>{`@keyframes hero-fill { from { transform: scaleX(0) } to { transform: scaleX(1) } }`}</style>
+      <style>{`
+        @keyframes hero-fill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+        @media (prefers-reduced-motion: no-preference) {
+          .hero-kb { animation: hero-kb ${SLIDE_MS + FADE_S * 1000}ms linear both; will-change: transform; }
+          .hero-kb-paused { animation-play-state: paused; }
+        }
+        @keyframes hero-kb {
+          from { transform: scale(1) translate(0, 0); }
+          to { transform: scale(1.08) translate(var(--dx), var(--dy)); }
+        }
+      `}</style>
     </motion.section>
   );
 }
