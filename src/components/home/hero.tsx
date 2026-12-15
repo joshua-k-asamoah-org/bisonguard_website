@@ -37,7 +37,7 @@ export default function Hero() {
     <section
       ref={ref}
       aria-labelledby="hero-title"
-      className="relative isolate -mt-[4.5rem] flex min-h-[35rem] overflow-clip bg-deep md:min-h-[max(35rem,72svh)]"
+      className="relative isolate -mt-[4.5rem] flex min-h-[37.5rem] overflow-clip bg-deep md:min-h-[max(37.5rem,80svh)]"
     >
       {/* The photo zooms in and drifts very slowly */}
       <motion.div className="absolute inset-0" style={reduce ? undefined : { y: photoY }}>
@@ -69,7 +69,7 @@ export default function Hero() {
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.15, ease: EASE } }}
           >
-            <p className="eyebrow">InfiniCity Labs</p>
+            <p className="text-[0.9375rem] font-medium text-white/75">Transportation engineering, powered by data</p>
             <h1
               id="hero-title"
               className="mt-6 font-serif text-[2.625rem] leading-[1.06] font-medium tracking-[-0.015em] text-white sm:text-[4rem] lg:text-[5rem]"
@@ -81,7 +81,10 @@ export default function Hero() {
               infrastructure that is safer, more efficient and ready for the future.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <Link href="/contact" className="btn btn-light">
+              <Link
+                href="/contact"
+                className="inline-flex min-h-11 items-center justify-center bg-white px-5 text-[0.9375rem] font-semibold text-[#12151c] transition-colors duration-200 hover:bg-[#f1f2f4] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+              >
                 Talk to us
               </Link>
               <Link href="/products" className="text-link text-white">
