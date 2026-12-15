@@ -156,7 +156,7 @@ export function RoadLoggerPage() {
         <div className="wrap">
           <Heading eyebrow="Road operation centre" id="ops-title" title="Every open case on one map" lead="Supervisors see each case where it is, coloured by severity, beside an action queue of what needs attention first." />
           <Reveal delay={0.1} className="mt-12 lg:mt-16">
-            <div className="relative aspect-[1706/344] min-h-56 overflow-clip border border-line">
+            <div className="relative aspect-[1706/344] min-h-56 w-full overflow-clip border border-line">
               <Image src={`${M}/ops-map.webp`} alt="The RoadLogger map of open defect cases in Fargo, North Dakota, with the action queue beside it" fill sizes="(min-width: 1344px) 1248px, 100vw" className="object-cover object-left" />
             </div>
           </Reveal>
