@@ -14,7 +14,14 @@ const image = {
   src: "/media/hero/turnflow.webp",
   alt: "A signalised intersection with crosswalks, trees and a curving multi-lane road, seen from directly above",
   position: "50% 50%",
+  /** Natural size, so overlays can be placed in the photo's own pixels */
+  width: 1920,
+  height: 1279,
 };
+
+/** One vehicle in the photo (the blue car heading west on the right-hand road), in image pixels. */
+const tracked = { x: 1465, y: 561, w: 50, h: 38 };
+const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -41,22 +48,42 @@ export default function Hero() {
     >
       {/* The photo zooms in and drifts very slowly */}
       <motion.div className="absolute inset-0" style={reduce ? undefined : { y: photoY }}>
-        <div className={cn("absolute inset-0 hero-kb", hidden && "hero-kb-paused")}>
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            priority
-            sizes="100vw"
-            draggable={false}
-            className="object-cover select-none"
-            style={{ objectPosition: image.position }}
-          />
+        <div className={cn("absolute inset-0 hero-kb [container-type:size]", hidden && "hero-kb-paused")}>
+          {/* Sized like object-cover, so the outline below stays on the same car at every viewport and zoom */}
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+            style={{
+              width: `max(100cqw, calc(100cqh * ${image.width / image.height}))`,
+              aspectRatio: `${image.width} / ${image.height}`,
+            }}
+          >
+            <Image src={image.src} alt={image.alt} fill priority sizes="100vw" draggable={false} className="object-cover select-none" />
+            <span
+              aria-hidden
+              className="hero-track absolute hidden rounded-[2px] border border-white/35 opacity-0 md:block"
+              style={{
+                left: pct(tracked.x, image.width),
+                top: pct(tracked.y, image.height),
+                width: pct(tracked.w, image.width),
+                height: pct(tracked.h, image.height),
+              }}
+            />
+          </div>
         </div>
       </motion.div>
 
-      {/* Even shade for legible white text */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-[4] bg-black/55" />
+      {/* Shade: navy under the copy, fading out toward the right; a soft fade at the bottom */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[4] hidden md:block"
+        style={{
+          background: [
+            "linear-gradient(to top, rgb(18 21 28 / 0.55) 0%, rgb(18 21 28 / 0) 35%)",
+            "linear-gradient(to right, rgb(18 21 28 / 0.8) 0%, rgb(18 21 28 / 0.72) 34%, rgb(18 21 28 / 0.15) 67%, rgb(18 21 28 / 0.1) 100%)",
+          ].join(", "),
+        }}
+      />
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-[4] bg-[#12151c]/70 md:hidden" />
 
       {/* Copy */}
       <motion.div
@@ -76,9 +103,8 @@ export default function Hero() {
             >
               Building Tomorrow’s Intelligent Infrastructure
             </h1>
-            <p className="mt-5 max-w-[40rem] text-[1.0625rem] leading-relaxed text-white/85 sm:text-lg">
-              We combine artificial intelligence, data and engineering to help communities plan, build and manage
-              infrastructure that is safer, more efficient and ready for the future.
+            <p className="mt-5 max-w-[36rem] text-[1.0625rem] leading-relaxed text-white/90 sm:text-lg">
+              AI, data and engineering that help communities plan, build and manage safer, more efficient infrastructure.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
               <Link
@@ -88,9 +114,10 @@ export default function Hero() {
                 Talk to us
               </Link>
               <Link href="/products" className="text-link text-white">
-                Explore products
+                See our platforms
               </Link>
             </div>
+            <p className="mt-8 text-sm text-white/70">Spun out of the SMART Lab at North Dakota State University</p>
           </motion.div>
         </div>
       </motion.div>
@@ -98,7 +125,13 @@ export default function Hero() {
       <style>{`
         @media (prefers-reduced-motion: no-preference) {
           .hero-kb { animation: hero-kb ${ZOOM_MS}ms ease-in-out infinite alternate both; will-change: transform; }
-          .hero-kb-paused { animation-play-state: paused; }
+          .hero-kb-paused, .hero-kb-paused .hero-track { animation-play-state: paused; }
+          .hero-track { animation: hero-track 8s ease-in-out infinite; }
+        }
+        @keyframes hero-track {
+          0%, 20% { opacity: 0; }
+          35%, 70% { opacity: 1; }
+          85%, 100% { opacity: 0; }
         }
         @keyframes hero-kb {
           from { transform: scale(1) translate(0, 0); }
