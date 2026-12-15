@@ -72,7 +72,7 @@ export default function Hero() {
             <p className="text-[0.9375rem] font-medium text-white/75">Transportation engineering, powered by data</p>
             <h1
               id="hero-title"
-              className="mt-6 font-serif text-[2.625rem] leading-[1.06] font-medium tracking-[-0.015em] text-white sm:text-[4rem] lg:text-[5rem]"
+              className="mt-6 font-serif text-[2.25rem] leading-[1.12] font-bold tracking-[-0.01em] text-white sm:text-[3.5rem] lg:text-[4.25rem]"
             >
               Building Tomorrow’s Intelligent Infrastructure
             </h1>

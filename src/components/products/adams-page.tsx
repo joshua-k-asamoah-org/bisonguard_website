@@ -56,7 +56,7 @@ export function AdamsPage() {
                 <p className="eyebrow">AdAMS · Advanced Asset Management System</p>
               </Reveal>
               <Reveal delay={0.05}>
-                <h1 id="adams-title" className="mt-5 font-serif text-[2.75rem] leading-[1.05] font-medium tracking-[-0.01em] text-fg sm:text-[4rem] lg:text-[5.25rem]">
+                <h1 id="adams-title" className="mt-5 font-serif text-[2.375rem] leading-[1.1] font-bold tracking-[-0.01em] text-fg sm:text-[3.25rem] lg:text-[4.25rem]">
                   Drive the network once. Map every asset and defect.
                 </h1>
               </Reveal>
