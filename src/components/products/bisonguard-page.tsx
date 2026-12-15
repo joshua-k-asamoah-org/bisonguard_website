@@ -64,7 +64,7 @@ export function BisonGuardPage() {
               </p>
             </Reveal>
             <Reveal delay={0.05}>
-              <h1 id="bg-title" className="mt-5 max-w-[14ch] font-display text-[2.75rem] leading-[0.98] font-semibold tracking-[-0.04em] text-white sm:text-[4rem] lg:text-[5.5rem]">
+              <h1 id="bg-title" className="mt-5 max-w-[14ch] font-serif text-[2.75rem] leading-[1.05] font-medium tracking-[-0.01em] text-white sm:text-[4rem] lg:text-[5.5rem]">
                 Protect the herd with real-time intelligence
               </h1>
             </Reveal>

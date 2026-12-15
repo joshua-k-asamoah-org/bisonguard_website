@@ -54,7 +54,7 @@ export function TmcPage() {
                 <p className="eyebrow">TMC · Traffic management centre</p>
               </Reveal>
               <Reveal delay={0.05}>
-                <h1 id="tmc-title" className="mt-5 font-display text-[2.75rem] leading-[0.98] font-semibold tracking-[-0.04em] text-fg sm:text-[4rem] lg:text-[4.5rem]">
+                <h1 id="tmc-title" className="mt-5 font-serif text-[2.75rem] leading-[1.05] font-medium tracking-[-0.01em] text-fg sm:text-[4rem] lg:text-[4.5rem]">
                   Every camera, live on one screen
                 </h1>
               </Reveal>
