@@ -173,7 +173,7 @@ export default function HeroVideo() {
           <div className="wrap pb-8 sm:pb-12 lg:pb-14">
             <h1
               id="hero-title"
-              className="max-w-[13ch] font-display text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.04em] [overflow-wrap:break-word] text-fg sm:max-w-none sm:text-[3.75rem] lg:text-[4.75rem] xl:text-[5.25rem]"
+              className="font-display text-[2.125rem] min-[400px]:text-[2.375rem] leading-[1.02] font-semibold tracking-[-0.04em] [overflow-wrap:break-word] text-fg sm:max-w-none sm:text-[3.75rem] lg:text-[4.75rem] xl:text-[5.25rem]"
             >
               {LINES.map((line, i) => (
                 <span key={line} className="block overflow-clip pb-[0.06em]">
