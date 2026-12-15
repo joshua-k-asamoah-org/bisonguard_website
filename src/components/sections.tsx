@@ -115,7 +115,7 @@ export function PageHero({
           as="h1"
           text={title}
           delay={0.35}
-          className="mt-5 max-w-[20ch] font-display text-[2.375rem] leading-[1.06] font-semibold tracking-[-0.03em] text-white sm:text-[3.25rem] lg:text-[4rem]"
+          className="mt-5 max-w-[20ch] font-serif text-[2.375rem] leading-[1.08] font-medium tracking-[-0.01em] text-white sm:text-[3.25rem] lg:text-[4rem]"
         />
         {lead && (
           <Reveal delay={0.7} className="mt-6 max-w-[40rem] text-[1.0625rem] leading-relaxed text-white/80 sm:text-lg">

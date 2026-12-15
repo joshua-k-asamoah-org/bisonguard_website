@@ -57,7 +57,7 @@ export function RoadLoggerPage() {
               <p className="eyebrow">RoadLogger · Field inspections</p>
             </Reveal>
             <Reveal delay={0.05}>
-              <h1 id="rl-title" className="mt-5 max-w-[14ch] font-display text-[2.75rem] leading-[0.98] font-semibold tracking-[-0.04em] text-white sm:text-[4rem] lg:text-[5.5rem]">
+              <h1 id="rl-title" className="mt-5 max-w-[14ch] font-serif text-[2.75rem] leading-[1.05] font-medium tracking-[-0.01em] text-white sm:text-[4rem] lg:text-[5.5rem]">
                 Log it at the roadside. Follow it to the repair.
               </h1>
             </Reveal>
