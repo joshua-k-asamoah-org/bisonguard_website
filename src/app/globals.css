@@ -1,3 +1,7 @@
+/* Hallmark · v2.0.0 · redesign (hero) · theme: custom · idea: "each service tab puts that service's own output on screen" · vibe: "survey footage, engineering plain, orange for action" · paper: DESIGN.md white #ffffff, ink #12151b · accent: #f25c05 (DESIGN.md) · faces: Schibsted Grotesk, Instrument Sans, Geist Mono (DESIGN.md) · hero: full-bleed product output switched by four service tabs, headline lower left, light tab panel at the foot · posture: Banner · axes: light/grotesk-heavy/warm · signature: the Turnflow count and the AdAMS sign detection running behind the headline · job: request a proposal */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V3 · weakest: V, the layout is fixed by the approved brief; the variety is in the stage, which changes with each tab */
+/* Hallmark · dismissed 26a · the hero inherits the site-wide :focus-visible ring in globals.css base layer, 2px orange, 3.3:1 on the white tab panel */
+/* Hallmark · answered 26b · the hero has no disabled controls; :active comes from the shared .btn rule */
 @import "tailwindcss";
 
 /*
@@ -49,6 +53,10 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5.5rem;
@@ -455,4 +463,70 @@
 }
 .lane-dash-on {
   background-image: linear-gradient(90deg, var(--color-primary) 0 55%, transparent 55% 100%);
+}
+
+/* Home hero (site-v3): the stage shows each service's own output */
+.hero-v3-layer {
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out-quart);
+}
+.hero-v3-layer[data-active] {
+  opacity: 1;
+}
+.hero-v3-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos-sm);
+}
+@media (min-width: 768px) {
+  .hero-v3-media {
+    object-position: var(--pos);
+  }
+}
+/* A slow push-in on stills, restarted with each tab; paused with the rest */
+.hero-v3-layer[data-active] .hero-v3-push {
+  animation: hero-v3-push 9s linear both;
+}
+.hero-v3[data-still] .hero-v3-push {
+  animation-play-state: paused;
+}
+@keyframes hero-v3-push {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+/* Shade the lower left, where the words are; leave the upper right clear */
+.hero-v3-shade {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-deep) 80%, transparent) 0, transparent 10rem),
+    linear-gradient(0deg, color-mix(in srgb, var(--color-deep) 88%, transparent) 0%, color-mix(in srgb, var(--color-deep) 45%, transparent) 38%, transparent 68%),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-deep) 55%, transparent) 0%, transparent 62%);
+}
+.hero-v3-progress {
+  transform: scaleX(0);
+  animation-name: hero-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  animation-play-state: paused;
+}
+.hero-v3-progress[data-run] {
+  animation-play-state: running;
+}
+.hero-v3[data-still] .hero-v3-progress {
+  animation: none;
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-v3-layer {
+    transition: none;
+  }
+  .hero-v3-push {
+    animation: none !important;
+  }
 }
