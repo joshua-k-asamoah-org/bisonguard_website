@@ -76,8 +76,8 @@ export const services: Service[] = [
   },
   {
     slug: "transportation-intelligence",
-    short: "Transportation intelligence",
-    title: "Transportation intelligence assessment and analysis",
+    short: "Traffic intelligence",
+    title: "Traffic intelligence assessment and analysis",
     summary: "Pavement, asset, traffic and safety data combined into decisions on risk and investment.",
     body: "Our analysts combine pavement, asset, traffic and safety data to assess network performance, identify risk and prioritize investment. Findings are delivered in reports and dashboards that decision makers and stakeholders can use directly.",
     groups: [
