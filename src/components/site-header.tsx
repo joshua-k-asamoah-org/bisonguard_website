@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { Logo } from "@/components/logo";
 import { nav as siteNav, type NavItem, type NavPanel } from "@/content/nav";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +14,7 @@ const HEADER_ITEMS: { id: string; label: string }[] = [
   { id: "research", label: "Research" },
   { id: "company", label: "About" },
 ];
-/** Services: the four lines of work, linked to the closest solution page. */
+/** Services: the four lines of work, linked to the closest solution page, in two titled groups. */
 const servicesLinks = [
   {
     label: "Roadway data collection and engineering services",
@@ -42,7 +42,15 @@ const nav: NavItem[] = HEADER_ITEMS.flatMap(({ id, label }): NavItem[] => {
   const item = siteNav.find((n) => n.id === id);
   if (!item) return [];
   if (id === "solutions" && item.panel) {
-    return [{ ...item, label, panel: { ...item.panel, groups: [{ links: servicesLinks }] } }];
+    const services: NavPanel = {
+      intro: "Start from the problem. Each service covers the method and the deliverables.",
+      all: { label: "All services", href: "/solutions" },
+      groups: [
+        { heading: "Roads and assets", links: servicesLinks.slice(0, 1) },
+        { heading: "Traffic", links: servicesLinks.slice(1) },
+      ],
+    };
+    return [{ ...item, label, panel: services }];
   }
   if (id === "products" && item.panel) {
     // Platforms: no status badges, and BisonGuard is left out.
@@ -54,21 +62,6 @@ const nav: NavItem[] = HEADER_ITEMS.flatMap(({ id, label }): NavItem[] => {
   }
   return [{ ...item, label }];
 });
-
-/** The original InfiniCity Labs wordmark (teal bars, light text), sized for the bar. */
-function HeaderLogo() {
-  return (
-    <Image
-      src="/logo-wordmark.png"
-      alt="InfiniCity Labs"
-      width={1108}
-      height={330}
-      priority
-      sizes="81px"
-      className="h-[22px] w-auto sm:h-6"
-    />
-  );
-}
 
 const SIGN_IN_URL = "https://app.infinicitylabs.org";
 const DEMO_HREF = "/contact";
@@ -217,7 +210,7 @@ export default function SiteHeader() {
       >
         <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
           <Link href="/" aria-label="InfiniCity Labs home" className="shrink-0 py-2" onPointerEnter={hoverLeave}>
-            <HeaderLogo />
+            <Logo />
           </Link>
 
           {/* Desktop navigation */}
@@ -394,7 +387,7 @@ function MegaPanel({
         </div>
 
         {/* Links */}
-        <div className={cn("col-span-9", multiGroup && "grid grid-cols-3 gap-x-8 gap-y-6")}>
+        <div className={cn("col-span-9", multiGroup && "grid gap-x-8 gap-y-6", multiGroup && (panel.groups.length === 2 ? "grid-cols-2" : "grid-cols-3"))}>
           {panel.groups.map((group, gi) => (
             <div key={gi}>
               {group.heading && <p className="label mb-2 text-fg-3">{group.heading}</p>}
@@ -486,7 +479,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
     >
       <div className="wrap flex h-[4.5rem] shrink-0 items-center justify-between border-b border-line">
         <Link href="/" onClick={onClose} aria-label="InfiniCity Labs home">
-          <HeaderLogo />
+          <Logo />
         </Link>
         <button type="button" onClick={onClose} className="btn btn-secondary min-h-11 px-4 text-sm">
           Close
