@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/motion";
 import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, Shot, TextLink } from "@/components/site/ui";
 import { getPlatform } from "@/content/catalog";
+import { DeskAndPhone, Desktop, real } from "@/components/site/devices";
 
 const p = getPlatform("adams");
 
@@ -59,7 +60,7 @@ export default function AdamsPage() {
           </div>
         </div>
         <div className="mx-auto mt-10 max-w-[90rem] px-3 sm:px-6 lg:mt-12">
-          <BrowserFrame {...p.image} priority sizes="(min-width: 1440px) 1400px, 100vw" />
+          <DeskAndPhone shot={real.assetsMap} phoneAt="left" priority className="mx-auto max-w-[78rem]" />
         </div>
       </section>
       {/* /HERO */}
@@ -146,21 +147,14 @@ export default function AdamsPage() {
             />
           </div>
         </div>
-        <div className="mt-20 grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-4">
-            <h3 className="font-serif text-2xl font-bold">Reviewed by a person</h3>
-            <p className="mt-4 leading-relaxed text-ink-2">
+        <div className="mt-24">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h3 className="font-serif text-2xl font-bold sm:text-3xl lg:col-span-5">Reviewed by a person</h3>
+            <p className="leading-relaxed text-ink-2 lg:col-span-6 lg:col-start-7">
               The annotation tool is where reviewers confirm what the models found. Here two signs on one post are labelled R3-7 and R8-3 before they enter the inventory.
             </p>
           </div>
-          <BrowserFrame
-            className="lg:col-span-8"
-            src="/images/real/adams-annotate-r3-7-r8-3.webp"
-            alt="The AdAMS annotation tool on a tree-lined street, with two signs on one post labelled R3-7 and R8-3"
-            width={1285}
-            height={727}
-            sizes="(min-width: 1024px) 60vw, 100vw"
-          />
+          <Desktop shot={real.annotate} light className="mt-10" />
         </div>
       </Section>
 
