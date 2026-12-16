@@ -3,7 +3,7 @@ import ContactForm from "@/components/contact-form";
 import { Accordion } from "@/components/site/motion-bits";
 import { BrowserFrame, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { platforms } from "@/content/catalog";
-import { DeskAndPhone, Desktop, real } from "@/components/site/devices";
+import { Desktop, real } from "@/components/site/devices";
 import { faqGroups } from "@/content/faqs";
 import { site } from "@/content/site";
 import { PhotoHero } from "@/components/site/photo-hero";
@@ -44,7 +44,7 @@ export default function RequestDemoPage() {
 
       <section id="book" className="scroll-mt-16 overflow-clip bg-mist pt-14 pb-20 text-ink [color-scheme:light] lg:pt-16 lg:pb-24">
         <div className="wrap grid gap-14 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <h2 className="t-h2">Book a session</h2>
             <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">
               A live session with our team, on the platform you pick.
@@ -59,17 +59,20 @@ export default function RequestDemoPage() {
               </a>
             </p>
           </div>
-          <div className="lg:col-span-7 lg:pt-16">
-            <DeskAndPhone shot={real.assetsMap} phoneAt="left" />
-            <ul className="mt-12 grid gap-x-8 gap-y-5 border-t border-rule pt-8 sm:grid-cols-2">
+          <aside aria-labelledby="covers-title" className="bg-navy p-8 text-white sm:p-10 lg:col-span-6 lg:col-start-7 lg:mt-[4.5rem]">
+            <h2 id="covers-title" className="font-serif text-[1.75rem] leading-tight font-bold">
+              What the demo covers
+            </h2>
+            <p className="mt-4 leading-relaxed text-white/80">We spend the session on the platform you pick, with the screens you would use every day.</p>
+            <dl className="mt-8 space-y-6">
               {platforms.map((p) => (
-                <li key={p.slug}>
-                  <span className="font-semibold text-ink">{p.name}</span>
-                  <span className="mt-1 block text-ink-2">{p.line}</span>
-                </li>
+                <div key={p.slug} className="border-t border-white/15 pt-5">
+                  <dt className="text-lg font-semibold">{p.name}</dt>
+                  <dd className="mt-1 leading-relaxed text-white/75">{shows[p.slug].map((t, i) => (i ? t.charAt(0).toLowerCase() + t.slice(1) : t)).join("; ")}.</dd>
+                </div>
               ))}
-            </ul>
-          </div>
+            </dl>
+          </aside>
         </div>
       </section>
 

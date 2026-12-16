@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Link from "next/link";
 import ContactForm from "@/components/contact-form";
 import { Accordion } from "@/components/site/motion-bits";
 import { H2, Section, TextLink } from "@/components/site/ui";
@@ -22,7 +22,7 @@ const helps = [
 ];
 
 const next = [
-  { title: "We read your message", text: "A person on the team reads it and replies." },
+  { title: "We read your message", text: "A person on the team reads it and replies by email." },
   { title: "We talk through your network", text: "A short call about your roads, cameras or study, and what you need to deliver." },
   { title: "We send a plan", text: "The collection method, the deliverables and a quote, or a pilot on your own footage." },
 ];
@@ -42,43 +42,65 @@ export default function ContactPage() {
         cta={{ label: "Write to us", href: "#message" }}
       />
 
-      <section id="message" className="grid scroll-mt-16 bg-white text-ink [color-scheme:light] lg:grid-cols-2">
-        <div className="order-2 bg-mist p-5 sm:p-10 lg:order-1 lg:p-14">
-          <Image
-            src="/media/asset-map-fargo.webp"
-            alt="A map of Fargo, where we are based, with the signs found on our survey routes"
-            width={1140}
-            height={818}
-            sizes="(min-width: 1024px) 560px, 100vw"
-            className="h-auto w-full border border-rule lg:sticky lg:top-24"
-          />
-        </div>
-        <div className="order-1 px-5 pt-12 pb-16 sm:px-10 lg:order-2 lg:px-14 lg:pt-14 xl:px-20">
-          <h2 className="t-h2">Send us a message</h2>
-          <p className="mt-4 max-w-[34rem] text-[1.0625rem] leading-relaxed text-ink-2">
-            A person on the team will reply.
-          </p>
-          <div className="theme-light form-light mt-8 bg-white">
-            <ContactForm />
+      <section id="message" className="scroll-mt-16 bg-white py-16 text-ink [color-scheme:light] lg:py-24">
+        <div className="wrap grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <h2 className="t-h2">Send us a message</h2>
+            <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">A person on the team reads every message and replies by email.</p>
+            <div className="theme-light form-light mt-8 bg-white">
+              <ContactForm />
+            </div>
           </div>
-          <dl className="mt-10 grid gap-6 border-t border-rule pt-8 sm:grid-cols-3">
-            <div>
-              <dt className="text-ink-3">Email</dt>
-              <dd className="mt-1 font-semibold">
-                <a href={`mailto:${site.email}`} className="underline decoration-orange decoration-2 underline-offset-4">
-                  {site.email}
+          <aside aria-labelledby="reach-title" className="flex flex-col bg-navy p-8 text-white sm:p-10 lg:col-span-5">
+            <h2 id="reach-title" className="font-serif text-[1.75rem] leading-tight font-bold">
+              Other ways to reach us
+            </h2>
+            <dl className="mt-8 space-y-6">
+              <div>
+                <dt className="text-white/65">Email</dt>
+                <dd className="mt-1 text-lg font-semibold">
+                  <a href={`mailto:${site.email}`} className="underline decoration-orange decoration-2 underline-offset-4 hover:text-white/85">
+                    {site.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-white/65">Office</dt>
+                <dd className="mt-1 text-lg font-semibold">{office.city}</dd>
+              </div>
+              <div>
+                <dt className="text-white/65">Hours</dt>
+                <dd className="mt-1 text-lg font-semibold">{office.hours}</dd>
+              </div>
+            </dl>
+
+            <h3 className="mt-10 border-t border-white/15 pt-8 font-serif text-xl font-bold">What happens next</h3>
+            <ol className="mt-5 space-y-4">
+              {next.map((n, i) => (
+                <li key={n.title} className="flex gap-4">
+                  <span className="font-serif text-xl font-bold text-orange">{i + 1}</span>
+                  <span className="leading-relaxed text-white/80">
+                    <span className="font-semibold text-white">{n.title}.</span> {n.text}
+                  </span>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-auto space-y-3 border-t border-white/15 pt-8 max-lg:mt-10">
+              <p className="text-white/80">
+                Want to see a platform?{" "}
+                <Link href="/request-a-demo" className="font-semibold text-white underline decoration-orange decoration-2 underline-offset-4">
+                  Request a demo
+                </Link>
+              </p>
+              <p className="text-white/80">
+                Already a customer?{" "}
+                <a href="https://app.infinicitylabs.org" className="font-semibold text-white underline decoration-orange decoration-2 underline-offset-4">
+                  Sign in
                 </a>
-              </dd>
+              </p>
             </div>
-            <div>
-              <dt className="text-ink-3">Office</dt>
-              <dd className="mt-1 font-semibold">{office.city}</dd>
-            </div>
-            <div>
-              <dt className="text-ink-3">Hours</dt>
-              <dd className="mt-1 font-semibold">{office.hours}</dd>
-            </div>
-          </dl>
+          </aside>
         </div>
       </section>
 
@@ -96,20 +118,7 @@ export default function ContactPage() {
         </dl>
       </Section>
 
-      <Section labelledBy="next-title">
-        <H2 id="next-title">What happens after you write</H2>
-        <ol className="mt-12 grid gap-10 md:grid-cols-3">
-          {next.map((s, i) => (
-            <li key={s.title} className="border-t-2 border-ink pt-6">
-              <span className="font-serif text-4xl font-bold text-orange">{i + 1}</span>
-              <h3 className="mt-3 text-xl font-semibold">{s.title}</h3>
-              <p className="mt-2 leading-relaxed text-ink-2">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section tone="mist" labelledBy="cfaq-title">
+      <Section labelledBy="cfaq-title">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <H2 id="cfaq-title">Before you write</H2>
