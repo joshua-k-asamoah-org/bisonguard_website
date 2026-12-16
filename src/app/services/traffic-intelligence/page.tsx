@@ -115,7 +115,6 @@ export default function TrafficIntelligencePage() {
                 width={1380}
                 height={868}
                 title="Turnflow · Count results"
-                caption="Count results like these are the starting point for a new timing plan."
                 sizes="(min-width: 1024px) 65vw, 100vw"
               />
             </Chapter>
@@ -132,7 +131,6 @@ export default function TrafficIntelligencePage() {
                 width={1719}
                 height={864}
                 title="AdAMS · Road conditions"
-                caption="Surveyed segments by condition, the input to a ranked maintenance list."
                 sizes="(min-width: 1024px) 65vw, 100vw"
               />
             </Chapter>
@@ -149,7 +147,6 @@ export default function TrafficIntelligencePage() {
                   alt="The cover of a Road Asset Analysis and Assessment Report generated in AdAMS, listing distress detection in its contents"
                   width={691}
                   height={440}
-                  caption="A report generated from an AdAMS analysis."
                   imgClassName="border border-rule"
                   sizes="(min-width: 1280px) 30vw, 100vw"
                 />

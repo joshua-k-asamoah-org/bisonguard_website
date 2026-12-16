@@ -39,7 +39,7 @@ export default function AdamsPage() {
       {/* Opening: title on navy, then the real asset map across the full width */}
       <section className="-mt-[4.5rem] bg-navy pt-[4.5rem] text-white">
         <div className="wrap pt-14 pb-12 lg:pt-20">
-          <p className="text-sm text-white/60">{p.fullName}</p>
+          <p className="text-lg text-white/75">AdAMS, the {p.fullName}</p>
           <div className="mt-4 grid gap-8 lg:grid-cols-12 lg:items-end">
             <h1 className="t-h1 max-w-[16ch] lg:col-span-7">Every sign, segment and work order on one map</h1>
             <div className="lg:col-span-5">
@@ -135,10 +135,25 @@ export default function AdamsPage() {
               width={480}
               height={374}
               imgClassName="border border-rule"
-              caption="A single sign's record."
               sizes="(min-width: 1024px) 20vw, 40vw"
             />
           </div>
+        </div>
+        <div className="mt-20 grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-4">
+            <h3 className="font-serif text-2xl font-bold">Reviewed by a person</h3>
+            <p className="mt-4 leading-relaxed text-ink-2">
+              The annotation tool is where reviewers confirm what the models found. Here two signs on one post are labelled R3-7 and R8-3 before they enter the inventory.
+            </p>
+          </div>
+          <BrowserFrame
+            className="lg:col-span-8"
+            src="/images/real/adams-annotate-r3-7-r8-3.webp"
+            alt="The AdAMS annotation tool on a tree-lined street, with two signs on one post labelled R3-7 and R8-3"
+            width={1285}
+            height={727}
+            sizes="(min-width: 1024px) 60vw, 100vw"
+          />
         </div>
       </Section>
 
@@ -175,7 +190,6 @@ export default function AdamsPage() {
               alt="A rural road from the survey vehicle with detected cracks boxed in the lane"
               width={1320}
               height={760}
-              caption="Cracks detected in a survey frame."
               sizes="(min-width: 1024px) 55vw, 100vw"
             />
           </div>

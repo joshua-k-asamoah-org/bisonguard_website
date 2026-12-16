@@ -86,7 +86,6 @@ export default function RoadLoggerPage() {
               Each time a crew passes a reported defect, the new photo is added to its case. Engineers compare visits side by side to see whether it is getting worse and
               how fast.
             </Lead>
-            <p className="mt-5 text-sm text-ink-3">Drag the slider to compare two inspection photos from one case.</p>
           </div>
           <div className="flex justify-center lg:col-span-7">
             <BeforeAfter
@@ -105,7 +104,6 @@ export default function RoadLoggerPage() {
           width={1396}
           height={873}
           title="Road Operation Center · Defect case"
-          caption="A block crack case: severity, inspection visits and how the crack has changed."
           sizes="(min-width: 1024px) 80vw, 100vw"
         />
       </Section>

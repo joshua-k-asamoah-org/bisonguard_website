@@ -62,10 +62,7 @@ export default function ServicesPage() {
                   <BrowserFrame {...s.image} title={s.short} sizes="(min-width: 1024px) 55vw, 100vw" />
                 </div>
                 <div className="lg:col-span-5">
-                  <p className="font-mono text-sm text-ink-3">
-                    0{i + 1} <span className="ml-2">{s.group}</span>
-                  </p>
-                  <h3 className="mt-3 font-serif text-[1.75rem] leading-[1.15] font-bold sm:text-[2rem]">{s.name}</h3>
+                  <h3 className="font-serif text-[1.75rem] leading-[1.15] font-bold sm:text-[2rem]">{s.name}</h3>
                   <p className="mt-5 text-[1.0625rem] leading-relaxed text-ink-2">{s.summary}</p>
                   <Ticks items={s.covers} className="mt-6" />
                   <Deliverables className="mt-7">{s.deliverables}</Deliverables>
@@ -137,7 +134,6 @@ export default function ServicesPage() {
                 className="block h-auto w-full"
               />
             </div>
-            <figcaption className="mt-3 text-sm text-white/60">A reviewer labelling a sign in AdAMS as R3-7 and R8-3.</figcaption>
           </figure>
         </div>
       </Section>

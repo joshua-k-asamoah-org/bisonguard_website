@@ -16,7 +16,7 @@ const steps = [
   {
     title: "Choose the footage",
     text: "Upload a recording, or pick a public traffic camera from the built-in directory and record the window you need.",
-    img: { src: "/media/products/turnflow/source.webp", w: 1720, h: 867, alt: "Turnflow's source step with a camera recording loaded and the project's camera totals", title: "Turnflow · Source" },
+    img: { src: "/images/real/turnflow-vehicle-counting.webp", w: 1293, h: 738, alt: "The Turnflow project dashboard with the camera directory, saved runs and the latest annotated output", title: "Turnflow · Dashboard" },
   },
   {
     title: "Draw the zones",
@@ -47,8 +47,7 @@ export default function TurnflowPage() {
       <section className="-mt-[4.5rem] bg-navy pt-[4.5rem] text-white">
         <div className="wrap grid gap-12 pt-14 pb-16 lg:grid-cols-12 lg:items-center lg:pt-20 lg:pb-24">
           <div className="lg:col-span-5">
-            <p className="text-sm text-white/60">Turnflow</p>
-            <h1 className="t-h1 mt-3 max-w-[14ch]">Turning movement counts from video</h1>
+            <h1 className="t-h1 max-w-[14ch]">Turning movement counts from video</h1>
             <p className="mt-6 text-[1.0625rem] leading-relaxed text-white/80 sm:text-lg">{p.summary}</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button href="/request-a-demo">Request a demo</Button>
