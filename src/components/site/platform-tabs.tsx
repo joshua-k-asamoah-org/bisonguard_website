@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { DeskAndPhone, Desktop, Phone, real } from "@/components/site/devices";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useId, useRef, useState } from "react";
@@ -78,9 +78,15 @@ export function PlatformTabs() {
               </div>
             </div>
             <div className="lg:col-span-8">
-              {p.image.frame === "phone" ? (
+              {p.slug === "adams" ? (
+                <DeskAndPhone shot={real.assetsMap} phoneAt="left" />
+              ) : p.slug === "turnflow" ? (
+                <div className="bg-navy p-5 sm:p-8">
+                  <Desktop shot={real.turnflow} sizes="(min-width: 1024px) 58vw, 100vw" />
+                </div>
+              ) : p.image.frame === "phone" ? (
                 <div className="flex items-center justify-center bg-mist py-10">
-                  <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} className="h-auto w-[15rem] sm:w-[17rem]" />
+                  <Phone className="w-[15rem] sm:w-[17rem]" />
                 </div>
               ) : (
                 <BrowserFrame {...p.image} sizes="(min-width: 1024px) 58vw, 100vw" />
