@@ -23,7 +23,7 @@ export default function CookiesPage() {
         <dl className="border-t border-line">
           {categories.map((c) => (
             <div key={c.name} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[10rem_1fr]">
-              <dt className="font-bold text-fg">{c.name}</dt>
+              <dt className="font-bold text-ink">{c.name}</dt>
               <dd>{c.body}</dd>
             </div>
           ))}
