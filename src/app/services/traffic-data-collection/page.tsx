@@ -1,0 +1,221 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { Reveal } from "@/components/motion";
+import { TurningMovements, fhwaClasses } from "@/components/site/figures";
+import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, PageOpening, Section, Shot, TextLink } from "@/components/site/ui";
+import { getService } from "@/content/catalog";
+
+const s = getService("traffic-data-collection");
+
+export const metadata: Metadata = {
+  title: "Traffic data collection",
+  description:
+    "Video-based turning movement counts in 15-minute intervals, FHWA vehicle classification, pedestrian and bicycle counts, speed, delay and queue studies.",
+  alternates: { canonical: s.href },
+};
+
+const movements = [
+  { code: "NB", name: "Northbound", moves: "Left, through, right" },
+  { code: "SB", name: "Southbound", moves: "Left, through, right" },
+  { code: "EB", name: "Eastbound", moves: "Left, through, right" },
+  { code: "WB", name: "Westbound", moves: "Left, through, right" },
+];
+
+const studies = [
+  {
+    title: "Pedestrian and bicycle volumes",
+    text: "People walking and cycling counted at each crosswalk and approach, in the same intervals as the vehicle counts, so you can see them side by side.",
+    use: "Crossing improvements, school routes, active transportation plans",
+  },
+  {
+    title: "Speed, travel time and delay",
+    text: "Speeds measured from the video along a corridor or through an intersection, with travel time and delay for the study periods you choose.",
+    use: "Speed management, corridor studies, before-and-after evaluations",
+  },
+  {
+    title: "Queue length",
+    text: "How far queues back up on each approach, at signalized and unsignalized intersections, through the peak periods.",
+    use: "Turn lane design, signal timing, access management",
+  },
+];
+
+export default function TrafficDataPage() {
+  return (
+    <>
+      <PageOpening
+        crumbs={[{ label: "Services", href: "/services" }]}
+        title="Traffic data collection"
+        lead="Engineering-grade traffic data for planning, design and operations. We count vehicles, pedestrians and bicycles from video at intersections and along corridors, using the cameras you already have or cameras we put up for the study. An engineer reviews every dataset before it reaches you."
+        actions={
+          <>
+            <Button href="/contact">Request a count</Button>
+            <Button href="/platforms/turnflow" kind="outline-light">
+              See Turnflow
+            </Button>
+          </>
+        }
+      />
+
+      {/* Annotated video, full width, straight under the opening */}
+      <div className="bg-navy pb-20 lg:pb-28">
+        <div className="wrap">
+          <BrowserFrame
+            src="/media/products/turnflow/camera9-annotated.webp"
+            alt="Annotated intersection video from Camera 9: each tracked vehicle boxed and labelled, with the running movement counts beside the frame"
+            width={1920}
+            height={1080}
+            tone="navy"
+            title="Turnflow · Camera 9, annotated output"
+            caption="Annotated output from an intersection count. Every vehicle is tracked through the intersection and its movement is added to the count."
+            priority
+            sizes="(min-width: 1280px) 1200px, 100vw"
+          />
+        </div>
+      </div>
+
+      <Section labelledBy="tmc-title">
+        <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6">
+            <H2 id="tmc-title">Turning movement counts</H2>
+            <Lead className="mt-5">
+              A four-leg intersection has twelve movements: left, through and right from each of the four approaches. We count every one, by approach and movement, in
+              15-minute intervals, for the periods your study needs.
+            </Lead>
+            <table className="mt-8 w-full border-collapse text-left text-[0.9375rem]">
+              <thead>
+                <tr className="border-b border-ink/30 text-sm text-ink-3">
+                  <th scope="col" className="py-2 pr-4 font-semibold">
+                    Approach
+                  </th>
+                  <th scope="col" className="py-2 font-semibold">
+                    Movements counted
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {movements.map((m) => (
+                  <tr key={m.code} className="border-b border-rule">
+                    <td className="py-3 pr-4 text-ink">
+                      <span className="mr-3 font-mono font-semibold">{m.code}</span>
+                      {m.name}
+                    </td>
+                    <td className="py-3 text-ink-2">{m.moves}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="lg:col-span-6">
+            <TurningMovements className="mx-auto max-w-md" />
+            <p className="mt-3 text-center text-sm text-ink-3">The northbound movements in full; right turns in orange.</p>
+          </div>
+        </div>
+        <BrowserFrame
+          className="mt-20"
+          src="/media/products/turnflow/movements.webp"
+          alt="The Turnflow movement table: each named movement with its from and to zones and its volume bar"
+          width={1204}
+          height={436}
+          title="Turnflow · Movement counts"
+          caption="Counts for each named movement, with the zones it runs between."
+          sizes="(min-width: 1024px) 80vw, 100vw"
+        />
+      </Section>
+
+      <Section tone="mist" labelledBy="fhwa-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <H2 id="fhwa-title">Vehicle classification by FHWA class</H2>
+            <Lead className="mt-5">
+              For corridor and pavement design work we classify each vehicle into the FHWA 13-category scheme, so trucks are reported by type rather than as one
+              total.
+            </Lead>
+          </div>
+          <ol className="grid border-t border-ink/20 sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
+            {fhwaClasses.map((c, i) => (
+              <li key={c} className="flex items-baseline gap-4 border-b border-rule py-3.5">
+                <span className="w-8 shrink-0 font-mono text-sm font-semibold text-orange-btn">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[0.9375rem] text-ink">{c}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
+      <Section labelledBy="studies-title">
+        <H2 id="studies-title">Other studies from the same video</H2>
+        <div className="mt-12 divide-y divide-rule border-y border-rule">
+          {studies.map((st) => (
+            <Reveal key={st.title}>
+              <article className="grid gap-4 py-8 lg:grid-cols-12 lg:gap-10">
+                <h3 className="font-serif text-[1.5rem] leading-tight font-bold lg:col-span-4">{st.title}</h3>
+                <p className="text-[1.0625rem] leading-relaxed text-ink-2 lg:col-span-5">{st.text}</p>
+                <p className="text-sm leading-relaxed text-ink-3 lg:col-span-3">
+                  <span className="block font-semibold text-ink">Used for</span>
+                  {st.use}
+                </p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      <Section tone="navy" labelledBy="cams-title">
+        <H2 id="cams-title">Your cameras or ours</H2>
+        <Lead tone="navy" className="mt-5">
+          Many agencies already run cameras at the intersections they want studied. We can count from those feeds directly. Where there is no camera, or the view
+          does not cover every approach, we put up temporary cameras for the study period.
+        </Lead>
+        <div className="mt-14 grid gap-10 lg:grid-cols-2">
+          <div>
+            <h3 className="text-lg font-semibold">Existing agency cameras</h3>
+            <p className="mt-2 text-white/70">Highway and intersection cameras already streaming to your operations center.</p>
+            <div className="mt-6 grid grid-cols-2 gap-2">
+              <Image src="/media/products/tmc/cam-shrewsbury.webp" alt="A highway camera view with a truck boxed by the detection model" width={661} height={326} className="h-full w-full object-cover" sizes="25vw" />
+              <Image src="/media/products/tmc/cam-141.webp" alt="A highway camera at night with headlights streaming toward the camera" width={434} height={229} className="h-full w-full object-cover" sizes="25vw" />
+            </div>
+          </div>
+          <div>
+            <h3 className="text-lg font-semibold">Temporary study cameras</h3>
+            <p className="mt-2 text-white/70">Mounted for the study window where no camera covers the intersection.</p>
+            <Image
+              src="/media/products/turnflow/camera9-source.webp"
+              alt="An intersection seen from a high camera, with the street sign and all four approaches in view"
+              width={1920}
+              height={1080}
+              className="mt-6 h-auto w-full"
+              sizes="(min-width: 1024px) 45vw, 100vw"
+            />
+          </div>
+        </div>
+      </Section>
+
+      <Section labelledBy="deliver-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5">
+            <H2 id="deliver-title">What you receive</H2>
+            <Lead className="mt-5">
+              Count summaries you can drop into a traffic study, the annotated video behind every number, and a technical memorandum explaining the method and the
+              periods covered.
+            </Lead>
+            <Deliverables className="mt-8">Count summaries, annotated video and technical memoranda.</Deliverables>
+            <TextLink href="/services/traffic-intelligence" className="mt-5">
+              Turn the counts into a safety or timing study
+            </TextLink>
+          </div>
+          <Shot
+            className="lg:col-span-7"
+            src="/media/evidence/turnflow-cam9-report.webp"
+            alt="A Turnflow traffic movement report for Camera 9: the recorded video with tracked vehicles and the confirmed passages by movement"
+            width={1919}
+            height={1005}
+            caption="The evidence view in a Turnflow report: each confirmed passage, with the video it came from."
+            sizes="(min-width: 1024px) 55vw, 100vw"
+          />
+        </div>
+      </Section>
+
+      <ClosingCta title="Planning a count?" lead="Tell us the intersections, the days and the periods. We will confirm the camera setup and send a quote." />
+    </>
+  );
+}
