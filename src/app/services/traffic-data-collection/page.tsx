@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/motion";
 import { TurningMovements, fhwaClasses } from "@/components/site/figures";
-import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, PageOpening, Section, Shot, TextLink } from "@/components/site/ui";
+import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, Section, Shot, TextLink } from "@/components/site/ui";
 import { getService } from "@/content/catalog";
 
 const s = getService("traffic-data-collection");
@@ -50,35 +51,42 @@ const faqs = [
 export default function TrafficDataPage() {
   return (
     <>
-      <PageOpening
-        crumbs={[{ label: "Services", href: "/services" }]}
-        title="Traffic data collection"
-        lead="Engineering-grade traffic data for planning, design and operations. We count vehicles, pedestrians and bicycles from video at intersections and along corridors, using the cameras you already have or cameras we put up for the study. An engineer reviews every dataset before it reaches you."
-        actions={
-          <>
-            <Button href="/contact">Request a count</Button>
-            <Button href="/platforms/turnflow" kind="outline-light">
-              See Turnflow
-            </Button>
-          </>
-        }
-      />
-
-      {/* Annotated video, full width, straight under the opening */}
-      <div className="bg-navy pb-20 lg:pb-28">
-        <div className="wrap">
-          <BrowserFrame
-            src="/media/products/turnflow/camera9-annotated.webp"
-            alt="Annotated intersection video from Camera 9: each tracked vehicle boxed and labelled, with the running movement counts beside the frame"
-            width={1920}
-            height={1080}
-            tone="navy"
-            title="Turnflow · Camera 9, annotated output"
-            priority
-            sizes="(min-width: 1280px) 1200px, 100vw"
-          />
+      {/* HERO */}
+      <section className="overflow-clip bg-mist pt-14 pb-20 text-ink [color-scheme:light] lg:pt-20 lg:pb-28">
+        <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-4 lg:pt-6">
+            <p className="text-ink-2">
+              <Link href="/services" className="underline decoration-orange decoration-2 underline-offset-4">
+                Services
+              </Link>
+            </p>
+            <h1 className="t-h1 mt-5 max-w-[12ch]">Traffic data collection</h1>
+            <p className="mt-6 text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg">
+              Turning movements in 15-minute intervals, FHWA vehicle classes, pedestrians, bicycles, speed and queues. Counted from video and checked by an engineer.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/contact">Request a count</Button>
+              <Button href="/platforms/turnflow" kind="outline-dark">
+                See Turnflow
+              </Button>
+            </div>
+          </div>
+          <div className="lg:col-span-8">
+            <div className="border border-rule bg-white shadow-frame lg:w-[64vw] lg:max-w-none">
+              <Image
+                src="/images/real/turnflow-vehicle-counting.webp"
+                alt="The Turnflow dashboard for a vehicle counting project: vehicles counted, movement passages, saved runs and the annotated output from an overhead intersection camera"
+                width={1293}
+                height={738}
+                priority
+                sizes="(min-width: 1024px) 64vw, 100vw"
+                className="block h-auto w-full"
+              />
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
+      {/* /HERO */}
 
       <Section labelledBy="tmc-title">
         <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
@@ -118,10 +126,10 @@ export default function TrafficDataPage() {
         </div>
         <BrowserFrame
           className="mt-20"
-          src="/images/real/turnflow-vehicle-counting.webp"
-          alt="The Turnflow dashboard for a vehicle counting project: vehicles counted, movement passages, saved runs and the annotated output from an overhead intersection camera"
-          width={1293}
-          height={738}
+          src="/media/products/turnflow/camera9-annotated.webp"
+          alt="Annotated intersection video from Camera 9: each tracked vehicle boxed and labelled, with the running movement counts beside the frame"
+          width={1920}
+          height={1080}
           title="Turnflow · Dashboard"
           sizes="(min-width: 1024px) 80vw, 100vw"
         />
