@@ -1,95 +1,139 @@
 import type { Metadata } from "next";
-import { StatStrip } from "@/components/blocks";
+import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/motion";
-import { CtaBand, PageHero, Photo, SectionHeading, Tag } from "@/components/sections";
-import { cn } from "@/lib/utils";
+import { Button, H2, Lead, PageOpening, Section } from "@/components/site/ui";
 
 export const metadata: Metadata = {
   title: "Research",
-  description: "Applied research by the InfiniCity Labs team in pavement analysis, traffic safety, multimodal AI and mobility.",
+  description: "Applied research by the InfiniCity Labs team in pavement analysis, traffic safety, multimodal AI and mobility, and where it goes into our platforms.",
   alternates: { canonical: "/research" },
 };
 
-const areas: { id: string; title: string; text: string; feeds: string; image: { src: string; alt: string } }[] = [
+const areas = [
   {
     id: "pavement",
     title: "Pavement analysis",
-    text: "Estimating pavement condition indices straight from images, roughness from a phone's motion sensors, and running it all at the edge.",
-    feeds: "AdAMS, RoadLogger",
-    image: { src: "/media/hero/roadlogger.webp", alt: "Cracked asphalt across a worn yellow lane marking" },
+    topics: ["Estimating pavement condition indices straight from images", "Measuring roughness from a phone's motion sensors", "Running the models on the device, at the edge"],
+    feeds: [
+      { name: "AdAMS", href: "/platforms/adams" },
+      { name: "RoadLogger", href: "/platforms/roadlogger" },
+    ],
+    img: { src: "/media/products/adams/crack-detect.webp", w: 1320, h: 760, alt: "A survey frame with cracks boxed by the detection model" },
   },
   {
     id: "traffic-safety",
     title: "Traffic safety",
-    text: "Detecting anomalies, helmet violations and distracted driving in video, and describing traffic events in plain language.",
-    feeds: "TMC",
-    image: { src: "/media/site/night-intersection.webp", alt: "A city intersection at night" },
+    topics: ["Detecting anomalies in traffic video", "Spotting helmet violations and distracted driving", "Describing traffic events in plain language"],
+    feeds: [{ name: "TMC", href: "/platforms/tmc" }],
+    img: { src: "/media/products/tmc/cam-shrewsbury.webp", w: 661, h: 326, alt: "A highway camera frame with a truck detected and labelled" },
   },
   {
     id: "multimodal",
     title: "Multimodal AI",
-    text: "Vision-language models that caption, search and reason over road and traffic video, so engineers can ask questions of their footage.",
-    feeds: "PaveXpert",
-    image: { src: "/media/hero/company.webp", alt: "A city highway interchange at night, seen from above" },
+    topics: ["Vision-language models that caption road and traffic video", "Searching footage by what happens in it", "Letting engineers ask questions of their video"],
+    feeds: [{ name: "PaveXpert in AdAMS", href: "/platforms/adams" }],
+    img: { src: "/media/products/adams/card.webp", w: 1360, h: 850, alt: "An AdAMS recording with its gyroscope data and the analyses linked to it" },
   },
   {
     id: "mobility",
     title: "Mobility",
-    text: "Traffic prediction from loop detectors, high-resolution traffic parameters from LiDAR, and datasets for scene understanding.",
-    feeds: "Turnflow, TMC",
-    image: { src: "/media/hero/turnflow.webp", alt: "A busy road intersection seen from directly above" },
+    topics: ["Traffic prediction from loop detectors", "High-resolution traffic parameters from LiDAR", "Datasets for scene understanding"],
+    feeds: [
+      { name: "Turnflow", href: "/platforms/turnflow" },
+      { name: "TMC", href: "/platforms/tmc" },
+    ],
+    img: { src: "/media/products/turnflow/camera9-annotated.webp", w: 1920, h: 1080, alt: "Tracked vehicles at an intersection in Turnflow's annotated output" },
   },
 ];
 
 export default function ResearchPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Research"
-        title="The research our products rest on"
-        accent="our products rest on"
-        lead="Our team works on pavement analysis, traffic safety, multimodal AI and mobility. What we learn in the lab goes straight into the products."
-        image={{ src: "/media/site/markings.webp", alt: "Fresh white road markings on dark asphalt", position: "50% 50%" }}
-        actions={[{ label: "Work with our researchers", href: "/contact" }]}
+      <PageOpening
+        title="The research under our platforms"
+        lead="InfiniCity Labs came out of the SMART Lab at North Dakota State University, and applied research in computer vision and transportation engineering is still how we work. These are the four areas the team works in, and where each one shows up in the software."
+        actions={
+          <Button href="/contact" kind="white">
+            Work with our researchers
+          </Button>
+        }
       />
 
-      <section className="bg-bg pt-4 pb-4">
-        <div className="wrap">
-          <StatStrip
-            stats={[
-              { value: "4", label: "research areas" },
-              { value: "4", label: "products the research feeds" },
-              { value: "2", label: "regions where it is tested on live roads" },
-            ]}
-          />
+      <Section labelledBy="areas-title">
+        <h2 id="areas-title" className="sr-only">
+          Research areas
+        </h2>
+        <div className="divide-y divide-rule border-y border-rule">
+          {areas.map((a) => (
+            <Reveal key={a.id}>
+              <article id={a.id} aria-labelledby={`${a.id}-title`} className="grid scroll-mt-24 gap-8 py-12 lg:grid-cols-12 lg:gap-10 lg:py-16">
+                <div className="lg:col-span-4">
+                  <h3 id={`${a.id}-title`} className="font-serif text-[2rem] leading-tight font-bold">
+                    {a.title}
+                  </h3>
+                  <p className="mt-4 text-sm text-ink-3">Goes into</p>
+                  <p className="mt-1 flex flex-wrap gap-x-4">
+                    {a.feeds.map((f) => (
+                      <Link key={f.name} href={f.href} className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">
+                        {f.name}
+                      </Link>
+                    ))}
+                  </p>
+                </div>
+                <ul className="space-y-3 lg:col-span-4">
+                  {a.topics.map((t) => (
+                    <li key={t} className="border-l-2 border-ink/15 pl-4 text-[1.0625rem] leading-relaxed text-ink-2">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <div className="lg:col-span-4">
+                  <Image src={a.img.src} alt={a.img.alt} width={a.img.w} height={a.img.h} className="aspect-[16/10] h-auto w-full object-cover" sizes="(min-width: 1024px) 30vw, 100vw" />
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="section theme-light">
-        <div className="wrap">
-          <SectionHeading eyebrow="Areas" title="Four areas, one aim: better decisions about roads" />
-          <div className="mt-14 space-y-6 lg:mt-20">
-            {areas.map((a, i) => {
-              return (
-                <Reveal key={a.id}>
-                  <article id={a.id} className="group grid scroll-mt-28 overflow-clip rounded-2xl border border-line bg-surface lg:grid-cols-12">
-                    <Photo image={a.image} className={cn("aspect-[16/9] lg:col-span-5 lg:aspect-auto lg:min-h-[18rem]", i % 2 === 1 && "lg:order-2")} sizes="(min-width: 1024px) 40vw, 100vw" />
-                    <div className="flex flex-col justify-center p-8 sm:p-10 lg:col-span-7">
-                      <div className="flex flex-wrap gap-2">
-                        <Tag tone="primary">Feeds {a.feeds}</Tag>
-                      </div>
-                      <h2 className="mt-5 font-display text-3xl font-semibold text-fg">{a.title}</h2>
-                      <p className="mt-3 max-w-[56ch] text-[1.0625rem] leading-relaxed text-fg-2">{a.text}</p>
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            })}
+      <Section tone="mist" labelledBy="lab-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6">
+            <H2 id="lab-title">From the lab to the road</H2>
+            <Lead className="mt-5">
+              We hold our work to accurate, verifiable data and to recommendations a client can stand behind. That is why a trained reviewer still checks what the models
+              produce before it reaches anyone.
+            </Lead>
+          </div>
+          <dl className="grid gap-6 border-t border-ink/20 pt-6 sm:grid-cols-2 lg:col-span-6">
+            <div>
+              <dt className="text-sm text-ink-3">Origin</dt>
+              <dd className="mt-1 font-semibold text-ink">SMART Lab, North Dakota State University</dd>
+            </div>
+            <div>
+              <dt className="text-sm text-ink-3">Fields</dt>
+              <dd className="mt-1 font-semibold text-ink">Computer vision and transportation engineering</dd>
+            </div>
+          </dl>
+        </div>
+      </Section>
+
+      <section aria-labelledby="collab-title" className="bg-navy py-20 text-white lg:py-24">
+        <div className="wrap grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <h2 id="collab-title" className="t-h2 max-w-[20ch]">
+              Working on a research question about roads?
+            </h2>
+            <p className="mt-5 max-w-[40rem] text-[1.0625rem] leading-relaxed text-white/75 sm:text-lg">
+              We work with universities and agencies on applied research. Tell us what you are studying and the data you have.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+            <Button href="/contact">Get in touch</Button>
           </div>
         </div>
       </section>
-
-      <CtaBand title="Working on a research question about roads?" accent="about roads?" lead="We collaborate with universities and agencies on applied research. Tell us what you are working on." />
     </>
   );
 }
