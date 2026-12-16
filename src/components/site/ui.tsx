@@ -6,6 +6,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { RiseIn, ScaleIn, StaggerList } from "@/components/site/motion-bits";
 
 export type Tone = "white" | "mist" | "navy";
 
@@ -34,7 +35,7 @@ export function Section({
 }) {
   return (
     <section id={id} aria-labelledby={labelledBy} className={cn("py-20 lg:py-28", toneClass[tone], className)}>
-      <div className={cn("wrap", inner)}>{children}</div>
+      <RiseIn className={cn("wrap", inner)}>{children}</RiseIn>
     </section>
   );
 }
@@ -133,14 +134,14 @@ export function TextLink({
 /** A list with small orange square markers. */
 export function Ticks({ items, tone = "white", className }: { items: React.ReactNode[]; tone?: Tone; className?: string }) {
   return (
-    <ul className={cn("space-y-3", className)}>
+    <StaggerList className={cn("space-y-3", className)}>
       {items.map((it, i) => (
-        <li key={i} className={cn("relative pl-6 text-[0.9375rem] leading-relaxed sm:text-base", tone === "navy" ? "text-white/80" : "text-ink-2")}>
+        <div key={i} className={cn("pl-6 text-[0.9375rem] leading-relaxed sm:text-base", tone === "navy" ? "text-white/80" : "text-ink-2")}>
           <span aria-hidden className="absolute top-[0.6em] left-0 h-1.5 w-1.5 bg-orange" />
           {it}
-        </li>
+        </div>
       ))}
-    </ul>
+    </StaggerList>
   );
 }
 
@@ -164,7 +165,6 @@ export function BrowserFrame({
   width,
   height,
   title,
-  caption,
   tone = "white",
   priority,
   className,
@@ -176,24 +176,23 @@ export function BrowserFrame({
   height: number;
   /** Text in the frame's top bar, such as the app and page name */
   title?: string;
-  caption?: React.ReactNode;
   tone?: Tone;
   priority?: boolean;
   className?: string;
   sizes?: string;
 }) {
   return (
-    <figure className={className}>
+    <figure className={className} data-title={title}>
       <div className={cn("overflow-hidden border shadow-frame", tone === "navy" ? "border-white/15 bg-navy-2" : "border-rule bg-white")}>
         <div className={cn("flex h-8 items-center gap-1.5 border-b px-3", tone === "navy" ? "border-white/10 bg-navy-3" : "border-rule bg-mist")}>
           <span aria-hidden className={cn("h-2 w-2 rounded-full", tone === "navy" ? "bg-white/25" : "bg-ink/20")} />
           <span aria-hidden className={cn("h-2 w-2 rounded-full", tone === "navy" ? "bg-white/25" : "bg-ink/20")} />
           <span aria-hidden className={cn("h-2 w-2 rounded-full", tone === "navy" ? "bg-white/25" : "bg-ink/20")} />
-          {title && <span className={cn("ml-3 truncate text-xs", tone === "navy" ? "text-white/55" : "text-ink-3")}>{title}</span>}
         </div>
-        <Image src={src} alt={alt} width={width} height={height} sizes={sizes} priority={priority} className="block h-auto w-full" />
+        <ScaleIn>
+          <Image src={src} alt={alt} width={width} height={height} sizes={sizes} priority={priority} className="block h-auto w-full" />
+        </ScaleIn>
       </div>
-      {caption && <figcaption className={cn("mt-3 text-sm leading-relaxed", tone === "navy" ? "text-white/60" : "text-ink-3")}>{caption}</figcaption>}
     </figure>
   );
 }
@@ -204,8 +203,6 @@ export function Shot({
   alt,
   width,
   height,
-  caption,
-  tone = "white",
   className,
   imgClassName,
   sizes = "(min-width: 1024px) 50vw, 100vw",
@@ -215,7 +212,6 @@ export function Shot({
   alt: string;
   width: number;
   height: number;
-  caption?: React.ReactNode;
   tone?: Tone;
   className?: string;
   imgClassName?: string;
@@ -224,8 +220,9 @@ export function Shot({
 }) {
   return (
     <figure className={className}>
-      <Image src={src} alt={alt} width={width} height={height} sizes={sizes} priority={priority} className={cn("block h-auto w-full", imgClassName)} />
-      {caption && <figcaption className={cn("mt-3 text-sm leading-relaxed", tone === "navy" ? "text-white/60" : "text-ink-3")}>{caption}</figcaption>}
+      <ScaleIn>
+        <Image src={src} alt={alt} width={width} height={height} sizes={sizes} priority={priority} className={cn("block h-auto w-full", imgClassName)} />
+      </ScaleIn>
     </figure>
   );
 }
