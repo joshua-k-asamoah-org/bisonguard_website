@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Accordion } from "@/components/site/motion-bits";
+import { productFaqs } from "@/content/faqs";
 import Image from "next/image";
 import { Reveal } from "@/components/motion";
 import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, Shot, TextLink } from "@/components/site/ui";
@@ -256,6 +258,15 @@ export default function AdamsPage() {
               Rather have us run the survey?
             </TextLink>
           </div>
+        </div>
+      </Section>
+
+      <Section tone="mist" labelledBy="pfaq-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <H2 id="pfaq-title">Questions about AdAMS</H2>
+          </div>
+          <Accordion items={productFaqs["adams"]} className="lg:col-span-8" />
         </div>
       </Section>
 

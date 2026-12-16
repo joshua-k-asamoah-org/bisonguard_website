@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
 import { Reveal } from "@/components/motion";
 import { TurningMovements, fhwaClasses } from "@/components/site/figures";
@@ -37,6 +38,13 @@ const studies = [
     text: "How far queues back up on each approach, at signalized and unsignalized intersections, through the peak periods.",
     use: "Turn lane design, signal timing, access management",
   },
+];
+
+const faqs = [
+  { q: "Can you count from our existing cameras?", a: "Yes, where the view covers the approaches you need. Otherwise we put up temporary cameras for the study period." },
+  { q: "In what intervals are counts reported?", a: "Turning movement counts are reported by approach and movement in 15-minute intervals." },
+  { q: "Which vehicle classes do you use?", a: "The FHWA 13-category classification scheme." },
+  { q: "How do we know the counts are right?", a: "Every count is tied to the video passage that produced it, and an engineer reviews each dataset before delivery. You receive the annotated video with the summaries." },
 ];
 
 export default function TrafficDataPage() {
@@ -208,6 +216,15 @@ export default function TrafficDataPage() {
             height={1005}
             sizes="(min-width: 1024px) 55vw, 100vw"
           />
+        </div>
+      </Section>
+
+      <Section tone="mist" labelledBy="sfaq-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <H2 id="sfaq-title">Questions about traffic counts</H2>
+          </div>
+          <Accordion items={faqs} className="lg:col-span-8" />
         </div>
       </Section>
 

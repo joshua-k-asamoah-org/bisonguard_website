@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
 import { Reveal } from "@/components/motion";
 import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, PageOpening, Section, TextLink, Ticks } from "@/components/site/ui";
@@ -45,6 +46,13 @@ const measures = [
   { name: "Speed", text: "Speed profile across the camera's view" },
   { name: "Occupancy", text: "How long each lane is occupied" },
   { name: "Density", text: "How many vehicles share the roadway" },
+];
+
+const faqs = [
+  { q: "Which cameras can TMC use?", a: "The intersection and corridor cameras you already operate. We connect them with your IT team." },
+  { q: "Can we record only the periods we need?", a: "Yes. Recordings run on a schedule for studies, or on demand when an operator sees an incident." },
+  { q: "What does TMC measure?", a: "Volume, speed, occupancy and density from the footage, with vehicles classified." },
+  { q: "Can our own staff run it?", a: "Yes. We can run TMC for you or train your operations team to run it themselves." },
 ];
 
 export default function TrafficManagementPage() {
@@ -165,6 +173,15 @@ export default function TrafficManagementPage() {
               Need counts without a camera network?
             </TextLink>
           </div>
+        </div>
+      </Section>
+
+      <Section labelledBy="sfaq-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <H2 id="sfaq-title">Questions about traffic management</H2>
+          </div>
+          <Accordion items={faqs} className="lg:col-span-8" />
         </div>
       </Section>
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Accordion } from "@/components/site/motion-bits";
 import { ConflictPoints } from "@/components/site/figures";
 import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, PageOpening, Section, Shot } from "@/components/site/ui";
 import { getService } from "@/content/catalog";
@@ -37,6 +38,13 @@ function Chapter({ id, n, title, children }: { id: string; n: string; title: str
     </article>
   );
 }
+
+const faqs = [
+  { q: "What are TTC and PET?", a: "Surrogate safety measures. Time to collision is how long until two road users would collide if both kept their speed and path. Post-encroachment time is the gap between one road user leaving a conflict area and the next arriving in it." },
+  { q: "Do you use our crash records?", a: "Yes. Conflicts measured in video are read alongside your crash history before we recommend countermeasures." },
+  { q: "Do you evaluate a new timing plan after it goes in?", a: "Yes. Signal retiming includes a before-and-after evaluation of corridor performance." },
+  { q: "What does the deliverable look like?", a: "Technical reports, a prioritized list of recommendations and performance dashboards your stakeholders can use directly." },
+];
 
 export default function TrafficIntelligencePage() {
   return (
@@ -197,6 +205,15 @@ export default function TrafficIntelligencePage() {
           </table>
         </div>
         <Deliverables className="mt-12 max-w-[40rem]">Technical reports, prioritized recommendations and performance dashboards.</Deliverables>
+      </Section>
+
+      <Section labelledBy="sfaq-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <H2 id="sfaq-title">Questions about our analysis</H2>
+          </div>
+          <Accordion items={faqs} className="lg:col-span-8" />
+        </div>
       </Section>
 
       <ClosingCta title="Have a question about your network?" lead="Tell us what you need to decide and the data you already hold. We will suggest the study that answers it." />
