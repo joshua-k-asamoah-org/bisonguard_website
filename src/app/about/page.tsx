@@ -5,6 +5,7 @@ import { ClosingCta, H2, Section, TextLink } from "@/components/site/ui";
 import { platforms, services } from "@/content/catalog";
 import { office } from "@/content/company";
 import { team } from "@/content/team";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -23,23 +24,12 @@ const facts = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative isolate flex min-h-[30rem] items-end overflow-clip bg-paper text-ink [color-scheme:light] md:min-h-[66svh]">
-        <Image
-          src="/images/real/adams-assets-map-fargo.webp"
-          alt="The AdAMS assets map of Fargo, around North Dakota State University, with the signs found on our survey routes"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover object-[70%_center] grayscale"
-        />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-paper via-paper/85 to-paper/10 max-md:bg-paper/80" />
-        <div className="wrap py-16 lg:py-24">
-          <h1 className="t-display max-w-[13ch]">A smart infrastructure company from Fargo</h1>
-          <p className="mt-6 max-w-[34rem] text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg">
-            Automated data collection, AI-driven analysis and engineering consulting for transportation agencies and municipalities. These are the streets we tested it on.
-          </p>
-        </div>
-      </section>
+      <PhotoHero
+        photo={{ src: "/media/hero/company.webp", alt: "A city interchange at night, seen from the air with its roads lit", position: "50% 50%" }}
+        section="About"
+        title="A smart infrastructure company from Fargo"
+        lead="Automated data collection, AI-driven analysis and engineering consulting for transportation agencies and municipalities."
+      />
 
       <Section labelledBy="what-title">
         <div className="grid gap-14 lg:grid-cols-12">

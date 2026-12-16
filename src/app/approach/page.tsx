@@ -4,6 +4,7 @@ import { ClosingCta, H2, Section, TextLink } from "@/components/site/ui";
 import { approach } from "@/content/company";
 import { Accordion } from "@/components/site/motion-bits";
 import { faqGroups } from "@/content/faqs";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
   title: "Our approach",
@@ -37,12 +38,16 @@ const detail = [
 export default function ApproachPage() {
   return (
     <>
-      <section className="bg-white pt-12 text-ink [color-scheme:light] lg:pt-16">
-        <div className="wrap grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h1 className="t-h1 max-w-[12ch] lg:col-span-6">How a project runs</h1>
-          <p className="text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg lg:col-span-5 lg:col-start-8">
-            The same four steps whether it is one intersection count or a survey of a whole network. You always know what we need from you and what comes next.
-          </p>
+      <PhotoHero
+        photo={{ src: "/media/site/plans.webp", alt: "Two engineers going over a set of road plans at a table", position: "50% 40%" }}
+        section="Our approach"
+        title="How a project runs"
+        lead="The same four steps whether it is one intersection count or a survey of a whole network. You always know what we need from you and what comes next."
+      />
+
+      <section className="bg-white pt-16 text-ink [color-scheme:light] lg:pt-24">
+        <div className="wrap">
+          <h2 className="t-h2 max-w-[20ch]">Four steps, from scoping to delivery</h2>
         </div>
         <ol className="mt-12 grid grid-cols-2 gap-px bg-rule lg:mt-16 lg:grid-cols-4">
           {approach.map((step, i) => (

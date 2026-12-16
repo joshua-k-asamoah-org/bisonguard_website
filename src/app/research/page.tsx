@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion";
 import { Button, H2, Lead, Section } from "@/components/site/ui";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
   title: "Research",
@@ -50,17 +51,22 @@ const areas = [
 export default function ResearchPage() {
   return (
     <>
-      <section className="bg-white pt-12 pb-20 text-ink [color-scheme:light] lg:pt-16 lg:pb-28">
+      <PhotoHero
+        photo={{ src: "/media/site/engineers.webp", alt: "Two engineers reading code together on a laptop", position: "50% 35%" }}
+        section="Research"
+        title="The research under our platforms"
+        lead="Applied research in computer vision and transportation engineering, and where each area goes into the software."
+        cta={{ label: "Work with our researchers", href: "/contact" }}
+      />
+
+      <section className="bg-white py-16 text-ink [color-scheme:light] lg:py-24">
         <div className="wrap grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h1 className="t-h1">The research under our platforms</h1>
+            <h2 className="t-h2">Three of the models in use today</h2>
             <p className="mt-7 max-w-[28rem] leading-relaxed text-ink-2">
-              Applied research in computer vision and transportation engineering is still how we work. These are three of the models in use today: cracks in a
-              pavement survey, vehicles tracked through an intersection, and a truck classified on a highway camera.
+              Cracks found in a pavement survey, vehicles tracked through an intersection, and a truck classified on a highway camera. Each one runs in AdAMS,
+              Turnflow or TMC.
             </p>
-            <div className="mt-8">
-              <Button href="/contact">Work with our researchers</Button>
-            </div>
           </div>
           <figure className="grid grid-cols-2 gap-2 lg:col-span-8">
             <Image
