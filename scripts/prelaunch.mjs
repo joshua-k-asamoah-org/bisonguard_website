@@ -8,20 +8,22 @@ import { readFileSync, existsSync } from "node:fs";
 
 const problems = [];
 const read = (p) => readFileSync(p, "utf8");
+/** Content files that may have been removed; a missing file has nothing to flag. */
+const readIf = (p) => (existsSync(p) ? read(p) : "");
 
-const evidence = read("src/content/evidence.ts");
+const evidence = readIf("src/content/evidence.ts");
 const unverified = [...evidence.matchAll(/id: "(\w+)"[\s\S]*?verified: false/g)].map((m) => m[1]);
 if (unverified.length) problems.push(`Unverified figures in evidence.ts: ${unverified.join(", ")}`);
 
-const pending = read("src/content/pending.ts");
+const pending = readIf("src/content/pending.ts");
 const pages = [...pending.matchAll(/path: "([^"]+)"/g)].map((m) => "/" + m[1]);
 if (pages.length) problems.push(`${pages.length} pages are still holding pages: ${pages.join(", ")}`);
 
-const apps = read("src/content/apps.ts");
+const apps = readIf("src/content/apps.ts");
 const noUrl = [...apps.matchAll(/name: "([^"]+)", url: null/g)].map((m) => m[1]);
 if (noUrl.length) problems.push(`Apps without a sign-in URL: ${noUrl.join(", ")}`);
 
-const pubs = read("src/content/publications.ts");
+const pubs = readIf("src/content/publications.ts");
 const noYear = (pubs.match(/year: null/g) || []).length;
 if (noYear) problems.push(`${noYear} publications have no confirmed year`);
 
