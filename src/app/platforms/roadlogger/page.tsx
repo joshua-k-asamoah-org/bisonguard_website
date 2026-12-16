@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import { productFaqs } from "@/content/faqs";
-import Link from "next/link";
 import { BeforeAfter } from "@/components/site/before-after";
-import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
+import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { getPlatform } from "@/content/catalog";
 import { DeskAndPhone, Desktop, real } from "@/components/site/devices";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 const p = getPlatform("roadlogger");
 
@@ -35,32 +35,30 @@ export default function RoadLoggerPage() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-white pt-12 pb-16 text-ink [color-scheme:light] lg:pt-16 lg:pb-24">
+      <PhotoHero
+        photo={{ src: "/media/site/guardrail.webp", alt: "A freshly paved road curving between pine trees under a clear sky", position: "50% 60%" }}
+        section="Platforms"
+        sectionHref="/platforms"
+        crumb="RoadLogger"
+        title="A phone on the dashboard is a survey vehicle"
+        lead={p.summary}
+        cta={{ label: "Request a demo", href: "/request-a-demo" }}
+      />
+      {/* /HERO */}
+
+      <section className="bg-white py-16 text-ink [color-scheme:light] lg:py-24">
         <div className="wrap">
-          <p className="text-ink-2">
-            <Link href="/platforms" className="underline decoration-orange decoration-2 underline-offset-4">
-              Platforms
-            </Link>{" "}
-            / RoadLogger
-          </p>
-          <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-end">
-            <h1 className="t-h1 max-w-[15ch] lg:col-span-7">A phone on the dashboard is a survey vehicle</h1>
-            <div className="lg:col-span-5">
-              <p className="text-[1.0625rem] leading-relaxed text-ink-2">{p.summary}</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Button href="/request-a-demo">Request a demo</Button>
-                <Button href={p.signIn!} kind="outline-dark">
-                  Sign in
-                </Button>
-              </div>
-            </div>
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h2 className="t-h2 lg:col-span-6">From a crew&apos;s phone to the Road Operation Center</h2>
+            <p className="text-[1.0625rem] leading-relaxed text-ink-2 lg:col-span-5 lg:col-start-8">
+              A defect reported on the drive becomes a case on the map, ranked by severity, with an action queue for supervisors.
+            </p>
           </div>
-          <div className="mt-12 rounded-2xl bg-navy px-5 pt-8 pb-6 sm:px-10 sm:pt-12 lg:mt-14 lg:px-14 lg:pt-16 lg:pb-10">
-            <DeskAndPhone shot={real.roc} phoneAt="right" priority />
+          <div className="mt-12 rounded-2xl bg-navy px-5 pt-8 pb-6 sm:px-10 sm:pt-12 lg:px-14 lg:pt-14 lg:pb-10">
+            <DeskAndPhone shot={real.roc} phoneAt="right" className="mx-auto max-w-[66rem]" />
           </div>
         </div>
       </section>
-      {/* /HERO */}
 
       <Section labelledBy="sensors-title">
         <div className="grid gap-12 lg:grid-cols-12">

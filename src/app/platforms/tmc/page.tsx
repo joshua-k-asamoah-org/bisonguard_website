@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import { productFaqs } from "@/content/faqs";
 import Image from "next/image";
-import Link from "next/link";
-import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
+import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { getPlatform } from "@/content/catalog";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 const p = getPlatform("tmc");
 
@@ -27,8 +27,6 @@ const wall = [
   { src: "/media/products/tmc/cam-shrewsbury.webp", w: 661, h: 326, alt: "Highway camera with a truck boxed by the detection model" },
   { src: "/media/products/tmc/cam-141.webp", w: 434, h: 229, alt: "Highway camera at night with oncoming headlights" },
   { src: "/media/products/tmc/cam-lindbergh.webp", w: 360, h: 229, alt: "Highway camera at night with traffic in both directions" },
-  { src: "/media/products/tmc/cam-109.webp", w: 259, h: 101, alt: "Daytime camera over a divided highway" },
-  { src: "/media/products/tmc/cam-jefferson.webp", w: 259, h: 101, alt: "Daytime camera over a multi-lane road" },
   { src: "/media/products/turnflow/camera9-source.webp", w: 1920, h: 1080, alt: "Intersection camera with all four approaches in view" },
 ];
 
@@ -36,40 +34,32 @@ export default function TmcPage() {
   return (
     <>
       {/* HERO */}
-      <section className="-mt-20 bg-navy pt-20 text-white">
-        <div className="wrap pt-12 lg:pt-16">
-          <p className="text-white/70">
-            <Link href="/platforms" className="underline decoration-orange decoration-2 underline-offset-4 hover:text-white">
-              Platforms
-            </Link>{" "}
-            / TMC, the {p.fullName}
-          </p>
-          <div className="mt-5 grid gap-8 lg:grid-cols-12 lg:items-end">
-            <h1 className="t-h1 max-w-[16ch] lg:col-span-7">Every traffic camera in one workspace</h1>
-            <div className="lg:col-span-5">
-              <p className="text-[1.0625rem] leading-relaxed text-white/80">{p.summary}</p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Button href="/request-a-demo">Request a demo</Button>
-                <Button href={p.signIn!} kind="outline-light">
-                  Sign in to TMC
-                </Button>
-              </div>
-            </div>
+      <PhotoHero
+        photo={{ src: "/hero/road-4.webp", alt: "A highway interchange at night, its ramps traced in headlights", position: "50% 50%" }}
+        section="Platforms"
+        sectionHref="/platforms"
+        crumb="TMC"
+        title="TMC, the Traffic Management Control System"
+        lead={p.summary}
+        cta={{ label: "Request a demo", href: "/request-a-demo" }}
+      />
+      {/* /HERO */}
+
+      <section className="bg-navy py-16 text-white lg:py-24">
+        <div className="wrap">
+          <h2 className="t-h2 max-w-[22ch]">Every traffic camera in one workspace</h2>
+          <div className="mx-auto mt-12 max-w-[70rem]">
+            <BrowserFrame
+              src="/media/products/tmc/card-analysis.webp"
+              alt="A TMC analysis of a highway camera: the detected truck in frame, vehicle counts, speed, occupancy and density over time"
+              width={1456}
+              height={908}
+              tone="navy"
+              sizes="(min-width: 1280px) 1200px, 100vw"
+            />
           </div>
         </div>
-        <div className="wrap mt-12 pb-16 lg:mt-14 lg:pb-24">
-          <BrowserFrame
-            src="/media/products/tmc/card-analysis.webp"
-            alt="A TMC analysis of a highway camera: the detected truck in frame, vehicle counts, speed, occupancy and density over time"
-            width={1456}
-            height={908}
-            tone="navy"
-            priority
-            sizes="(min-width: 1280px) 1200px, 100vw"
-          />
-        </div>
       </section>
-      {/* /HERO */}
 
       <section aria-labelledby="wall-title" className="bg-navy-2 py-16 text-white lg:py-20">
         <div className="wrap">
@@ -78,10 +68,10 @@ export default function TmcPage() {
               The live wall
             </h2>
           </div>
-          <ul className="mt-8 grid grid-cols-2 gap-1.5 md:grid-cols-3">
+          <ul className="mt-8 grid max-w-[68rem] grid-cols-2 gap-1.5 md:grid-cols-3">
             {wall.map((c) => (
               <li key={c.src} className="relative aspect-video overflow-hidden bg-black">
-                <Image src={c.src} alt={c.alt} fill className="object-cover" sizes="(min-width: 768px) 33vw, 50vw" />
+                <Image src={c.src} alt={c.alt} fill className="object-cover" sizes="(min-width: 1024px) 360px, (min-width: 768px) 33vw, 50vw" />
               </li>
             ))}
           </ul>
