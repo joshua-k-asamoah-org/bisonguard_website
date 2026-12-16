@@ -28,10 +28,21 @@ export default function SiteHeader() {
   const triggerRefs = useRef<Record<string, HTMLElement | null>>({});
   const scrollAtOpen = useRef(0);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
 
-  // Transparent over the top of the page, solid dark blue once it scrolls.
+  // Transparent over the top of the page, then a shorter solid dark blue bar once it
+  // scrolls. Scrolling down hides the bar; any scroll up brings it back.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const y = window.scrollY;
+      const dy = y - lastY.current;
+      setScrolled(y > 80);
+      if (y < 160) setHidden(false);
+      else if (dy > 6) setHidden(true);
+      else if (dy < -4) setHidden(false);
+      lastY.current = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -140,8 +151,9 @@ export default function SiteHeader() {
       </a>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-200 motion-reduce:transition-none",
+          "fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           solid ? "border-white/[0.08] bg-[#12151c]" : "border-transparent bg-transparent",
+          hidden && !open && !mobileOpen && "-translate-y-full",
         )}
         onPointerLeave={hoverLeave}
         onPointerEnter={hoverStay}
@@ -152,8 +164,18 @@ export default function SiteHeader() {
           }
         }}
       >
-        <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
-          <Link href="/" aria-label="InfiniCity Labs home" className="shrink-0 py-2" onPointerEnter={hoverLeave}>
+        <div
+          className={cn(
+            "wrap flex items-center justify-between gap-6 transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+            scrolled ? "h-16" : "h-20",
+          )}
+        >
+          <Link
+            href="/"
+            aria-label="InfiniCity Labs home"
+            className={cn("shrink-0 origin-left py-2 transition-transform duration-300 motion-reduce:transition-none", scrolled && "scale-90")}
+            onPointerEnter={hoverLeave}
+          >
             <Logo />
           </Link>
 
@@ -270,7 +292,7 @@ export default function SiteHeader() {
       {open && (
         <div
           aria-hidden
-          className="anim-panel fixed inset-x-0 top-[4.5rem] bottom-0 z-40 hidden bg-deep/55 lg:block"
+          className={cn("anim-panel fixed inset-x-0 bottom-0 z-40 hidden bg-deep/55 lg:block", scrolled ? "top-16" : "top-20")}
           onClick={() => close()}
         />
       )}

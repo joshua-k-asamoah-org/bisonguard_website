@@ -31,7 +31,7 @@ export function PlatformTabs() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Platforms" className="flex gap-6 overflow-x-auto border-b border-rule sm:gap-10">
+      <div role="tablist" aria-label="Platforms" className="flex gap-6 overflow-x-auto overflow-y-hidden border-b border-rule [scrollbar-width:none] sm:gap-10 [&::-webkit-scrollbar]:hidden">
         {platforms.map((t, i) => (
           <button
             key={t.slug}
@@ -46,7 +46,7 @@ export function PlatformTabs() {
             onClick={() => setActive(i)}
             onKeyDown={(e) => onKey(e, i)}
             className={cn(
-              "relative -mb-px shrink-0 cursor-pointer border-b-2 pt-2 pb-4 text-left text-[1.0625rem] font-semibold transition-colors",
+              "relative shrink-0 cursor-pointer border-b-2 pt-2 pb-4 text-left text-[1.0625rem] font-semibold transition-colors outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange",
               i === active ? "border-orange text-ink" : "border-transparent text-ink-3 hover:text-ink",
             )}
           >

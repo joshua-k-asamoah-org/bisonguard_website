@@ -29,7 +29,7 @@ export const asphaltDistresses = [
 export function PciScale({ className, dark = false }: { className?: string; dark?: boolean }) {
   return (
     <figure className={className}>
-      <figcaption className={cn("flex items-baseline justify-between text-sm font-semibold", dark ? "text-white" : "text-ink")}>
+      <figcaption className={cn("flex items-baseline justify-between text-base font-semibold", dark ? "text-white" : "text-ink")}>
         <span>Pavement Condition Index</span>
         <span className={cn("font-normal", dark ? "text-white/60" : "text-ink-3")}>0 to 100, ASTM D6433</span>
       </figcaption>
@@ -178,7 +178,7 @@ export function ConflictPoints({ className, dark = false }: { className?: string
           <path key={`d${i}`} d={`M${x} ${y - 6} L${x + 6} ${y + 5} L${x - 6} ${y + 5} Z`} fill="none" stroke={label} strokeWidth="2" />
         ))}
       </svg>
-      <figcaption className={cn("mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm", dark ? "text-white/75" : "text-ink-2")}>
+      <figcaption className={cn("mt-4 flex flex-wrap gap-x-6 gap-y-2 text-base", dark ? "text-white/75" : "text-ink-2")}>
         <span className="inline-flex items-center gap-2">
           <span aria-hidden className="h-3 w-3 rounded-full bg-orange" />16 crossing
         </span>
