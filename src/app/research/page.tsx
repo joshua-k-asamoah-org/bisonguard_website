@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Button, H2, Lead, Section } from "@/components/site/ui";
-import { Bento, HoverList } from "@/components/site/patterns";
+import { Bento } from "@/components/site/patterns";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
@@ -18,21 +19,18 @@ const areas = [
       { name: "AdAMS", href: "/platforms/adams" },
       { name: "RoadLogger", href: "/platforms/roadlogger" },
     ],
-    img: { src: "/media/products/adams/crack-detect.webp", w: 1320, h: 760, alt: "A survey frame with cracks boxed by the detection model" },
   },
   {
     id: "traffic-safety",
     title: "Traffic safety",
     topics: ["Detecting anomalies in traffic video", "Spotting helmet violations and distracted driving", "Describing traffic events in plain language"],
     feeds: [{ name: "TMC", href: "/platforms/tmc" }],
-    img: { src: "/media/products/tmc/cam-shrewsbury.webp", w: 661, h: 326, alt: "A highway camera frame with a truck detected and labelled" },
   },
   {
     id: "multimodal",
     title: "Multimodal AI",
     topics: ["Vision-language models that caption road and traffic video", "Searching footage by what happens in it", "Letting engineers ask questions of their video"],
     feeds: [{ name: "PaveXpert in AdAMS", href: "/platforms/adams" }],
-    img: { src: "/media/products/adams/card.webp", w: 1360, h: 850, alt: "An AdAMS recording with its gyroscope data and the analyses linked to it" },
   },
   {
     id: "mobility",
@@ -42,7 +40,6 @@ const areas = [
       { name: "Turnflow", href: "/platforms/turnflow" },
       { name: "TMC", href: "/platforms/tmc" },
     ],
-    img: { src: "/media/products/turnflow/camera9-annotated.webp", w: 1920, h: 1080, alt: "Tracked vehicles at an intersection in Turnflow's annotated output" },
   },
 ];
 
@@ -79,17 +76,32 @@ export default function ResearchPage() {
 
       <Section tone="mist" labelledBy="areas-title">
         <H2 id="areas-title">Four areas, and where each one goes</H2>
-        <HoverList
-          className="mt-12"
-          rows={areas.map((a) => ({
-            id: a.id,
-            title: a.title,
-            text: a.topics.join(". ") + ".",
-            href: a.feeds[0].href,
-            meta: `Goes into ${a.feeds.map((f) => f.name).join(" and ")}`,
-            img: { src: a.img.src, alt: a.img.alt, w: a.img.w, h: a.img.h },
-          }))}
-        />
+        <ol data-reveal="stagger" suppressHydrationWarning className="mt-12 grid gap-px bg-rule md:grid-cols-2">
+          {areas.map((a, i) => (
+            <li key={a.id} id={a.id} style={{ ["--i" as string]: i }} className="scroll-mt-28 bg-mist p-8 lg:p-10">
+              <p className="font-serif text-lg font-bold text-orange">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-3 font-serif text-[1.625rem] leading-tight font-bold text-ink">{a.title}</h3>
+              <ul className="mt-4 space-y-2 text-ink-2">
+                {a.topics.map((t) => (
+                  <li key={t} className="border-l-2 border-ink/15 pl-3">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-[0.9375rem] text-ink-3">
+                Goes into{" "}
+                {a.feeds.map((f, j) => (
+                  <span key={f.name}>
+                    <Link href={f.href} className="ulink font-semibold text-ink">
+                      {f.name}
+                    </Link>
+                    {j < a.feeds.length - 1 ? " and " : ""}
+                  </span>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ol>
       </Section>
 
       <Section labelledBy="lab-title">
