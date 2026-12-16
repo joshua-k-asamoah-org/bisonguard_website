@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Accordion } from "@/components/site/motion-bits";
+import { productFaqs } from "@/content/faqs";
 import Image from "next/image";
 import { BrowserFrame, Button, ClosingCta, H2, Lead, PageOpening, Section, TextLink } from "@/components/site/ui";
 import { getPlatform } from "@/content/catalog";
@@ -142,6 +144,15 @@ export default function TmcPage() {
           <div className="lg:col-span-5 lg:text-right">
             <TextLink href="/services/traffic-management">Traffic management service</TextLink>
           </div>
+        </div>
+      </Section>
+
+      <Section tone="mist" labelledBy="pfaq-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <H2 id="pfaq-title">Questions about TMC</H2>
+          </div>
+          <Accordion items={productFaqs["traffic-management"]} className="lg:col-span-8" />
         </div>
       </Section>
 

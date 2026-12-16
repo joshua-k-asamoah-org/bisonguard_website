@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Accordion } from "@/components/site/motion-bits";
+import { productFaqs } from "@/content/faqs";
 import Image from "next/image";
 import { BeforeAfter } from "@/components/site/before-after";
 import { BrowserFrame, Button, ClosingCta, H2, Lead, PageOpening, Section, TextLink } from "@/components/site/ui";
@@ -154,6 +156,15 @@ export default function RoadLoggerPage() {
           title="Road Operation Center · Map"
           sizes="(min-width: 1280px) 1200px, 100vw"
         />
+      </Section>
+
+      <Section tone="mist" labelledBy="pfaq-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <H2 id="pfaq-title">Questions about RoadLogger</H2>
+          </div>
+          <Accordion items={productFaqs["roadlogger"]} className="lg:col-span-8" />
+        </div>
       </Section>
 
       <ClosingCta title="Put RoadLogger on your crews' phones" lead="We will show the app, the Road Operation Center and how a report becomes a case, and talk through a pilot with your team." />

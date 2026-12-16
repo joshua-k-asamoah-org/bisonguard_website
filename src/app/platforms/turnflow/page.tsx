@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Accordion } from "@/components/site/motion-bits";
+import { productFaqs } from "@/content/faqs";
 import { Reveal } from "@/components/motion";
 import { TurningMovements } from "@/components/site/figures";
 import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
@@ -126,6 +128,15 @@ export default function TurnflowPage() {
             title="Turnflow · Results"
             sizes="(min-width: 1024px) 45vw, 100vw"
           />
+        </div>
+      </Section>
+
+      <Section tone="mist" labelledBy="pfaq-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <H2 id="pfaq-title">Questions about Turnflow</H2>
+          </div>
+          <Accordion items={productFaqs["turnflow"]} className="lg:col-span-8" />
         </div>
       </Section>
 

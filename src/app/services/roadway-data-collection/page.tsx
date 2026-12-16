@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion";
@@ -36,6 +37,13 @@ const outputs = [
   { part: "Pavement", items: "PCI by segment, GIS-ready condition maps, distress imagery, network condition report" },
   { part: "RoadLogger", items: "Synchronized field recordings, mapped defect cases, an operations dashboard for your team" },
   { part: "Assets", items: "Geolocated asset inventory, a reference image for every asset, GIS layers for your asset system" },
+];
+
+const faqs = [
+  { q: "How is pavement condition rated?", a: "Distress type, severity and extent are rated in line with ASTM D6433, and each segment gets a Pavement Condition Index from 0 to 100. An engineer reviews the ratings before delivery." },
+  { q: "Do we need a survey vehicle?", a: "Not necessarily. We can drive the network with a mounted camera, or your crews can collect with RoadLogger on a smartphone during their routine drives." },
+  { q: "Can you extract assets from imagery we already have?", a: "Yes. We can work from our own collection runs or from video and imagery you already hold." },
+  { q: "How do we receive the results?", a: "As GIS-ready layers for your asset management system, with reference imagery for each asset and a network condition report. The same results can be opened in AdAMS." },
 ];
 
 export default function RoadwayPage() {
@@ -254,6 +262,15 @@ export default function RoadwayPage() {
           </Link>
           , where your team can open each segment, sign and case with the frame it came from.
         </p>
+      </Section>
+
+      <Section tone="mist" labelledBy="sfaq-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <H2 id="sfaq-title">Questions about roadway surveys</H2>
+          </div>
+          <Accordion items={faqs} className="lg:col-span-8" />
+        </div>
       </Section>
 
       <ClosingCta title="Tell us about your network" lead="Send us the area, the asset types and the timeline. We will reply with a plan for the survey and a quote." />
