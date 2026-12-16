@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import { productFaqs } from "@/content/faqs";
-import Image from "next/image";
 import Link from "next/link";
 import { BeforeAfter } from "@/components/site/before-after";
 import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { getPlatform } from "@/content/catalog";
+import { DeskAndPhone, Desktop, real } from "@/components/site/devices";
 
 const p = getPlatform("roadlogger");
 
@@ -35,33 +35,29 @@ export default function RoadLoggerPage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative isolate overflow-clip bg-mist pt-12 pb-16 text-ink [color-scheme:light] lg:pt-16 lg:pb-20">
-        <Image src="/images/real/roadlogger-road-blur.webp" alt="" fill priority sizes="100vw" className="-z-20 object-cover opacity-60" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-mist via-mist/60 to-mist/20" />
-        <div className="wrap text-center">
+      <section className="bg-white pt-12 pb-16 text-ink [color-scheme:light] lg:pt-16 lg:pb-24">
+        <div className="wrap">
           <p className="text-ink-2">
             <Link href="/platforms" className="underline decoration-orange decoration-2 underline-offset-4">
               Platforms
             </Link>{" "}
             / RoadLogger
           </p>
-          <h1 className="t-h1 mx-auto mt-5 max-w-[18ch]">A phone on the dashboard is a survey vehicle</h1>
-          <p className="mx-auto mt-6 max-w-[40rem] text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg">{p.summary}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button href="/request-a-demo">Request a demo</Button>
-            <Button href={p.signIn!} kind="outline-dark">
-              Sign in
-            </Button>
+          <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h1 className="t-h1 max-w-[15ch] lg:col-span-7">A phone on the dashboard is a survey vehicle</h1>
+            <div className="lg:col-span-5">
+              <p className="text-[1.0625rem] leading-relaxed text-ink-2">{p.summary}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button href="/request-a-demo">Request a demo</Button>
+                <Button href={p.signIn!} kind="outline-dark">
+                  Sign in
+                </Button>
+              </div>
+            </div>
           </div>
-          <Image
-            src={p.image.src}
-            alt={p.image.alt}
-            width={p.image.width}
-            height={p.image.height}
-            priority
-            sizes="22rem"
-            className="mx-auto mt-12 h-auto w-[68%] max-w-[22rem] drop-shadow-2xl"
-          />
+          <div className="mt-12 rounded-2xl bg-navy px-5 pt-8 pb-6 sm:px-10 sm:pt-12 lg:mt-14 lg:px-14 lg:pt-16 lg:pb-10">
+            <DeskAndPhone shot={real.roc} phoneAt="right" priority />
+          </div>
         </div>
       </section>
       {/* /HERO */}
@@ -141,19 +137,13 @@ export default function RoadLoggerPage() {
               RoadLogger as a service
             </TextLink>
           </div>
-          <BrowserFrame
-            className="lg:col-span-8"
-            tone="navy"
-            src="/images/real/road-operation-center.webp"
-            alt="The Road Operation Center dashboard: active defect network on a map of Fargo, the action queue and severity breakdown"
-            width={1293}
-            height={727}
-            title="Road Operation Center · Dashboard"
-            sizes="(min-width: 1024px) 60vw, 100vw"
-          />
+          <p className="text-[1.0625rem] leading-relaxed text-white/80 lg:col-span-7 lg:col-start-6">
+            Every case links back to the drive it came from: the video, the route on the map and the phone&apos;s motion readings for the whole recording.
+          </p>
         </div>
+        <Desktop shot={real.recordings} className="mt-14" />
         <BrowserFrame
-          className="mt-14"
+          className="mt-10"
           tone="navy"
           src="/media/products/roadlogger/ops-map.webp"
           alt="A wide map strip of the Road Operation Center with case pins and the case list beside it"
