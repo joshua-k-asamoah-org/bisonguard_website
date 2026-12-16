@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import { productFaqs } from "@/content/faqs";
 import Image from "next/image";
-import Link from "next/link";
 import { Reveal } from "@/components/motion";
-import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, Shot, TextLink } from "@/components/site/ui";
+import { BrowserFrame, ClosingCta, H2, Lead, Section, Shot, TextLink } from "@/components/site/ui";
 import { getPlatform } from "@/content/catalog";
 import { DeskAndPhone, Desktop, real } from "@/components/site/devices";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 const p = getPlatform("adams");
 
@@ -41,29 +41,29 @@ export default function AdamsPage() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-paper pt-12 text-ink [color-scheme:light] lg:pt-16">
-        <div className="wrap text-center">
-          <p className="text-ink-2">
-            <Link href="/platforms" className="underline decoration-orange decoration-2 underline-offset-4">
-              Platforms
-            </Link>{" "}
-            / AdAMS, the {p.fullName}
-          </p>
-          <h1 className="mx-auto mt-5 max-w-[24ch] font-serif text-[2rem] leading-[1.15] font-bold sm:text-[2.5rem]">
-            Every sign, segment and work order on one map
-          </h1>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Button href="/request-a-demo">Request a demo</Button>
-            <Button href={p.signIn!} kind="outline-dark">
-              Sign in to AdAMS
-            </Button>
+      <PhotoHero
+        photo={{ src: "/media/hero/adams.webp", alt: "A road at dusk seen through a car's windshield, with the dashboard lit in the foreground", position: "50% 60%" }}
+        section="Platforms"
+        sectionHref="/platforms"
+        crumb="AdAMS"
+        title="AdAMS, the Advanced Asset and Infrastructure Management System"
+        lead={p.summary}
+        cta={{ label: "Request a demo", href: "/request-a-demo" }}
+      />
+      {/* /HERO */}
+
+      <section className="bg-white py-16 text-ink [color-scheme:light] lg:py-24">
+        <div className="wrap">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h2 className="t-h2 lg:col-span-6">Every sign, segment and work order on one map</h2>
+            <p className="text-[1.0625rem] leading-relaxed text-ink-2 lg:col-span-5 lg:col-start-8">
+              The assets map of Fargo: signs found on survey routes, each with its MUTCD code, its frame and its position. RoadLogger recordings from the field land on
+              the same map.
+            </p>
           </div>
-        </div>
-        <div className="mx-auto mt-10 max-w-[90rem] px-3 sm:px-6 lg:mt-12">
-          <DeskAndPhone shot={real.assetsMap} phoneAt="left" priority className="mx-auto max-w-[78rem]" />
+          <DeskAndPhone shot={real.assetsMap} phoneAt="left" className="mx-auto mt-12 max-w-[70rem]" />
         </div>
       </section>
-      {/* /HERO */}
 
       <Section labelledBy="flow-title">
         <H2 id="flow-title">From a drive to a work order</H2>

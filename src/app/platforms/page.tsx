@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion";
-import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
+import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
 import { platforms } from "@/content/catalog";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
   title: "Platforms",
@@ -22,20 +23,23 @@ export default function PlatformsPage() {
   return (
     <>
       {/* HERO */}
-      <section className="overflow-clip bg-paper pt-12 pb-16 text-ink [color-scheme:light] lg:pt-14 lg:pb-24">
-        <div className="wrap text-center">
-          <h1 className="t-h1 mx-auto max-w-[18ch]">The software behind our services</h1>
-          <p className="mx-auto mt-6 max-w-[40rem] text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg">
-            Four platforms we built for our own work. Agencies use the same ones to run studies and manage their network themselves.
+      <PhotoHero
+        photo={{ src: "/hero/road-6.webp", alt: "Two highways crossing on an interchange, seen from the air", position: "50% 50%" }}
+        section="Platforms"
+        title="The software behind our services"
+        lead="Four platforms we built for our own work: AdAMS, TMC, RoadLogger and Turnflow."
+        cta={{ label: "Request a demo", href: "/request-a-demo" }}
+      />
+      {/* /HERO */}
+
+      <section className="overflow-clip bg-white py-16 text-ink [color-scheme:light] lg:py-24">
+        <div className="wrap grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h2 className="t-h2 lg:col-span-6">Four platforms, built for our own work first</h2>
+          <p className="text-[1.0625rem] leading-relaxed text-ink-2 lg:col-span-5 lg:col-start-8">
+            Agencies use the same ones to run studies and manage their network themselves. Sign in at app.infinicitylabs.org.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button href="/request-a-demo">Request a demo</Button>
-            <Button href="https://app.infinicitylabs.org" kind="outline-dark">
-              Sign in
-            </Button>
-          </div>
         </div>
-        <div className="mx-auto mt-10 max-w-[88rem] px-4 sm:px-8 lg:mt-12">
+        <div className="mx-auto mt-12 max-w-[88rem] px-4 sm:px-8 lg:mt-14">
           <div className="relative aspect-[16/9] sm:aspect-[16/8]">
             <Image
               src="/media/products/tmc/card-analysis.webp"
@@ -58,7 +62,7 @@ export default function PlatformsPage() {
               alt="The AdAMS assets map of Fargo with a sign record open"
               width={1293}
               height={714}
-              priority
+             
               sizes="60vw"
               className="absolute top-0 left-[19%] z-20 h-auto w-[56%] border border-rule shadow-frame"
             />
@@ -73,7 +77,6 @@ export default function PlatformsPage() {
           </div>
         </div>
       </section>
-      {/* /HERO */}
 
       <Section labelledBy="compare-title">
         <H2 id="compare-title">Four platforms at a glance</H2>
