@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion";
-import { BrowserFrame, Button, ClosingCta, H2, Lead, PageOpening, Section, TextLink, Ticks } from "@/components/site/ui";
+import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
 import { platforms } from "@/content/catalog";
 
 export const metadata: Metadata = {
@@ -21,18 +21,59 @@ const compare = [
 export default function PlatformsPage() {
   return (
     <>
-      <PageOpening
-        title="The software behind our services"
-        lead="We built four platforms to do our own work faster and with evidence behind every number. Agencies can use the same platforms to run studies and manage their network themselves."
-        actions={
-          <>
+      {/* HERO */}
+      <section className="overflow-clip bg-paper pt-12 pb-16 text-ink [color-scheme:light] lg:pt-14 lg:pb-24">
+        <div className="wrap text-center">
+          <h1 className="t-h1 mx-auto max-w-[18ch]">The software behind our services</h1>
+          <p className="mx-auto mt-6 max-w-[40rem] text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg">
+            Four platforms we built for our own work. Agencies use the same ones to run studies and manage their network themselves.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button href="/request-a-demo">Request a demo</Button>
-            <Button href="https://app.infinicitylabs.org" kind="outline-light">
+            <Button href="https://app.infinicitylabs.org" kind="outline-dark">
               Sign in
             </Button>
-          </>
-        }
-      />
+          </div>
+        </div>
+        <div className="mx-auto mt-10 max-w-[88rem] px-4 sm:px-8 lg:mt-12">
+          <div className="relative aspect-[16/9] sm:aspect-[16/8]">
+            <Image
+              src="/media/products/tmc/card-analysis.webp"
+              alt="TMC analysis summary for a highway camera"
+              width={1456}
+              height={908}
+              sizes="45vw"
+              className="absolute top-[14%] left-0 z-10 h-auto w-[44%] border border-rule shadow-frame"
+            />
+            <Image
+              src="/media/products/turnflow/camera9-annotated.webp"
+              alt="Turnflow annotated output for an intersection count"
+              width={1920}
+              height={1080}
+              sizes="45vw"
+              className="absolute top-[18%] right-0 z-10 h-auto w-[44%] border border-rule shadow-frame"
+            />
+            <Image
+              src="/images/real/adams-assets-map-fargo.webp"
+              alt="The AdAMS assets map of Fargo with a sign record open"
+              width={1293}
+              height={714}
+              priority
+              sizes="60vw"
+              className="absolute top-0 left-[19%] z-20 h-auto w-[56%] border border-rule shadow-frame"
+            />
+            <Image
+              src="/images/real/roadlogger-phone-giffard.webp"
+              alt="RoadLogger on a phone during a recorded drive"
+              width={322}
+              height={700}
+              sizes="15vw"
+              className="absolute top-[28%] right-[13%] z-30 h-auto w-[15%] drop-shadow-xl"
+            />
+          </div>
+        </div>
+      </section>
+      {/* /HERO */}
 
       <Section labelledBy="compare-title">
         <H2 id="compare-title">Four platforms at a glance</H2>
