@@ -42,7 +42,7 @@ export default function AdamsPage() {
     <>
       {/* HERO */}
       <PhotoHero
-        photo={{ src: "/media/hero/adams.webp", alt: "A road at dusk seen through a car's windshield, with the dashboard lit in the foreground", position: "50% 60%" }}
+        photo={{ src: "/media/site/paving.webp", alt: "A paving machine laying fresh asphalt on a residential street, with the crew beside it", position: "50% 55%" }}
         section="Platforms"
         sectionHref="/platforms"
         crumb="AdAMS"
