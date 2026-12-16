@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import { productFaqs } from "@/content/faqs";
 import Image from "next/image";
-import { BrowserFrame, Button, ClosingCta, H2, Lead, PageOpening, Section, TextLink } from "@/components/site/ui";
+import Link from "next/link";
+import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { getPlatform } from "@/content/catalog";
 
 const p = getPlatform("tmc");
@@ -34,31 +35,41 @@ const wall = [
 export default function TmcPage() {
   return (
     <>
-      <PageOpening
-        crumbs={[{ label: "Platforms", href: "/platforms" }]}
-        title="Every traffic camera in one workspace"
-        lead={`${p.fullName}. ${p.summary}`}
-        actions={
-          <>
-            <Button href="/request-a-demo">Request a demo</Button>
-            <Button href={p.signIn!} kind="outline-light">
-              Sign in to TMC
-            </Button>
-          </>
-        }
-        aside={
+      {/* HERO */}
+      <section className="-mt-20 bg-navy pt-20 text-white">
+        <div className="wrap pt-12 lg:pt-16">
+          <p className="text-white/70">
+            <Link href="/platforms" className="underline decoration-orange decoration-2 underline-offset-4 hover:text-white">
+              Platforms
+            </Link>{" "}
+            / TMC, the {p.fullName}
+          </p>
+          <div className="mt-5 grid gap-8 lg:grid-cols-12 lg:items-end">
+            <h1 className="t-h1 max-w-[16ch] lg:col-span-7">Every traffic camera in one workspace</h1>
+            <div className="lg:col-span-5">
+              <p className="text-[1.0625rem] leading-relaxed text-white/80">{p.summary}</p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button href="/request-a-demo">Request a demo</Button>
+                <Button href={p.signIn!} kind="outline-light">
+                  Sign in to TMC
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="wrap mt-12 pb-16 lg:mt-14 lg:pb-24">
           <BrowserFrame
-            src="/media/products/tmc/dashboard.webp"
-            alt="The TMC dashboard: camera, recording and analysis totals above a map of connected cameras"
-            width={1500}
-            height={560}
+            src="/media/products/tmc/card-analysis.webp"
+            alt="A TMC analysis of a highway camera: the detected truck in frame, vehicle counts, speed, occupancy and density over time"
+            width={1456}
+            height={908}
             tone="navy"
-            title="TMC · Dashboard"
             priority
-            sizes="(min-width: 1024px) 45vw, 100vw"
+            sizes="(min-width: 1280px) 1200px, 100vw"
           />
-        }
-      />
+        </div>
+      </section>
+      {/* /HERO */}
 
       <section aria-labelledby="wall-title" className="bg-navy-2 py-16 text-white lg:py-20">
         <div className="wrap">
