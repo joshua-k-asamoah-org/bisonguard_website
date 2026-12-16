@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { MotionConfig, motion, useScroll, useTransform } from "motion/react";
+import { useReduceMotion } from "@/lib/use-reduce-motion";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +25,7 @@ const tracked = { x: 1465, y: 561, w: 50, h: 38 };
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
 export default function Hero() {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -35,7 +36,10 @@ export default function Hero() {
 
   // As the page scrolls away, the photo drifts down slower than the page and the copy lifts and fades.
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
   const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
   const copyY = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
@@ -47,8 +51,16 @@ export default function Hero() {
       className="relative isolate -mt-20 flex min-h-[37.5rem] overflow-clip bg-deep md:min-h-[max(37.5rem,80svh)]"
     >
       {/* The photo zooms in and drifts very slowly */}
-      <motion.div className="absolute inset-0" style={reduce ? undefined : { y: photoY }}>
-        <div className={cn("absolute inset-0 hero-kb [container-type:size]", hidden && "hero-kb-paused")}>
+      <motion.div
+        className="absolute inset-0"
+        style={reduce ? undefined : { y: photoY }}
+      >
+        <div
+          className={cn(
+            "absolute inset-0 hero-kb [container-type:size]",
+            hidden && "hero-kb-paused",
+          )}
+        >
           {/* Sized like object-cover, so the outline below stays on the same car at every viewport and zoom */}
           <div
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
@@ -57,7 +69,15 @@ export default function Hero() {
               aspectRatio: `${image.width} / ${image.height}`,
             }}
           >
-            <Image src={image.src} alt={image.alt} fill priority sizes="100vw" draggable={false} className="object-cover select-none" />
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              priority
+              sizes="100vw"
+              draggable={false}
+              className="object-cover select-none"
+            />
             <span
               aria-hidden
               className="hero-track absolute hidden rounded-[2px] border border-white/35 opacity-0 md:block"
@@ -83,7 +103,10 @@ export default function Hero() {
           ].join(", "),
         }}
       />
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-[4] bg-[#12151c]/70 md:hidden" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[4] bg-[#12151c]/70 md:hidden"
+      />
 
       {/* Copy */}
       <motion.div
@@ -91,33 +114,43 @@ export default function Hero() {
         style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
       >
         <div className="wrap pt-[7.5rem] pb-12 sm:pb-16">
-          <motion.div
-            className="max-w-[52rem]"
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.15, ease: EASE } }}
-          >
-            <p className="text-[0.9375rem] font-medium text-white/75">Transportation engineering, powered by data</p>
-            <h1
-              id="hero-title"
-              className="mt-6 font-serif text-[2.25rem] leading-[1.12] font-bold tracking-[-0.01em] text-white sm:text-[3.5rem] lg:text-[4.25rem]"
+          {/* Reduced motion is only known after hydration; MotionConfig keeps this entrance to a fade for those visitors */}
+          <MotionConfig reducedMotion="user">
+            <motion.div
+              className="max-w-[52rem]"
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.7, delay: 0.15, ease: EASE },
+              }}
             >
-              Building Tomorrow’s Intelligent Infrastructure
-            </h1>
-            <p className="mt-5 max-w-[36rem] text-[1.0625rem] leading-relaxed text-white/90 sm:text-lg">
-              AI, data and engineering that help communities plan, build and manage safer, more efficient infrastructure.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
-              <Link
-                href="/contact"
-                className="inline-flex min-h-11 items-center justify-center bg-white px-5 text-[0.9375rem] font-semibold text-[#12151c] transition-colors duration-200 hover:bg-[#f1f2f4] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+              <p className="text-[0.9375rem] font-medium text-white/75">
+                Transportation engineering, powered by data
+              </p>
+              <h1
+                id="hero-title"
+                className="mt-6 font-serif text-[2.25rem] leading-[1.12] font-bold tracking-[-0.01em] text-white sm:text-[3.5rem] lg:text-[4.25rem]"
               >
-                Talk to us
-              </Link>
-              <Link href="/platforms" className="text-link text-white">
-                See our platforms
-              </Link>
-            </div>
-          </motion.div>
+                Building Tomorrow’s Intelligent Infrastructure
+              </h1>
+              <p className="mt-5 max-w-[36rem] text-[1.0625rem] leading-relaxed text-white/90 sm:text-lg">
+                AI, data and engineering that help communities plan, build and
+                manage safer, more efficient infrastructure.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-11 items-center justify-center bg-white px-5 text-[0.9375rem] font-semibold text-[#12151c] transition-colors duration-200 hover:bg-[#f1f2f4] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                >
+                  Talk to us
+                </Link>
+                <Link href="/platforms" className="text-link text-white">
+                  See our platforms
+                </Link>
+              </div>
+            </motion.div>
+          </MotionConfig>
         </div>
       </motion.div>
 

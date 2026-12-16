@@ -1,6 +1,7 @@
 "use client";
 
-import { animate, motion, useInView, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { animate, motion, useInView, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useReduceMotion } from "@/lib/use-reduce-motion";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -64,7 +65,7 @@ export function WordRise({
 /** A statement whose words go from faint to full ink as the reader scrolls through it. */
 export function ScrollText({ text, className, as = "p" }: { text: string; className?: string; as?: "p" | "h2" }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
   const words = text.split(" ");
   const Tag = as;
@@ -93,7 +94,7 @@ function Word({ children, progress, range }: { children: React.ReactNode; progre
 /** Moves its child slower than the page, for depth. The child should be larger than the frame. */
 export function Parallax({ children, className, amount = 12 }: { children: React.ReactNode; className?: string; amount?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [`-${amount}%`, `${amount}%`]);
   return (
@@ -107,7 +108,7 @@ export function Parallax({ children, className, amount = 12 }: { children: React
 
 /** Counts up to a figure such as "1,529" or "13" once it is on screen. The real figure is in the HTML. */
 export function CountUp({ value, className, duration = 1.6 }: { value: string; className?: string; duration?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const seen = useInView(ref, { once: true, amount: 0.6 });
   const m = value.match(/^([^\d]*)([\d,.]+)(.*)$/);
@@ -143,7 +144,7 @@ export function CountUp({ value, className, duration = 1.6 }: { value: string; c
  * then drifts with the scroll while the page moves over it.
  */
 export function ScanReveal({ children, className }: { children: React.ReactNode; className?: string; inView?: boolean; delay?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);

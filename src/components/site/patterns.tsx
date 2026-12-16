@@ -5,7 +5,8 @@
  * so pages can mix them instead of repeating text-beside-screenshot.
  * Everything renders visible on the server; motion is added on top.
  */
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";
+import { useReduceMotion } from "@/lib/use-reduce-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -23,7 +24,7 @@ export function StickyStory({ steps, tone = "white", className }: { steps: Story
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
   const list = useRef<HTMLOListElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const { scrollYProgress } = useScroll({ target: list, offset: ["start 0.55", "end 0.55"] });
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
   const dark = tone === "navy";
@@ -106,7 +107,7 @@ export function HRail({ head, children, tone = "white", className }: { head: Rea
   const track = useRef<HTMLDivElement>(null);
   const [dist, setDist] = useState(0);
   const distRef = useRef(0);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const { scrollYProgress } = useScroll({ target: outer, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, (v) => -v * distRef.current);
   const bar = useTransform(scrollYProgress, [0, 1], [0, 1]);
@@ -200,7 +201,7 @@ export function ParallaxBreak({
   height?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-14%", "14%"]);
   return (
@@ -219,7 +220,7 @@ export function ParallaxBreak({
    width of the page as it scrolls into the middle of the screen. */
 export function ScrollZoom({ children, className, rest }: { children: React.ReactNode; className?: string; rest?: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const inset = useTransform(scrollYProgress, [0, 1], [12, 0]);
   const clip = useTransform(inset, (v) => `inset(${v}% ${v * 1.4}% ${v}% ${v * 1.4}%)`);
@@ -347,7 +348,7 @@ export function Bento({ items, className, tone = "white" }: { items: BentoItem[]
 /* ───────────────────────── Quote spotlight ───────────────────────── */
 export function QuoteSpotlight({ quote, name, org, photo, className }: { quote: string; name: string; org: string; photo: { src: string; alt: string }; className?: string }) {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["10%", "-10%"]);
   const words = quote.split(" ");
@@ -386,7 +387,7 @@ export function QuoteSpotlight({ quote, name, org, photo, className }: { quote: 
    A vertical line that fills as the reader moves down the steps. */
 export function ProgressTimeline({ items, tone = "white", className }: { items: { title: string; body: React.ReactNode; aside?: React.ReactNode }[]; tone?: "white" | "navy" | "mist"; className?: string }) {
   const ref = useRef<HTMLOListElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.7", "end 0.6"] });
   const fill = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
   const dark = tone === "navy";
@@ -552,7 +553,7 @@ export function ExpandPanels({ panels, className }: { panels: Panel[]; className
 /* ───────────────────────── Statement ───────────────────────── */
 export function Statement({ text, className, tone = "white" }: { text: string; className?: string; tone?: "white" | "navy" }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "end 0.5"] });
   const words = text.split(" ");
   const base = tone === "navy" ? "text-white" : "text-ink";
@@ -581,7 +582,7 @@ function StatementWord({ children, progress, range }: { children: React.ReactNod
    Screens that start stacked and spread apart as the section scrolls up. */
 export function Fan({ items, className }: { items: { node: React.ReactNode; to: { x: string; y: string; r: number }; cls: string }[]; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center 0.6"] });
   return (
     <div ref={ref} className={cn("relative", className)}>
@@ -608,7 +609,7 @@ function FanItem({ children, progress, to, cls, reduce }: { children: React.Reac
    The hero photo moves down slower than the page as it scrolls away. */
 export function HeroDrift({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 800], [0, 220]);
   return (

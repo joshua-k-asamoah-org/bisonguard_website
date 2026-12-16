@@ -2,7 +2,8 @@
 
 import { DeskAndPhone, Desktop, Phone, real } from "@/components/site/devices";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReduceMotion } from "@/lib/use-reduce-motion";
 import { useId, useRef, useState } from "react";
 import { platforms } from "@/content/catalog";
 import { cn } from "@/lib/utils";
@@ -11,7 +12,7 @@ import { BrowserFrame, Ticks } from "@/components/site/ui";
 /** The four platforms behind plain text tabs, each with a real screenshot. */
 export function PlatformTabs() {
   const [active, setActive] = useState(0);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const uid = useId();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const p = platforms[active];

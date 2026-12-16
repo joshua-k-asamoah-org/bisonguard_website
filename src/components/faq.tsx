@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReduceMotion } from "@/lib/use-reduce-motion";
 import { Plus } from "lucide-react";
 import { useId, useState } from "react";
 import type { Faq } from "@/content/faqs";
@@ -9,7 +10,7 @@ import { cn } from "@/lib/utils";
 /** Ruled accordion of questions; several can be open at once. */
 export function FaqList({ items, className, defaultOpen = 0 }: { items: Faq[]; className?: string; defaultOpen?: number | null }) {
   const [open, setOpen] = useState<Set<number>>(() => new Set(defaultOpen === null ? [] : [defaultOpen]));
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const base = useId();
   const toggle = (i: number) =>
     setOpen((cur) => {

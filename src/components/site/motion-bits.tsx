@@ -5,7 +5,8 @@
  * once, images settle from a slight scale, lists come in one item after another.
  * Everything is static when the visitor prefers reduced motion.
  */
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReduceMotion } from "@/lib/use-reduce-motion";
 import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -45,7 +46,7 @@ export function StaggerList({ children, className }: { children: React.ReactNode
 /** Questions and answers. One open at a time; the answer's height animates. */
 export function Accordion({ items, className, tone = "light" }: { items: { q: string; a: React.ReactNode }[]; className?: string; tone?: "light" | "dark" }) {
   const [open, setOpen] = useState<number | null>(0);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const uid = useId();
   const dark = tone === "dark";
   return (
