@@ -100,7 +100,6 @@ export default function RoadwayPage() {
             alt="A rural two-lane road seen from the survey vehicle, with boxes drawn around cracks detected in the lane"
             width={1320}
             height={760}
-            caption="A survey frame with cracks boxed by the detection model."
             sizes="(min-width: 1024px) 60vw, 100vw"
           />
           <div className="lg:col-span-4">
@@ -123,7 +122,6 @@ export default function RoadwayPage() {
             width={1140}
             height={820}
             title="AdAMS · Road conditions, Fargo"
-            caption="Surveyed segments in Fargo, coloured by condition, with one segment's record open."
             sizes="(min-width: 1024px) 70vw, 100vw"
             className="mx-auto max-w-4xl"
           />
@@ -180,7 +178,6 @@ export default function RoadwayPage() {
           width={1293}
           height={727}
           title="Road Operation Center · Dashboard"
-          caption="The Road Operation Center, where reported defects are ranked and assigned."
           sizes="(min-width: 1024px) 80vw, 100vw"
         />
       </Section>
@@ -224,7 +221,6 @@ export default function RoadwayPage() {
               alt="A survey frame on a downtown street, with a stop sign detected and labelled by the model"
               width={1621}
               height={560}
-              caption="A stop sign detected in a survey frame. Each detection is pinned to the map where it was seen."
               sizes="(min-width: 1024px) 60vw, 100vw"
             />
           </Reveal>
@@ -234,7 +230,6 @@ export default function RoadwayPage() {
               alt="The record for one sign: MUTCD R7-1, track 23, the frame it was found in and its latitude and longitude"
               width={480}
               height={374}
-              caption="One sign's record: MUTCD R7-1, the frame and its GPS position."
               sizes="(min-width: 1024px) 30vw, 100vw"
               imgClassName="border border-rule"
             />

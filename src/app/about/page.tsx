@@ -83,7 +83,6 @@ export default function AboutPage() {
             width={1293}
             height={714}
             title="AdAMS · Assets map, Fargo"
-            caption="Our home network: survey routes and signs around Fargo in AdAMS."
             sizes="(min-width: 1024px) 55vw, 100vw"
           />
         </div>

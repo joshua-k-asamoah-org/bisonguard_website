@@ -72,7 +72,7 @@ export default function ResearchPage() {
                   <h3 id={`${a.id}-title`} className="font-serif text-[2rem] leading-tight font-bold">
                     {a.title}
                   </h3>
-                  <p className="mt-4 text-sm text-ink-3">Goes into</p>
+                  <p className="mt-4 text-base text-ink-2">Goes into</p>
                   <p className="mt-1 flex flex-wrap gap-x-4">
                     {a.feeds.map((f) => (
                       <Link key={f.name} href={f.href} className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">

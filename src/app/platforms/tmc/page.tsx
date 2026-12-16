@@ -64,7 +64,6 @@ export default function TmcPage() {
             <h2 id="wall-title" className="font-serif text-2xl font-bold sm:text-3xl">
               The live wall
             </h2>
-            <p className="text-sm text-white/60">Frames from public highway and intersection cameras, as TMC shows them.</p>
           </div>
           <ul className="mt-8 grid grid-cols-2 gap-1.5 md:grid-cols-3">
             {wall.map((c) => (
@@ -102,7 +101,6 @@ export default function TmcPage() {
             width={1456}
             height={345}
             title="TMC · Camera map"
-            caption="Every connected camera on a map, with its status."
             sizes="(min-width: 1024px) 45vw, 100vw"
           />
           <BrowserFrame
@@ -111,7 +109,6 @@ export default function TmcPage() {
             width={1740}
             height={865}
             title="TMC · Recordings"
-            caption="Live previews and recordings, by camera and time."
             sizes="(min-width: 1024px) 45vw, 100vw"
           />
           <BrowserFrame
@@ -120,7 +117,6 @@ export default function TmcPage() {
             width={1719}
             height={865}
             title="TMC · Analyses"
-            caption="Analysis jobs and their status."
             sizes="(min-width: 1024px) 45vw, 100vw"
           />
           <BrowserFrame
@@ -129,7 +125,6 @@ export default function TmcPage() {
             width={1719}
             height={865}
             title="TMC · Analysis result"
-            caption="A finished analysis: the detection and its measures."
             sizes="(min-width: 1024px) 45vw, 100vw"
           />
         </div>

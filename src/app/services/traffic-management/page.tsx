@@ -70,9 +70,10 @@ export default function TrafficManagementPage() {
                   <Image src={c.src} alt={c.alt} fill className="object-cover" sizes="(min-width: 1024px) 30vw, 60vw" priority={i === 0} />
                 </div>
               ))}
-              <div className="flex aspect-video items-center justify-center bg-navy-3 text-xs text-white/50">+ your cameras</div>
+              <div className="relative aspect-video overflow-hidden bg-black">
+                <Image src="/media/products/turnflow/camera9-source.webp" alt="An intersection camera with all four approaches in view" fill className="object-cover" sizes="20vw" />
+              </div>
             </div>
-            <figcaption className="mt-3 text-sm text-white/60">Frames from public highway cameras processed in TMC.</figcaption>
           </figure>
         }
       />
@@ -125,7 +126,6 @@ export default function TrafficManagementPage() {
             width={s.image.width}
             height={s.image.height}
             title="TMC · Analysis result"
-            caption="An analysis result: the detected vehicle on the left, its measures on the right."
             sizes="(min-width: 1024px) 55vw, 100vw"
           />
         </div>

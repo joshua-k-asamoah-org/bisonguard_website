@@ -66,7 +66,6 @@ export default function TrafficDataPage() {
             height={1080}
             tone="navy"
             title="Turnflow · Camera 9, annotated output"
-            caption="Annotated output from an intersection count. Every vehicle is tracked through the intersection and its movement is added to the count."
             priority
             sizes="(min-width: 1280px) 1200px, 100vw"
           />
@@ -107,17 +106,15 @@ export default function TrafficDataPage() {
           </div>
           <div className="lg:col-span-6">
             <TurningMovements className="mx-auto max-w-md" />
-            <p className="mt-3 text-center text-sm text-ink-3">The northbound movements in full; right turns in orange.</p>
           </div>
         </div>
         <BrowserFrame
           className="mt-20"
-          src="/media/products/turnflow/movements.webp"
-          alt="The Turnflow movement table: each named movement with its from and to zones and its volume bar"
-          width={1204}
-          height={436}
-          title="Turnflow · Movement counts"
-          caption="Counts for each named movement, with the zones it runs between."
+          src="/images/real/turnflow-vehicle-counting.webp"
+          alt="The Turnflow dashboard for a vehicle counting project: vehicles counted, movement passages, saved runs and the annotated output from an overhead intersection camera"
+          width={1293}
+          height={738}
+          title="Turnflow · Dashboard"
           sizes="(min-width: 1024px) 80vw, 100vw"
         />
       </Section>
@@ -209,7 +206,6 @@ export default function TrafficDataPage() {
             alt="A Turnflow traffic movement report for Camera 9: the recorded video with tracked vehicles and the confirmed passages by movement"
             width={1919}
             height={1005}
-            caption="The evidence view in a Turnflow report: each confirmed passage, with the video it came from."
             sizes="(min-width: 1024px) 55vw, 100vw"
           />
         </div>
