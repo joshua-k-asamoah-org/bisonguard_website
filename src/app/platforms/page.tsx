@@ -36,8 +36,36 @@ export default function PlatformsPage() {
 
       <Section labelledBy="compare-title">
         <H2 id="compare-title">Four platforms at a glance</H2>
-        <div className="mt-12 overflow-x-auto">
-          <table className="w-full min-w-[52rem] border-collapse text-left">
+        <dl className="mt-10 border-t border-rule lg:hidden">
+          {compare.map((c) => {
+            const p = platforms.find((x) => x.slug === c.slug)!;
+            return (
+              <div key={c.slug} className="border-b border-rule py-6">
+                <dt>
+                  <Link href={p.href} className="font-serif text-xl font-bold underline decoration-orange decoration-2 underline-offset-4">
+                    {p.name}
+                  </Link>
+                </dt>
+                <dd className="mt-3 space-y-2 text-ink-2">
+                  <p>
+                    <span className="font-semibold text-ink">Works from: </span>
+                    {c.input}
+                  </p>
+                  <p>
+                    <span className="font-semibold text-ink">Gives you: </span>
+                    {c.output}
+                  </p>
+                  <p>
+                    <span className="font-semibold text-ink">Used by: </span>
+                    {c.who}
+                  </p>
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+        <div className="mt-12 hidden lg:block">
+          <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-ink/30 text-sm text-ink-3">
                 <th scope="col" className="w-[16%] py-3 pr-6 font-semibold">
