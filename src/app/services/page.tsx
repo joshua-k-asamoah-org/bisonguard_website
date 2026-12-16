@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion";
-import { BrowserFrame, ClosingCta, Deliverables, H2, Lead, PageOpening, Section, TextLink, Ticks } from "@/components/site/ui";
+import { BrowserFrame, ClosingCta, Deliverables, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
 import { services } from "@/content/catalog";
 import { cn } from "@/lib/utils";
 
@@ -30,25 +30,25 @@ const needs = [
 export default function ServicesPage() {
   return (
     <>
-      <PageOpening
-        title="Roadway data and engineering services"
-        lead="We collect the data, process it with computer vision, have an engineer check it and deliver what your team needs to plan maintenance, design projects and run the network. Hire us for a single survey or a full network program."
-        aside={
-          <ol className="border-t border-white/15">
-            {services.map((s, i) => (
-              <li key={s.slug} className="border-b border-white/15">
-                <Link href={s.href} className="group grid grid-cols-[2.5rem_1fr] gap-x-3 py-5 hover:text-white">
-                  <span className="font-mono text-sm text-orange">0{i + 1}</span>
-                  <span>
-                    <span className="block text-[1.0625rem] font-semibold underline-offset-4 group-hover:underline">{s.short}</span>
-                    <span className="mt-1 block text-sm leading-relaxed text-white/65">{s.line}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        }
-      />
+      {/* HERO */}
+      <section className="relative isolate -mt-20 flex min-h-[34rem] items-end overflow-clip bg-navy text-white md:min-h-[70svh]">
+        <Image
+          src="/media/products/adams/hero-stop.webp"
+          alt="A survey frame from a vehicle-mounted camera on a downtown street, with a stop sign detected ahead"
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/70 to-navy/10" />
+        <div className="wrap pt-40 pb-14 lg:pb-20">
+          <h1 className="t-display max-w-[14ch]">Roadway data and engineering services</h1>
+          <p className="mt-6 max-w-[40rem] text-[1.0625rem] leading-relaxed text-white/85 sm:text-lg">
+            We collect the data, an engineer checks it, and you get what you need to plan maintenance, design projects and run the network.
+          </p>
+        </div>
+      </section>
+      {/* /HERO */}
 
       <Section labelledBy="lines-title">
         <h2 id="lines-title" className="sr-only">
