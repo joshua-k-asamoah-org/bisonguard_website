@@ -77,7 +77,7 @@ export default function RoadwayPage() {
               height={760}
               priority
               sizes="(min-width: 1280px) 1200px, 100vw"
-              className="block aspect-[16/7] h-auto w-full object-cover"
+              className="block aspect-[16/7] h-auto w-full object-cover object-[center_78%]"
             />
             <div className="absolute inset-x-0 bottom-0 flex h-2.5" aria-hidden>
               {[...pciBands].reverse().map((b) => (
