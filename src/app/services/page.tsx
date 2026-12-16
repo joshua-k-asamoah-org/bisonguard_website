@@ -5,6 +5,7 @@ import { Reveal } from "@/components/motion";
 import { BrowserFrame, ClosingCta, Deliverables, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
 import { services } from "@/content/catalog";
 import { cn } from "@/lib/utils";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -31,23 +32,12 @@ export default function ServicesPage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative isolate -mt-20 flex min-h-[34rem] items-end overflow-clip bg-navy text-white md:min-h-[70svh]">
-        <Image
-          src="/media/products/adams/hero-stop.webp"
-          alt="A survey frame from a vehicle-mounted camera on a downtown street, with a stop sign detected ahead"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover"
-        />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/70 to-navy/10" />
-        <div className="wrap pt-40 pb-14 lg:pb-20">
-          <h1 className="t-display max-w-[14ch]">Roadway data and engineering services</h1>
-          <p className="mt-6 max-w-[40rem] text-[1.0625rem] leading-relaxed text-white/85 sm:text-lg">
-            We collect the data, an engineer checks it, and you get what you need to plan maintenance, design projects and run the network.
-          </p>
-        </div>
-      </section>
+      <PhotoHero
+        photo={{ src: "/hero/road-5.webp", alt: "A highway interchange and the neighbourhoods around it, seen from the air", position: "50% 55%" }}
+        section="Services"
+        title="Roadway data and engineering services"
+        lead="We collect the data, an engineer checks it, and you get what you need to plan maintenance, design projects and run the network."
+      />
       {/* /HERO */}
 
       <Section labelledBy="lines-title">

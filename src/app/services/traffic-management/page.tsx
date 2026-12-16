@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
-import Link from "next/link";
 import { Reveal } from "@/components/motion";
-import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
+import { BrowserFrame, ClosingCta, Deliverables, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
 import { getService } from "@/content/catalog";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 const s = getService("traffic-management");
 
@@ -19,8 +19,6 @@ const wall = [
   { src: "/media/products/tmc/cam-shrewsbury.webp", w: 661, h: 326, alt: "A highway camera with a truck boxed by the detection model", span: "" },
   { src: "/media/products/tmc/cam-141.webp", w: 434, h: 229, alt: "A highway camera at night with headlights approaching", span: "" },
   { src: "/media/products/tmc/cam-lindbergh.webp", w: 360, h: 229, alt: "A highway camera at night with tail lights and headlights", span: "" },
-  { src: "/media/products/tmc/cam-109.webp", w: 259, h: 101, alt: "A daytime highway camera looking down a divided road", span: "" },
-  { src: "/media/products/tmc/cam-jefferson.webp", w: 259, h: 101, alt: "A daytime camera above a multi-lane road with a few vehicles", span: "" },
   { src: "/media/products/turnflow/camera9-source.webp", w: 1920, h: 1080, alt: "An intersection camera with all four approaches in view", span: "" },
 ];
 
@@ -60,33 +58,26 @@ export default function TrafficManagementPage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative bg-paper text-ink [color-scheme:light]">
-        <ul className="grid grid-cols-2 gap-1 bg-navy md:grid-cols-3">
-          {wall.map((c, i) => (
-            <li key={c.src} className="relative aspect-video overflow-hidden bg-black">
-              <Image src={c.src} alt={c.alt} fill priority={i < 3} className="object-cover" sizes="(min-width: 768px) 33vw, 50vw" />
-            </li>
-          ))}
-        </ul>
-        <div className="wrap relative">
-          <div className="relative z-10 -mt-24 max-w-[38rem] bg-white p-8 shadow-frame sm:p-10 md:-mt-40 lg:-mt-56">
-            <p className="text-ink-2">
-              <Link href="/services" className="underline decoration-orange decoration-2 underline-offset-4">
-                Services
-              </Link>
-            </p>
-            <h1 className="t-h1 mt-4">Traffic management solutions</h1>
-            <p className="mt-5 text-[1.0625rem] leading-relaxed text-ink-2">
-              We set up and run the Traffic Management Control System on your camera network: every feed in one place, recordings kept, and footage turned into counts
-              and safety events.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/request-a-demo">See TMC in a demo</Button>
-              <Button href="/platforms/tmc" kind="outline-dark">
-                About the platform
-              </Button>
-            </div>
-          </div>
+      <PhotoHero
+        photo={{ src: "/media/hero/tmc.webp", alt: "A traffic camera on its arm against a clear sky", position: "50% 45%" }}
+        section="Services"
+        sectionHref="/services"
+        crumb="Traffic management"
+        title="Traffic management solutions"
+        lead="We set up and run the Traffic Management Control System on your camera network: every feed in one place, recordings kept, and footage turned into counts and safety events."
+        cta={{ label: "See TMC in a demo", href: "/request-a-demo" }}
+      />
+
+      <section className="bg-navy py-16 text-white lg:py-20">
+        <div className="wrap">
+          <h2 className="t-h2 max-w-[22ch]">Every feed on one wall</h2>
+          <ul className="mt-10 grid grid-cols-2 gap-2 lg:grid-cols-4">
+            {wall.map((c) => (
+              <li key={c.src} className="relative aspect-video overflow-hidden bg-black">
+                <Image src={c.src} alt={c.alt} fill className="object-cover" sizes="(min-width: 1024px) 310px, 50vw" />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       {/* /HERO */}

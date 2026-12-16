@@ -3,10 +3,11 @@ import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion";
-import { PciScale, asphaltDistresses, pciBands } from "@/components/site/figures";
-import { DeskAndPhone, Desktop, real } from "@/components/site/devices";
-import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, Section, Shot, TextLink, Ticks } from "@/components/site/ui";
+import { PciScale, asphaltDistresses } from "@/components/site/figures";
+import { DeskAndPhone, real } from "@/components/site/devices";
+import { BrowserFrame, ClosingCta, Deliverables, H2, Lead, Section, Shot, TextLink, Ticks } from "@/components/site/ui";
 import { getService } from "@/content/catalog";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 const s = getService("roadway-data-collection");
 
@@ -51,40 +52,27 @@ export default function RoadwayPage() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-paper pt-8 text-ink [color-scheme:light]">
-        <div className="wrap text-center">
-          <p className="text-ink-2">
-            <Link href="/services" className="underline decoration-orange decoration-2 underline-offset-4">
-              Services
-            </Link>
-          </p>
-          <h1 className="mx-auto mt-3 max-w-[26ch] font-serif text-[2.25rem] leading-[1.1] font-bold sm:text-[2.75rem]">Roadway data collection and engineering services</h1>
-          <p className="mx-auto mt-4 max-w-[42rem] text-[1.0625rem] leading-relaxed text-ink-2">
-            Pavement rated to ASTM D6433, every sign and roadside asset on a map, and a phone your crews can drive with.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button href="/contact">Ask for a survey quote</Button>
-            <Button href="/platforms/adams" kind="outline-dark">
-              See AdAMS
-            </Button>
+      <PhotoHero
+        photo={{ src: "/media/hero/roadlogger.webp", alt: "Cracked asphalt running across a worn yellow lane marking", position: "50% 50%" }}
+        section="Services"
+        sectionHref="/services"
+        crumb="Roadway data"
+        title="Roadway data collection and engineering services"
+        lead="Pavement rated to ASTM D6433, every sign and roadside asset on a map, and a phone your crews can drive with."
+        cta={{ label: "Ask for a survey quote", href: "/contact" }}
+      />
+
+      <section className="bg-white py-16 text-ink [color-scheme:light] lg:py-24">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="t-h2">Every detection checked before it is delivered</h2>
+            <p className="mt-5 text-[1.0625rem] leading-relaxed text-ink-2">
+              Survey video comes from a mounted camera or a crew&apos;s phone. Our models find the signs, assets and distresses in it, and a reviewer confirms each one in
+              the annotation tool, as with the two signs labelled R3-7 and R8-3 here.
+            </p>
           </div>
-        </div>
-        <div className="wrap mt-7 lg:mt-8">
-          <div className="relative overflow-hidden">
-            <Image
-              src="/media/products/adams/crack-detect.webp"
-              alt="A rural two-lane road from the survey vehicle, with cracks in the lane boxed by the detection model"
-              width={1320}
-              height={760}
-              priority
-              sizes="(min-width: 1280px) 1200px, 100vw"
-              className="block aspect-[16/9] h-auto w-full object-cover object-bottom sm:aspect-[8/3]"
-            />
-            <div className="absolute inset-x-0 bottom-0 flex h-2.5" aria-hidden>
-              {[...pciBands].reverse().map((b) => (
-                <span key={b.name} style={{ background: b.color, width: `${b.to - b.from + 1}%` }} />
-              ))}
-            </div>
+          <div className="lg:col-span-8">
+            <DeskAndPhone shot={real.annotate} phoneAt="left" light sizes="(min-width: 1024px) 760px, 100vw" />
           </div>
         </div>
       </section>
@@ -234,9 +222,7 @@ export default function RoadwayPage() {
           </div>
         </div>
 
-        <Desktop shot={real.annotate} light className="mt-20" />
-
-        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="mt-20 grid gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-8">
             <Shot
               src="/media/products/adams/sign-detect.webp"

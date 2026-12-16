@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
-import Link from "next/link";
 import { Desktop, real } from "@/components/site/devices";
 import { Reveal } from "@/components/motion";
 import { TurningMovements, fhwaClasses } from "@/components/site/figures";
-import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, Section, Shot, TextLink } from "@/components/site/ui";
+import { BrowserFrame, ClosingCta, Deliverables, H2, Lead, Section, Shot, TextLink } from "@/components/site/ui";
 import { getService } from "@/content/catalog";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 const s = getService("traffic-data-collection");
 
@@ -53,30 +53,25 @@ export default function TrafficDataPage() {
   return (
     <>
       {/* HERO */}
-      <section className="overflow-clip bg-mist pt-14 pb-20 text-ink [color-scheme:light] lg:pt-20 lg:pb-28">
-        <div className="wrap grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-4 lg:pt-6">
-            <p className="text-ink-2">
-              <Link href="/services" className="underline decoration-orange decoration-2 underline-offset-4">
-                Services
-              </Link>
+      <PhotoHero
+        photo={{ src: "/hero/road-1.webp", alt: "A signalised intersection with crosswalks and turning lanes, seen from above", position: "50% 50%" }}
+        section="Services"
+        sectionHref="/services"
+        crumb="Traffic data"
+        title="Traffic data collection"
+        lead="Turning movements in 15-minute intervals, FHWA vehicle classes, pedestrians, bicycles, speed and queues. Counted from video and checked by an engineer."
+        cta={{ label: "Request a count", href: "/contact" }}
+      />
+
+      <section className="bg-mist py-16 text-ink [color-scheme:light] lg:py-24">
+        <div className="wrap">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h2 className="t-h2 lg:col-span-6">Every count runs in Turnflow</h2>
+            <p className="text-[1.0625rem] leading-relaxed text-ink-2 lg:col-span-5 lg:col-start-8">
+              One dashboard per project: vehicles counted, movement passages, saved runs and the annotated video each number came from.
             </p>
-            <h1 className="t-h1 mt-5 max-w-[12ch]">Traffic data collection</h1>
-            <p className="mt-6 text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg">
-              Turning movements in 15-minute intervals, FHWA vehicle classes, pedestrians, bicycles, speed and queues. Counted from video and checked by an engineer.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/contact">Request a count</Button>
-              <Button href="/platforms/turnflow" kind="outline-dark">
-                See Turnflow
-              </Button>
-            </div>
           </div>
-          <div className="lg:col-span-8">
-            <div className="rounded-l-2xl bg-navy py-6 pl-5 sm:py-10 sm:pl-10 lg:w-[64vw] lg:max-w-none lg:py-12 lg:pl-12 max-lg:rounded-2xl max-lg:pr-5 max-lg:sm:pr-10">
-              <Desktop shot={real.turnflow} priority sizes="(min-width: 1024px) 60vw, 100vw" />
-            </div>
-          </div>
+          <Desktop shot={real.turnflow} sizes="(min-width: 1280px) 1000px, 100vw" className="mx-auto mt-12 max-w-[62rem]" />
         </div>
       </section>
       {/* /HERO */}

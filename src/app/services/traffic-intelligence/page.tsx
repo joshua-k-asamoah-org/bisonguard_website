@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Accordion } from "@/components/site/motion-bits";
 import { ConflictPoints } from "@/components/site/figures";
-import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, Section, Shot } from "@/components/site/ui";
+import { BrowserFrame, ClosingCta, Deliverables, H2, Lead, Section, Shot } from "@/components/site/ui";
 import { getService } from "@/content/catalog";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 const s = getService("traffic-intelligence");
 
@@ -51,28 +51,15 @@ export default function TrafficIntelligencePage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative isolate -mt-20 flex min-h-[32rem] items-center overflow-clip bg-navy text-white md:min-h-[68svh]">
-        <Image
-          src="/media/products/turnflow/camera9-source.webp"
-          alt="An intersection seen from a high traffic camera, with all four approaches and the street sign in view"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover"
-        />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-navy/80" />
-        <div className="wrap pt-32 pb-20 text-center">
-          <h1 className="t-h1 mx-auto max-w-[18ch]">Traffic intelligence assessment and analysis</h1>
-          <p className="mx-auto mt-6 max-w-[38rem] text-[1.0625rem] leading-relaxed text-white/85 sm:text-lg">
-            Where the risk is, how the network is performing and where the next dollar should go.
-          </p>
-          <div className="mt-9 flex justify-center">
-            <Button href="/contact" kind="white">
-              Discuss a study
-            </Button>
-          </div>
-        </div>
-      </section>
+      <PhotoHero
+        photo={{ src: "/hero/road-2.webp", alt: "A busy city intersection with turning traffic, seen from directly above", position: "50% 50%" }}
+        section="Services"
+        sectionHref="/services"
+        crumb="Traffic intelligence"
+        title="Traffic intelligence assessment and analysis"
+        lead="Where the risk is, how the network is performing and where the next dollar should go."
+        cta={{ label: "Discuss a study", href: "/contact" }}
+      />
       {/* /HERO */}
 
       <Section labelledBy="work-title">
