@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion";
-import { Button, H2, Lead, PageOpening, Section } from "@/components/site/ui";
+import { Button, H2, Lead, Section } from "@/components/site/ui";
 
 export const metadata: Metadata = {
   title: "Research",
@@ -50,21 +50,51 @@ const areas = [
 export default function ResearchPage() {
   return (
     <>
-      <PageOpening
-        title="The research under our platforms"
-        lead="InfiniCity Labs came out of the SMART Lab at North Dakota State University, and applied research in computer vision and transportation engineering is still how we work. These are the four areas the team works in, and where each one shows up in the software."
-        actions={
-          <Button href="/contact" kind="white">
-            Work with our researchers
-          </Button>
-        }
-      />
+      <section className="bg-white pt-12 pb-20 text-ink [color-scheme:light] lg:pt-16 lg:pb-28">
+        <div className="wrap grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h1 className="t-h1">The research under our platforms</h1>
+            <p className="mt-7 max-w-[28rem] leading-relaxed text-ink-2">
+              Applied research in computer vision and transportation engineering is still how we work. These are three of the models in use today: cracks in a
+              pavement survey, vehicles tracked through an intersection, and a truck classified on a highway camera.
+            </p>
+            <div className="mt-8">
+              <Button href="/contact">Work with our researchers</Button>
+            </div>
+          </div>
+          <figure className="grid grid-cols-2 gap-2 lg:col-span-8">
+            <Image
+              src="/media/products/adams/crack-detect.webp"
+              alt="A pavement survey frame with cracks boxed by the detection model"
+              width={1320}
+              height={760}
+              priority
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              className="col-span-2 h-auto w-full"
+            />
+            <Image
+              src="/media/products/turnflow/camera9-annotated.webp"
+              alt="Vehicles tracked and labelled at an intersection in Turnflow's annotated output"
+              width={1920}
+              height={1080}
+              sizes="(min-width: 1024px) 30vw, 50vw"
+              className="aspect-[16/10] h-auto w-full object-cover"
+            />
+            <Image
+              src="/media/products/tmc/cam-shrewsbury.webp"
+              alt="A highway camera frame with a truck detected and classified"
+              width={661}
+              height={326}
+              sizes="(min-width: 1024px) 30vw, 50vw"
+              className="aspect-[16/10] h-auto w-full object-cover"
+            />
+          </figure>
+        </div>
+      </section>
 
-      <Section labelledBy="areas-title">
-        <h2 id="areas-title" className="sr-only">
-          Research areas
-        </h2>
-        <div className="divide-y divide-rule border-y border-rule">
+      <Section tone="mist" labelledBy="areas-title">
+        <H2 id="areas-title">Four areas, and where each one goes</H2>
+        <div className="mt-12 divide-y divide-rule border-y border-rule">
           {areas.map((a) => (
             <Reveal key={a.id}>
               <article id={a.id} aria-labelledby={`${a.id}-title`} className="grid scroll-mt-24 gap-8 py-12 lg:grid-cols-12 lg:gap-10 lg:py-16">
@@ -81,23 +111,20 @@ export default function ResearchPage() {
                     ))}
                   </p>
                 </div>
-                <ul className="space-y-3 lg:col-span-4">
+                <ul className="space-y-3 lg:col-span-7 lg:col-start-6">
                   {a.topics.map((t) => (
                     <li key={t} className="border-l-2 border-ink/15 pl-4 text-[1.0625rem] leading-relaxed text-ink-2">
                       {t}
                     </li>
                   ))}
                 </ul>
-                <div className="lg:col-span-4">
-                  <Image src={a.img.src} alt={a.img.alt} width={a.img.w} height={a.img.h} className="aspect-[16/10] h-auto w-full object-cover" sizes="(min-width: 1024px) 30vw, 100vw" />
-                </div>
               </article>
             </Reveal>
           ))}
         </div>
       </Section>
 
-      <Section tone="mist" labelledBy="lab-title">
+      <Section labelledBy="lab-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <H2 id="lab-title">From the lab to the road</H2>

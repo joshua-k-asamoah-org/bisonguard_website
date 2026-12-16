@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ClosingCta, H2, Lead, PageOpening, Section, TextLink } from "@/components/site/ui";
+import { ClosingCta, H2, Section, TextLink } from "@/components/site/ui";
 import { approach } from "@/content/company";
 import { Accordion } from "@/components/site/motion-bits";
 import { faqGroups } from "@/content/faqs";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Our approach",
@@ -38,49 +37,73 @@ const detail = [
 export default function ApproachPage() {
   return (
     <>
-      <PageOpening
-        title="How a project runs"
-        lead="Every engagement follows the same four steps, whether it is one intersection count or a survey of a whole network. You always know what we need from you and what comes next."
-      />
-
-      {approach.map((step, i) => {
-        const d = detail[i];
-        const tone = i % 2 === 0 ? "white" : "mist";
-        return (
-          <Section key={step.title} tone={tone} labelledBy={`step-${i}`}>
-            <div className="grid gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <p className="font-serif text-[4.5rem] leading-none font-bold text-orange">{i + 1}</p>
-                <h2 id={`step-${i}`} className="t-h2 mt-4">
-                  {step.title}
-                </h2>
-                <Lead className="mt-5">{step.text}</Lead>
-                <div className="mt-10 grid gap-8 sm:grid-cols-2">
-                  <div>
-                    <h3 className="text-sm font-semibold text-ink">From you</h3>
-                    <ul className="mt-3 space-y-2 text-[0.9375rem] leading-relaxed text-ink-2">
-                      {d.you.map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-ink">From us</h3>
-                    <ul className="mt-3 space-y-2 text-[0.9375rem] leading-relaxed text-ink-2">
-                      {d.we.map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
-                  </div>
+      <section className="bg-white pt-12 text-ink [color-scheme:light] lg:pt-16">
+        <div className="wrap grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h1 className="t-h1 max-w-[12ch] lg:col-span-6">How a project runs</h1>
+          <p className="text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg lg:col-span-5 lg:col-start-8">
+            The same four steps whether it is one intersection count or a survey of a whole network. You always know what we need from you and what comes next.
+          </p>
+        </div>
+        <ol className="mt-12 grid grid-cols-2 gap-px bg-rule lg:mt-16 lg:grid-cols-4">
+          {approach.map((step, i) => (
+            <li key={step.title} className="bg-white">
+              <a href={`#step-${i}`} className="group block">
+                <div className="relative aspect-[3/4] overflow-hidden sm:aspect-[4/5]">
+                  <Image
+                    src={detail[i].img.src}
+                    alt={detail[i].img.alt}
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 25vw, 50vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                  />
                 </div>
+                <p className="flex items-baseline gap-3 px-5 py-5 sm:px-6">
+                  <span className="font-serif text-2xl font-bold text-orange">{i + 1}</span>
+                  <span className="text-lg font-semibold group-hover:underline group-hover:decoration-orange group-hover:decoration-2 group-hover:underline-offset-4">
+                    {step.title}
+                  </span>
+                </p>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <Section tone="mist" labelledBy="who-title">
+        <H2 id="who-title" className="max-w-[20ch]">
+          Who does what at each step
+        </H2>
+        <div className="mt-12 border-t-2 border-ink">
+          {approach.map((step, i) => (
+            <div key={step.title} id={`step-${i}`} className="grid scroll-mt-24 gap-6 border-b border-rule py-10 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-4">
+                <h3 className="font-serif text-2xl font-bold">
+                  <span className="mr-3 text-orange">{i + 1}</span>
+                  {step.title}
+                </h3>
+                <p className="mt-3 leading-relaxed text-ink-2">{step.text}</p>
               </div>
-              <div className={cn("lg:col-span-7 lg:pt-20", i % 2 === 1 && "lg:order-first")}>
-                <Image src={d.img.src} alt={d.img.alt} width={d.img.w} height={d.img.h} className="h-auto w-full border border-rule" sizes="(min-width: 1024px) 55vw, 100vw" />
+              <div className="lg:col-span-4">
+                <h4 className="font-semibold text-ink">From you</h4>
+                <ul className="mt-3 space-y-2 leading-relaxed text-ink-2">
+                  {detail[i].you.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="lg:col-span-4">
+                <h4 className="font-semibold text-ink">From us</h4>
+                <ul className="mt-3 space-y-2 leading-relaxed text-ink-2">
+                  {detail[i].we.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </Section>
-        );
-      })}
+          ))}
+        </div>
+      </Section>
 
       <Section tone="navy" labelledBy="size-title">
         <div className="grid gap-12 lg:grid-cols-12">
