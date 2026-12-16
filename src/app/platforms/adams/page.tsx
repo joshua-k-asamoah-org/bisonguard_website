@@ -5,7 +5,7 @@ import Image from "next/image";
 import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { Bento, OffsetSplit, StickyStory } from "@/components/site/patterns";
 import { getPlatform } from "@/content/catalog";
-import { DeskAndPhone, real } from "@/components/site/devices";
+import { DeskAndPhone, Desktop, app, real } from "@/components/site/devices";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 const p = getPlatform("adams");
@@ -115,6 +115,7 @@ export default function AdamsPage() {
             { src: "/media/products/adams/hero-stop.webp", alt: "A downtown street from a survey vehicle, with a stop sign detected ahead", w: 1920, h: 1080, span: "col-span-2 row-span-1 lg:col-span-2", title: "Kept with its frame" },
           ]}
         />
+        <Desktop shot={app.signInventory} sizes="(min-width: 1280px) 1000px, 100vw" className="mx-auto mt-16 max-w-5xl" />
       </Section>
 
       {/* Pavement: severity bars grow from Level 1 to Level 5 */}
@@ -170,16 +171,7 @@ export default function AdamsPage() {
               ))}
             </ul>
           </div>
-          <BrowserFrame
-            className="lg:col-span-8"
-            tone="navy"
-            src="/media/products/adams/dashboard.webp"
-            alt="The AdAMS dashboard with project totals, a map of recent activity and the condition breakdown"
-            width={1709}
-            height={693}
-            title="AdAMS · Dashboard"
-            sizes="(min-width: 1024px) 60vw, 100vw"
-          />
+          <Desktop shot={app.pavement} sizes="(min-width: 1024px) 60vw, 100vw" className="lg:col-span-8" />
         </div>
       </Section>
 
@@ -190,10 +182,10 @@ export default function AdamsPage() {
             block="mist"
             media={
               <Image
-                src="/images/real/adams-recordings-gyroscope.webp"
-                alt="The AdAMS recordings workspace with nine survey legs, a road frame and the gyroscope trace"
-                width={1295}
-                height={727}
+                src={real.recordings.src}
+                alt={real.recordings.alt}
+                width={real.recordings.width}
+                height={real.recordings.height}
                 className="block h-auto w-full border border-rule shadow-frame"
                 sizes="(min-width: 1024px) 55vw, 100vw"
               />

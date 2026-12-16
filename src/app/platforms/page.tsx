@@ -20,7 +20,7 @@ const compare = [
 ];
 
 const panelImg: Record<string, { src: string; alt: string }> = {
-  adams: { src: "/images/real/adams-assets-map-fargo.webp", alt: "The AdAMS assets map of Fargo with a sign record open" },
+  adams: { src: "/images/app/adams-10-dashboard.webp", alt: "The AdAMS dashboard with project, work order, analysis and recording totals above a map of traffic signs" },
   tmc: { src: "/media/products/tmc/cam-shrewsbury.webp", alt: "A highway camera in TMC with a truck detected and classified" },
   roadlogger: { src: "/media/products/roadlogger/visit-1.webp", alt: "A crack reported from RoadLogger, photographed at the roadside" },
   turnflow: { src: "/media/products/turnflow/camera9-annotated.webp", alt: "Turnflow output for an intersection camera, with every tracked vehicle boxed and labelled" },

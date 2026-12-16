@@ -6,7 +6,7 @@ import { BeforeAfter } from "@/components/site/before-after";
 import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { ScrollZoom } from "@/components/site/patterns";
 import { getPlatform } from "@/content/catalog";
-import { DeskAndPhone, real } from "@/components/site/devices";
+import { DeskAndPhone, Desktop, app, real } from "@/components/site/devices";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 const p = getPlatform("roadlogger");
@@ -84,6 +84,7 @@ export default function RoadLoggerPage() {
               </div>
             ))}
           </dl>
+          <Desktop shot={real.recordings} sizes="(min-width: 1280px) 1100px, 100vw" className="mx-auto mt-14 max-w-[70rem]" />
         </div>
       </section>
 
@@ -141,6 +142,7 @@ export default function RoadLoggerPage() {
             ))}
           </ol>
         </div>
+        <Desktop shot={app.rocCase} light sizes="(min-width: 1280px) 1000px, 100vw" className="mx-auto mt-16 max-w-5xl" />
       </Section>
 
       {/* Road Operation Center: the recordings screen grows to full width */}
@@ -160,7 +162,7 @@ export default function RoadLoggerPage() {
           </div>
         </div>
         <ScrollZoom className="mx-auto mt-14 max-w-[81rem]">
-          <Image src={real.recordings.src} alt={real.recordings.alt} width={real.recordings.width} height={real.recordings.height} sizes="(min-width: 1296px) 1296px, 100vw" className="block h-auto w-full" />
+          <Image src={app.rocDashboard.src} alt={app.rocDashboard.alt} width={app.rocDashboard.width} height={app.rocDashboard.height} sizes="(min-width: 1296px) 1296px, 100vw" className="block h-auto w-full" />
         </ScrollZoom>
         <div className="wrap mt-10">
           <BrowserFrame

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
+import Image from "next/image";
 import Link from "next/link";
 import { PciScale, asphaltDistresses } from "@/components/site/figures";
-import { DeskAndPhone, Desktop, real } from "@/components/site/devices";
+import { DeskAndPhone, Desktop, app, real } from "@/components/site/devices";
 import { OffsetSplit } from "@/components/site/patterns";
-import { BrowserFrame, ClosingCta, Deliverables, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
+import { ClosingCta, Deliverables, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
 import { AssetIcon } from "@/components/site/asset-icons";
 import { getService } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
@@ -121,14 +122,11 @@ export default function RoadwayPage() {
         </div>
 
         <div className="mt-20 grid gap-10 lg:grid-cols-12 lg:items-start">
-          <BrowserFrame
-            className="lg:col-span-8"
-            src="/media/products/roadlogger/card.webp"
-            alt="A defect case for a block crack: severity Level 4 after three inspection visits, with the progression analysis"
-            width={1396}
-            height={873}
-            sizes="(min-width: 1024px) 60vw, 100vw"
-          />
+          <figure className="lg:col-span-8">
+            <div className="overflow-hidden border border-rule shadow-frame">
+              <Image src={app.crack.src} alt={app.crack.alt} width={app.crack.width} height={app.crack.height} sizes="(min-width: 1024px) 60vw, 100vw" className="block h-auto w-full" />
+            </div>
+          </figure>
           <div className="lg:col-span-4">
             <h3 className="text-sm font-semibold text-ink">Asphalt distresses we rate</h3>
             <ol data-reveal="stagger" suppressHydrationWarning className="mt-4 border-t border-rule">
@@ -142,23 +140,13 @@ export default function RoadwayPage() {
           </div>
         </div>
 
-        <figure className="mt-20">
-          <BrowserFrame
-            src="/media/iri-map-fargo.webp"
-            alt="An AdAMS map of Fargo with surveyed road segments coloured by condition and the record for one segment open"
-            width={1140}
-            height={820}
-            title="AdAMS · Road conditions, Fargo"
-            sizes="(min-width: 1024px) 70vw, 100vw"
-            className="mx-auto max-w-4xl"
-          />
-        </figure>
+        <Desktop shot={app.pavement} sizes="(min-width: 1280px) 1000px, 100vw" className="mx-auto mt-20 max-w-5xl" />
       </Section>
 
       {/* RoadLogger: the screen pushed over a navy block */}
       <section id="roadlogger" aria-labelledby="rl-title" className="scroll-mt-32 bg-mist py-20 text-ink [color-scheme:light] lg:py-28">
         <div className="wrap">
-          <OffsetSplit flip media={<Desktop shot={real.roc} sizes="(min-width: 1024px) 60vw, 100vw" />}>
+          <OffsetSplit flip media={<Desktop shot={app.rocDashboard} sizes="(min-width: 1024px) 60vw, 100vw" />}>
             <H2 id="rl-title">RoadLogger mobile data collection</H2>
             <p className="mt-5 text-[1.0625rem] leading-relaxed text-white/80">
               A standard smartphone becomes a roadway data collection instrument. Crews record geotagged video, GPS and motion data on the drives they already make, and
@@ -199,17 +187,10 @@ export default function RoadwayPage() {
             ))}
           </ul>
         </div>
-        <div data-reveal="clip" suppressHydrationWarning className="mt-16">
-          <div>
-            <BrowserFrame
-              src="/images/real/adams-assets-map-fargo.webp"
-              alt="The AdAMS assets map of Fargo: every extracted asset pinned where it was found, with one sign record open"
-              width={1293}
-              height={714}
-              title="AdAMS · Assets map, Fargo"
-              sizes="(min-width: 1024px) 70vw, 100vw"
-              className="mx-auto max-w-5xl"
-            />
+        <div className="mt-16 grid gap-8 lg:grid-cols-2 lg:gap-10">
+          <Desktop shot={real.assetsMap} sizes="(min-width: 1024px) 600px, 100vw" />
+          <div data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: "120ms" }} className="lg:mt-16">
+            <Desktop shot={app.signInventory} sizes="(min-width: 1024px) 600px, 100vw" />
           </div>
         </div>
       </Section>
@@ -226,6 +207,7 @@ export default function RoadwayPage() {
               </Link>
               , where your team can open each segment, sign and case with the frame it came from.
             </p>
+            <Desktop shot={app.report} sizes="(min-width: 1024px) 380px, 100vw" className="mt-10 max-w-md" />
           </div>
           <ul data-reveal="stagger" suppressHydrationWarning className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
             {deliverables.map((d, i) => (

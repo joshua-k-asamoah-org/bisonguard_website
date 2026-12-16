@@ -84,10 +84,10 @@ const steps = [
     title: "Analysis and delivery",
     text: "Condition ratings, inventories, studies and recommendations, in reports and GIS-ready formats.",
     image: {
-      src: "/media/products/adams/dashboard.webp",
-      alt: "The AdAMS dashboard with project totals, a map of recent activity and the condition breakdown",
-      width: 1709,
-      height: 693,
+      src: "/images/app/adams-10-dashboard.webp",
+      alt: "The AdAMS dashboard with project, work order, analysis and recording totals above a map of traffic signs",
+      width: 1600,
+      height: 1000,
     },
   },
 ];

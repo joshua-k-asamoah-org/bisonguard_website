@@ -7,7 +7,7 @@ import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/
 import { HRail } from "@/components/site/patterns";
 import Image from "next/image";
 import { getPlatform } from "@/content/catalog";
-import { Desktop, real } from "@/components/site/devices";
+import { Desktop, app, real } from "@/components/site/devices";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 const p = getPlatform("turnflow");
@@ -98,6 +98,12 @@ export default function TurnflowPage() {
             />
           </div>
           <TurningMovements className="mx-auto w-full max-w-sm lg:col-span-6" />
+        </div>
+        <div className="mt-16 grid gap-8 lg:grid-cols-2 lg:gap-10">
+          <Desktop shot={app.movementZones} light sizes="(min-width: 1024px) 600px, 100vw" />
+          <div data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: "120ms" }} className="lg:mt-16">
+            <Desktop shot={app.intervals} light sizes="(min-width: 1024px) 600px, 100vw" />
+          </div>
         </div>
       </Section>
 

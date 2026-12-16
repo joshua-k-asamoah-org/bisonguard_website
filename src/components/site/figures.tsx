@@ -199,7 +199,7 @@ export function ConflictPoints({ className, dark = false }: { className?: string
 /* ───────────── FHWA vehicle classes, drawn to one scale ─────────────
    Side views facing right, in feet (1 unit = 1 ft), ground at y = 14.
    Each drawing has the axle count of its class. */
-type Veh = { len: number; body: string; detail?: string; wheels: number[]; r?: number; links?: string };
+type Veh = { len: number; top: number; body: string; detail?: string; wheels: number[]; r?: number; links?: string };
 
 const cab = (c: number) => `M${c} 12.6 L${c} 3.4 L${c + 4.6} 3.4 L${c + 6.8} 7.6 L${c + 6.8} 12.6 Z`;
 const box = (a: number, b: number, top = 1, bottom = 11) => `M${a} ${bottom} L${a} ${top} L${b} ${top} L${b} ${bottom} Z`;
@@ -207,14 +207,16 @@ const box = (a: number, b: number, top = 1, bottom = 11) => `M${a} ${bottom} L${
 const vehicles: Veh[] = [
   // 1 Motorcycle
   {
-    len: 7,
-    body: "M1.2 12.9 L3 10.4 L5.1 10.4 L5.8 12.9 M3 10.4 L2.1 9.5 L4.1 9.5 M5.1 10.4 L4.8 8.4 L5.6 8.2 M3.4 9.4 L3.8 7.2 L5 8.4",
-    detail: "M3.6 6.9 m-0.6 0 a0.6 0.6 0 1 0 1.2 0 a0.6 0.6 0 1 0 -1.2 0",
-    wheels: [1.2, 5.8],
+    len: 7.4,
+    top: 8.4,
+    body: "M1.2 12.9 L2.7 10.7 L4.9 10.7 L6.2 12.9 M2.7 10.7 L3.1 9.9 L4.6 9.9 L4.9 10.7 M4.9 10.7 L5.4 8.9 L6.3 8.7",
+    detail: "M0.4 10.9 L2.6 10.9",
+    wheels: [1.2, 6.2],
     r: 1.1,
   },
   // 2 Passenger car
   {
+    top: 6.8,
     len: 15,
     body: "M0.3 12.6 L0.3 10.4 Q0.5 9.6 2 9.4 L4 9.2 L5.8 7 L10 7 L12 9.2 L14.2 9.6 Q14.8 10 14.8 11 L14.8 12.6 Z",
     detail: "M7.9 7 L7.9 9.2",
@@ -223,6 +225,7 @@ const vehicles: Veh[] = [
   },
   // 3 Pickup, van and other two-axle four-tire vehicles
   {
+    top: 6.4,
     len: 18,
     body: "M0.3 12.6 L0.3 9.2 L7.5 9.2 L7.5 6.6 L12 6.6 L14 9.2 L17.4 9.6 Q17.8 10 17.8 11 L17.8 12.6 Z",
     detail: "M7.5 9.2 L7.5 12.6",
@@ -231,30 +234,32 @@ const vehicles: Veh[] = [
   },
   // 4 Bus
   {
+    top: 2.8,
     len: 40,
     body: "M0.3 12.8 L0.3 3.6 Q0.3 3 1 3 L38.8 3 Q39.7 3 39.7 4.2 L39.7 12.8 Z",
     detail: "M2 4.4 H35.6 V7.4 H2 Z M6.5 4.4 V7.4 M11 4.4 V7.4 M15.5 4.4 V7.4 M20 4.4 V7.4 M24.5 4.4 V7.4 M29 4.4 V7.4 M36.6 4.4 H38.6 V12 H36.6 Z",
     wheels: [9, 33],
   },
   // 5 Two-axle, six-tire single-unit truck
-  { len: 26, body: `${box(0.3, 19.6, 2.4, 12.6)} ${cab(19.4)}`, wheels: [5.5, 22.6] },
+  { len: 26.4, top: 2.2, body: `${box(0.3, 19.6, 2.4, 12.6)} ${cab(19.4)}`, wheels: [5.5, 22.6] },
   // 6 Three-axle single-unit truck
-  { len: 28, body: `${box(0.3, 20.4, 5, 12.4)} ${cab(21)}`, wheels: [4, 7.6, 24.4] },
+  { len: 28, top: 3.2, body: `${box(0.3, 20.4, 5, 12.4)} ${cab(21)}`, wheels: [4, 7.6, 24.4] },
   // 7 Four or more axle single-unit truck
-  { len: 32, body: `${box(0.3, 23.6, 4.4, 12.4)} ${cab(24.4)}`, wheels: [3.5, 7.1, 11.2, 28] },
+  { len: 32, top: 3.2, body: `${box(0.3, 23.6, 4.4, 12.4)} ${cab(24.4)}`, wheels: [3.5, 7.1, 11.2, 28] },
   // 8 Four or fewer axle single-trailer truck
-  { len: 49.6, body: `${box(0.3, 40)} ${cab(42.6)}`, links: "M36 12.4 H49.4", wheels: [4, 39.4, 46] },
+  { len: 49.6, top: 0.8, body: `${box(0.3, 40)} ${cab(42.6)}`, links: "M36 12.4 H49.4", wheels: [4, 39.4, 46] },
   // 9 Five-axle single-trailer truck
-  { len: 67.6, body: `${box(0.3, 53)} ${cab(60.6)}`, links: "M50 12.4 H67.4", wheels: [4, 7.6, 52.6, 56.2, 64] },
+  { len: 67.6, top: 0.8, body: `${box(0.3, 53)} ${cab(60.6)}`, links: "M50 12.4 H67.4", wheels: [4, 7.6, 52.6, 56.2, 64] },
   // 10 Six or more axle single-trailer truck
-  { len: 67.6, body: `${box(0.3, 53)} ${cab(60.6)}`, links: "M50 12.4 H67.4", wheels: [3.5, 7.1, 10.7, 52.6, 56.2, 64] },
+  { len: 67.6, top: 0.8, body: `${box(0.3, 53)} ${cab(60.6)}`, links: "M50 12.4 H67.4", wheels: [3.5, 7.1, 10.7, 52.6, 56.2, 64] },
   // 11 Five or fewer axle multi-trailer truck
-  { len: 72.4, body: `${box(0.3, 28)} ${box(30.5, 58.5)} ${cab(65.4)}`, links: "M26 12.4 H30.5 M55 12.4 H72.2", wheels: [4, 26, 34.5, 59, 68.8] },
+  { len: 72.4, top: 0.8, body: `${box(0.3, 28)} ${box(30.5, 58.5)} ${cab(65.4)}`, links: "M26 12.4 H30.5 M55 12.4 H72.2", wheels: [4, 26, 34.5, 59, 68.8] },
   // 12 Six-axle multi-trailer truck
-  { len: 73.4, body: `${box(0.3, 28)} ${box(30.5, 58.5)} ${cab(66.4)}`, links: "M26 12.4 H30.5 M55 12.4 H73.2", wheels: [4, 26, 34.5, 57.6, 61.2, 69.8] },
+  { len: 73.4, top: 0.8, body: `${box(0.3, 28)} ${box(30.5, 58.5)} ${cab(66.4)}`, links: "M26 12.4 H30.5 M55 12.4 H73.2", wheels: [4, 26, 34.5, 57.6, 61.2, 69.8] },
   // 13 Seven or more axle multi-trailer truck
   {
     len: 103.6,
+    top: 0.8,
     body: `${box(0.3, 28)} ${box(30.5, 58.5)} ${box(61, 89)} ${cab(96.6)}`,
     links: "M26 12.4 H30.5 M56.5 12.4 H61 M85.5 12.4 H103.4",
     wheels: [4, 26, 34.5, 56.5, 65, 88, 91.6, 100],
@@ -267,9 +272,9 @@ export function FhwaVehicle({ cls, scale = 4, className }: { cls: number; scale?
   const r = v.r ?? 1.6;
   return (
     <svg
-      viewBox={`0 0 ${v.len} 14.4`}
+      viewBox={`0 ${v.top} ${v.len} ${14.4 - v.top}`}
       width={v.len * scale}
-      height={14.4 * scale}
+      height={(14.4 - v.top) * scale}
       className={cn("block h-auto max-w-full", className)}
       fill="none"
       stroke="currentColor"

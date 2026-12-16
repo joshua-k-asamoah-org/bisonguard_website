@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
-import { Desktop, real } from "@/components/site/devices";
+import { Desktop, app, real } from "@/components/site/devices";
 import { StudyIcon } from "@/components/site/asset-icons";
 import { FhwaVehicle, TurningMovements, fhwaClasses } from "@/components/site/figures";
 import { ClosingCta, Deliverables, H2, Lead, Section, TextLink } from "@/components/site/ui";
@@ -115,18 +115,17 @@ export default function TrafficDataPage() {
             <TurningMovements className="mx-auto max-w-md" />
           </div>
         </div>
+        <div className="mt-16 grid gap-8 lg:grid-cols-2 lg:gap-10">
+          <Desktop shot={app.movementZones} light sizes="(min-width: 1024px) 600px, 100vw" />
+          <div data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: "120ms" }} className="lg:mt-16">
+            <Desktop shot={app.intervals} light sizes="(min-width: 1024px) 600px, 100vw" />
+          </div>
+        </div>
       </Section>
 
       <section aria-label="An intersection count in Turnflow" className="bg-white pb-20 lg:pb-28">
         <ScrollZoom className="mx-auto max-w-[84rem]">
-          <Image
-            src="/media/products/turnflow/camera9-annotated.webp"
-            alt="Annotated intersection video from Camera 9: each tracked vehicle boxed and labelled, with the running movement counts beside the frame"
-            width={1920}
-            height={1080}
-            sizes="(min-width: 1344px) 1344px, 100vw"
-            className="block h-auto w-full"
-          />
+          <Image src={app.tracked.src} alt={app.tracked.alt} width={app.tracked.width} height={app.tracked.height} sizes="(min-width: 1344px) 1344px, 100vw" className="block h-auto w-full" />
         </ScrollZoom>
       </section>
 
@@ -159,6 +158,7 @@ export default function TrafficDataPage() {
       {/* Other studies: three cards that lift */}
       <Section labelledBy="studies-title">
         <H2 id="studies-title">Other studies from the same video</H2>
+        <Desktop shot={app.classMix} light sizes="(min-width: 1280px) 1000px, 100vw" className="mx-auto mt-12 max-w-5xl" />
         <div data-reveal="stagger" suppressHydrationWarning className="mt-12 grid gap-6 md:grid-cols-3">
           {studies.map((st, i) => (
             <article key={st.title} style={{ ["--i" as string]: i }} className="lift flex flex-col border border-rule bg-white">
@@ -229,15 +229,8 @@ export default function TrafficDataPage() {
               Turn the counts into a safety or timing study
             </TextLink>
           </div>
-          <div data-reveal="clip-x" suppressHydrationWarning className="lg:col-span-8">
-            <Image
-              src="/media/evidence/turnflow-cam9-report.webp"
-              alt="A Turnflow traffic movement report for Camera 9: the recorded video with tracked vehicles and the confirmed passages by movement"
-              width={1919}
-              height={1005}
-              sizes="(min-width: 1024px) 60vw, 100vw"
-              className="block h-auto w-full shadow-frame"
-            />
+          <div data-reveal="clip-x" suppressHydrationWarning className="flex items-center justify-center bg-[#0f1317] px-6 py-14 sm:px-10 sm:py-20 lg:col-span-7 lg:col-start-6">
+            <Image src={app.exports.src} alt={app.exports.alt} width={app.exports.width} height={app.exports.height} sizes="(min-width: 700px) 646px, 90vw" className="block h-auto w-full max-w-[646px]" />
           </div>
         </div>
       </Section>
