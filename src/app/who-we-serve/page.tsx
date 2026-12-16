@@ -115,7 +115,7 @@ export default function WhoWeServePage() {
 
       <Section labelledBy="proof-title">
         <h2 id="proof-title" className="sr-only">
-          What a partner says, and who we work with
+          What a partner says
         </h2>
         <Testimonial />
         <Partners className="mt-24" />

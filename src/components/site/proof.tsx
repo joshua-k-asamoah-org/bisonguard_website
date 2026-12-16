@@ -30,7 +30,11 @@ export function Testimonial({ className }: { className?: string }) {
   );
 }
 
+/** The partner logo row is hidden for now. Set to true to show it again on every page that uses it. */
+export const SHOW_PARTNERS = false;
+
 export function Partners({ className }: { className?: string }) {
+  if (!SHOW_PARTNERS) return null;
   return (
     <div className={cn("border-t border-ink/15 pt-12", className)}>
       <h3 className="max-w-[40rem] text-xl font-semibold text-ink">We work with universities, government agencies and research organizations</h3>
