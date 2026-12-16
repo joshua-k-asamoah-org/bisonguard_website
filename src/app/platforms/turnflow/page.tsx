@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import { productFaqs } from "@/content/faqs";
 import { Reveal } from "@/components/motion";
+import { BeforeAfter } from "@/components/site/before-after";
+import Link from "next/link";
 import { TurningMovements } from "@/components/site/figures";
 import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
 import { getPlatform } from "@/content/catalog";
@@ -45,27 +47,48 @@ const steps = [
 export default function TurnflowPage() {
   return (
     <>
-      {/* Opening on navy with the annotated output beside the title */}
-      <section className="-mt-[4.5rem] bg-navy pt-[4.5rem] text-white">
-        <div className="wrap grid gap-12 pt-14 pb-16 lg:grid-cols-12 lg:items-center lg:pt-20 lg:pb-24">
-          <div className="lg:col-span-5">
-            <h1 className="t-h1 max-w-[14ch]">Turning movement counts from video</h1>
-            <p className="mt-6 text-[1.0625rem] leading-relaxed text-white/80 sm:text-lg">{p.summary}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button href="/request-a-demo">Request a demo</Button>
-              <Button href={p.signIn!} kind="outline-light">
-                Sign in to Turnflow
-              </Button>
+      {/* HERO */}
+      <section className="bg-white pt-12 pb-16 text-ink [color-scheme:light] lg:pt-16 lg:pb-24">
+        <div className="wrap">
+          <p className="text-ink-2">
+            <Link href="/platforms" className="underline decoration-orange decoration-2 underline-offset-4">
+              Platforms
+            </Link>{" "}
+            / Turnflow
+          </p>
+          <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h1 className="t-h1 max-w-[16ch] lg:col-span-7">Turning movement counts from video</h1>
+            <div className="lg:col-span-5">
+              <p className="text-[1.0625rem] leading-relaxed text-ink-2">Drag across the frame: the raw intersection camera on one side, the same frame after Turnflow has counted it on the other.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button href="/request-a-demo">Request a demo</Button>
+                <Button href={p.signIn!} kind="outline-dark">
+                  Sign in to Turnflow
+                </Button>
+              </div>
             </div>
           </div>
-          <BrowserFrame {...p.image} tone="navy" priority className="lg:col-span-7" sizes="(min-width: 1024px) 55vw, 100vw" />
+          <BeforeAfter
+            className="mt-10 lg:mt-12"
+            width={1920}
+            height={1080}
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            before={{ src: "/media/products/turnflow/camera9-source.webp", alt: "The raw frame from an intersection camera", label: "Camera" }}
+            after={{
+              src: "/media/products/turnflow/camera9-annotated.webp",
+              alt: "The same frame after Turnflow: each vehicle boxed and labelled, with the running movement counts",
+              label: "Counted",
+            }}
+          />
         </div>
       </section>
+      {/* /HERO */}
 
       <Section labelledBy="tm-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <H2 id="tm-title">Twelve movements, every vehicle accounted for</H2>
+            <p className="mt-5 text-ink-2">{p.summary}</p>
             <Lead className="mt-5">
               Left, through and right from each of four approaches. Turnflow counts them from zone pairs or traced paths, and keeps track of which minutes of video were
               covered, so a gap in the footage is never read as zero traffic.
