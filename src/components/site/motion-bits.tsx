@@ -11,60 +11,34 @@ import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** A section's inner wrapper: fades and rises once as it enters. */
+/** A section's inner wrapper: fades and rises once as it enters. Visible without JS. */
 export function RiseIn({ children, className }: { children: React.ReactNode; className?: string }) {
-  const reduce = useReducedMotion();
   return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: "some", margin: "0px 0px -80px 0px" }}
-      transition={{ duration: 0.7, ease: EASE }}
-    >
+    <div className={className} data-reveal="up" suppressHydrationWarning>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
-/** An image container that settles from 1.04 to 1 as it enters. */
+/** An image container that opens like a wipe while the picture settles from 1.08 to 1. */
 export function ScaleIn({ children, className }: { children: React.ReactNode; className?: string }) {
-  const reduce = useReducedMotion();
   return (
-    <div className={cn("overflow-hidden", className)}>
-      <motion.div
-        initial={reduce ? false : { opacity: 0, scale: 1.04 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.9, ease: EASE }}
-      >
-        {children}
-      </motion.div>
+    <div className={cn("overflow-hidden", className)} data-reveal="clip" suppressHydrationWarning>
+      <div>{children}</div>
     </div>
   );
 }
 
 /** A list whose items come in one after another. */
 export function StaggerList({ children, className }: { children: React.ReactNode[]; className?: string }) {
-  const reduce = useReducedMotion();
   return (
-    <motion.ul
-      className={className}
-      initial={reduce ? false : "hidden"}
-      whileInView="shown"
-      viewport={{ once: true, amount: 0.3 }}
-      variants={{ shown: { transition: { staggerChildren: 0.07 } } }}
-    >
+    <ul className={className} data-reveal="stagger" suppressHydrationWarning>
       {children.map((c, i) => (
-        <motion.li
-          key={i}
-          className="relative"
-          variants={{ hidden: { opacity: 0, y: 12 }, shown: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}
-        >
+        <li key={i} className="relative" style={{ ["--i" as string]: i }}>
           {c}
-        </motion.li>
+        </li>
       ))}
-    </motion.ul>
+    </ul>
   );
 }
 

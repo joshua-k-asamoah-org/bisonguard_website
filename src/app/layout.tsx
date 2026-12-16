@@ -5,6 +5,7 @@ import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import CookieConsent from "@/components/cookie-consent";
 import { site } from "@/content/site";
+import { RevealScript } from "@/components/site/reveal-script";
 
 // Body, navigation, buttons and small headings.
 const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex", display: "swap" });
@@ -43,7 +44,10 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${plex.variable} ${arvo.variable}`}>
+    <html lang="en" className={`${plex.variable} ${arvo.variable}`} suppressHydrationWarning>
+      <head>
+        <RevealScript />
+      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <SiteHeader />

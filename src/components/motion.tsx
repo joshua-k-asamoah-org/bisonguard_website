@@ -7,45 +7,36 @@ import { cn } from "@/lib/utils";
 export const EXPO = [0.16, 1, 0.3, 1] as const;
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Fades its content in with a short rise, the first time it scrolls into view. */
+/** Fades its content in with a short rise, the first time it scrolls into view. Visible without JS. */
 export function Reveal({
   children,
   className,
   delay = 0,
-  y = 24,
   as = "div",
+  kind = "up",
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
   y?: number;
   as?: "div" | "li" | "section" | "article";
+  kind?: "up" | "left" | "right" | "scale" | "clip";
 }) {
-  const reduce = useReducedMotion();
-  const M = motion[as];
+  const Tag = as;
   return (
-    <M
-      className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.8, delay, ease: EASE }}
-    >
+    <Tag className={className} data-reveal={kind} suppressHydrationWarning style={delay ? ({ "--d": `${Math.round(delay * 1000)}ms` } as React.CSSProperties) : undefined}>
       {children}
-    </M>
+    </Tag>
   );
 }
 
-/**
- * A heading that fades up as one block when it enters the viewport.
- * (`accent` is accepted for older call sites and ignored: headlines are one colour.)
- */
+/** A heading whose words slide up out of a mask when it enters the viewport. */
 export function WordRise({
   as = "h2",
   text,
   className,
   delay = 0,
-  inView = false,
+  id,
 }: {
   as?: "h1" | "h2" | "h3";
   text: string;
@@ -53,20 +44,20 @@ export function WordRise({
   className?: string;
   delay?: number;
   inView?: boolean;
+  id?: string;
 }) {
-  const reduce = useReducedMotion();
-  const M = motion[as];
-  const from = reduce ? false : { opacity: 0, y: 20 };
-  const to = { opacity: 1, y: 0 };
-  const t = { duration: 0.85, delay, ease: EASE };
-  return inView ? (
-    <M className={className} initial={from} whileInView={to} viewport={{ once: true, amount: 0.5 }} transition={t}>
-      {text}
-    </M>
-  ) : (
-    <M className={className} initial={from} animate={to} transition={t}>
-      {text}
-    </M>
+  const Tag = as;
+  return (
+    <Tag id={id} className={className} data-reveal="mask" suppressHydrationWarning aria-label={text} style={delay ? ({ "--d": `${Math.round(delay * 1000)}ms` } as React.CSSProperties) : undefined}>
+      {text.split(" ").map((w, i, all) => (
+        <span key={i} aria-hidden>
+          <span className="mw">
+            <span style={{ ["--i" as string]: i }}>{w}</span>
+          </span>
+          {i < all.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </Tag>
   );
 }
 
@@ -114,19 +105,25 @@ export function Parallax({ children, className, amount = 12 }: { children: React
   );
 }
 
-/** Counts up to a figure such as "2,267", "27,000+" or "5" once it is on screen. */
-export function CountUp({ value, className }: { value: string; className?: string }) {
+/** Counts up to a figure such as "1,529" or "13" once it is on screen. The real figure is in the HTML. */
+export function CountUp({ value, className, duration = 1.6 }: { value: string; className?: string; duration?: number }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const seen = useInView(ref, { once: true, amount: 0.6 });
   const m = value.match(/^([^\d]*)([\d,.]+)(.*)$/);
   const target = m ? parseFloat(m[2].replace(/,/g, "")) : NaN;
-  const [shown, setShown] = useState(reduce || isNaN(target) ? value : `${m![1]}0${m![3]}`);
+  const [shown, setShown] = useState(value);
+
+  // Once hydrated, park the number at zero (it is still off screen) so it can count up.
+  useEffect(() => {
+    if (!reduce && m && !isNaN(target)) setShown(`${m[1]}0${m[3]}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!seen || reduce || isNaN(target) || !m) return;
     const controls = animate(0, target, {
-      duration: 1.6,
+      duration,
       ease: EXPO,
       onUpdate: (v) => setShown(`${m[1]}${Math.round(v).toLocaleString("en-US")}${m[3]}`),
     });

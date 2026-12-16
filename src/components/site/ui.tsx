@@ -42,6 +42,21 @@ export function Section({
 
 /** Large section heading in Arvo. */
 export function H2({ id, children, className }: { id?: string; children: React.ReactNode; className?: string }) {
+  if (typeof children === "string") {
+    const words = children.split(" ");
+    return (
+      <h2 id={id} className={cn("t-h2 max-w-[22ch]", className)} data-reveal="mask" suppressHydrationWarning aria-label={children}>
+        {words.map((w, i) => (
+          <span key={i} aria-hidden>
+            <span className="mw">
+              <span style={{ ["--i" as string]: i }}>{w}</span>
+            </span>
+            {i < words.length - 1 ? " " : ""}
+          </span>
+        ))}
+      </h2>
+    );
+  }
   return (
     <h2 id={id} className={cn("t-h2 max-w-[22ch]", className)}>
       {children}
@@ -90,17 +105,25 @@ export function Button({
 }) {
   const external = href.startsWith("http");
   const cls = cn(
-    "inline-flex min-h-11 items-center justify-center px-5 text-[0.9375rem] font-semibold whitespace-nowrap transition-colors duration-200 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none",
+    "group inline-flex min-h-11 items-center justify-center gap-2.5 px-5 text-[0.9375rem] font-semibold whitespace-nowrap transition-[background-color,border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgb(18_21_28/0.5)] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none",
     buttonKind[kind],
     className,
   );
+  const inner = (
+    <>
+      {children}
+      <span aria-hidden className="nudge">
+        →
+      </span>
+    </>
+  );
   return external ? (
     <a href={href} className={cls}>
-      {children}
+      {inner}
     </a>
   ) : (
     <Link href={href} className={cls}>
-      {children}
+      {inner}
     </Link>
   );
 }
@@ -121,12 +144,15 @@ export function TextLink({
     <Link
       href={href}
       className={cn(
-        "group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold underline decoration-orange decoration-2 underline-offset-[0.45em] transition-colors",
+        "group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold transition-colors",
         tone === "navy" ? "text-white" : "text-ink",
         className,
       )}
     >
-      {children}
+      <span className="ulink">{children}</span>
+      <span aria-hidden className="nudge text-orange">
+        →
+      </span>
     </Link>
   );
 }
@@ -286,12 +312,12 @@ export function ClosingCta({
     <section aria-labelledby="closing-title" className="bg-navy py-20 text-white lg:py-24">
       <div className="wrap grid gap-10 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">
-          <h2 id="closing-title" className="t-h2 max-w-[20ch]">
+          <H2 id="closing-title" className="max-w-[20ch]">
             {title}
-          </h2>
-          <p className="mt-5 max-w-[40rem] text-[1.0625rem] leading-relaxed text-white/75 sm:text-lg">{lead}</p>
+          </H2>
+          <p data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: "250ms" }} className="mt-5 max-w-[40rem] text-[1.0625rem] leading-relaxed text-white/75 sm:text-lg">{lead}</p>
         </div>
-        <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+        <div data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: "400ms" }} className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
           <Button href="/request-a-demo">Request a demo</Button>
           <Button href="/contact" kind="outline-light">
             Talk to us
