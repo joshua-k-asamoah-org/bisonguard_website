@@ -3,7 +3,7 @@ import { Accordion } from "@/components/site/motion-bits";
 import { ConflictPoints } from "@/components/site/figures";
 import Image from "next/image";
 import { ClosingCta, H2, Lead, Section } from "@/components/site/ui";
-import { StatBand, StickyStory } from "@/components/site/patterns";
+import { StickyStory } from "@/components/site/patterns";
 import { getService } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
@@ -110,24 +110,6 @@ export default function TrafficIntelligencePage() {
           ]}
         />
       </Section>
-
-      {/* Conflict points as figures */}
-      <section aria-labelledby="conflict-title" className="bg-navy py-20 text-white lg:py-28">
-        <div className="wrap">
-          <H2 id="conflict-title" className="max-w-[24ch]">
-            Where vehicle paths meet at a four-leg intersection
-          </H2>
-          <StatBand
-            className="mt-14 md:!grid-cols-4"
-            stats={[
-              { value: "16", label: "Crossing points, where paths cut across each other" },
-              { value: "8", label: "Merging points, where paths join" },
-              { value: "8", label: "Diverging points, where paths split" },
-              { value: "32", label: "Conflict points in all, with two-way approaches" },
-            ]}
-          />
-        </div>
-      </section>
 
       {/* Sources: four inputs slide in toward the study */}
       <Section tone="mist" labelledBy="sources-title">
