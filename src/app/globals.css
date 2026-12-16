@@ -760,3 +760,8 @@ button:hover .nudge,
   -webkit-text-stroke: 0.02em currentColor;
   paint-order: stroke fill;
 }
+/* White on navy reads heavier than ink on white, so dark grounds get a finer stroke. */
+:is(.bg-navy, .text-white) :is(.t-display, .t-h1, .t-h2, .font-serif.font-normal),
+:is(.t-display, .t-h1, .t-h2, .font-serif.font-normal).text-white {
+  -webkit-text-stroke-width: 0.012em;
+}

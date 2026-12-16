@@ -297,8 +297,8 @@ export function FhwaVehicle({ cls, scale = 4, className }: { cls: number; scale?
 
 /* ───────────── FHWA classes, grouped into bands, for dark grounds ───────────── */
 export const fhwaBands = [
-  { label: "Light vehicles", classes: [1, 2, 3] },
-  { label: "Buses", classes: [4] },
+  // Buses share the first row but keep their own scale, so the light vehicles stay legible.
+  { label: "Light vehicles and buses", classes: [1, 2, 3, 4], scaleGroups: [[1, 2, 3], [4]] },
   { label: "Single-unit trucks", classes: [5, 6, 7] },
   { label: "Single-trailer trucks", classes: [8, 9, 10] },
   { label: "Multi-trailer trucks", classes: [11, 12, 13] },
@@ -345,9 +345,11 @@ export function FhwaBands({ className }: { className?: string }) {
   return (
     <div className={cn("divide-y divide-white/10 border-y border-white/10", className)}>
       {fhwaBands.map((band) => {
-        const vs = band.classes.map((c) => vehicles[c - 1]);
-        const boxLen = Math.max(...vs.map((v) => v.len));
-        const boxTop = Math.min(...vs.map((v) => v.top));
+        const groups: number[][] = "scaleGroups" in band && band.scaleGroups ? band.scaleGroups : [band.classes];
+        const boxFor = (c: number) => {
+          const vs = (groups.find((g) => g.includes(c)) ?? band.classes).map((k) => vehicles[k - 1]);
+          return { boxLen: Math.max(...vs.map((v) => v.len)), boxTop: Math.min(...vs.map((v) => v.top)) };
+        };
         return (
           <div key={band.label} className="grid gap-5 py-8 lg:grid-cols-12 lg:gap-8 lg:py-10">
             <p className="text-[0.9375rem] font-medium text-white/70 lg:col-span-3 lg:pt-5">
@@ -356,7 +358,7 @@ export function FhwaBands({ className }: { className?: string }) {
                 {band.classes.length > 1 ? `${band.classes[0]}–${band.classes[band.classes.length - 1]}` : band.classes[0]}
               </span>
             </p>
-            <ul data-reveal="stagger" suppressHydrationWarning className="grid gap-4 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-3">
+            <ul data-reveal="stagger" suppressHydrationWarning className={cn("grid gap-4 sm:grid-cols-2 lg:col-span-9", band.classes.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
               {band.classes.map((c, i) => (
                 <li
                   key={c}
@@ -364,7 +366,7 @@ export function FhwaBands({ className }: { className?: string }) {
                   className="lift flex flex-col border border-white/10 bg-white/[0.03] p-4 text-white sm:p-5 transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.07]"
                 >
                   <div className="flex min-h-[5rem] items-end sm:min-h-[6.5rem]">
-                    <BandVehicle cls={c} boxLen={boxLen} boxTop={boxTop} />
+                    <BandVehicle cls={c} boxLen={boxFor(c).boxLen} boxTop={boxFor(c).boxTop} />
                   </div>
                   <p className="mt-5 font-serif text-[1.5rem] leading-none text-orange">{c}</p>
                   <p className="mt-2 text-[0.9375rem] leading-snug font-medium text-white">{fhwaClasses[c - 1]}</p>
