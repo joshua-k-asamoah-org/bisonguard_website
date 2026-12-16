@@ -5,6 +5,7 @@ import { Reveal } from "@/components/motion";
 import { ClosingCta, H2, Lead, PageOpening, Section } from "@/components/site/ui";
 import { getPlatform, getService } from "@/content/catalog";
 import { clients } from "@/content/company";
+import { Partners, Testimonial } from "@/components/site/proof";
 
 export const metadata: Metadata = {
   title: "Who we serve",
@@ -112,6 +113,14 @@ export default function WhoWeServePage() {
           </Section>
         );
       })}
+
+      <Section labelledBy="proof-title">
+        <h2 id="proof-title" className="sr-only">
+          What a partner says, and who we work with
+        </h2>
+        <Testimonial />
+        <Partners className="mt-24" />
+      </Section>
 
       <ClosingCta title="Does your organization fit somewhere else?" lead="Tell us what you manage and what you need to know about it. We will tell you honestly whether we can help." />
     </>
