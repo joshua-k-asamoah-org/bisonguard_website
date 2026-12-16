@@ -6,6 +6,7 @@ import { H2, Section, TextLink } from "@/components/site/ui";
 import { office } from "@/content/company";
 import { faqGroups } from "@/content/faqs";
 import { site } from "@/content/site";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -32,21 +33,30 @@ export default function ContactPage() {
   const faqs = pick(["Can we try it on our own roads before committing?", "How is pricing structured?", "How is our footage and data handled?", "Do you take on custom projects or research collaborations?"]);
   return (
     <>
-      <section className="grid bg-white text-ink [color-scheme:light] lg:min-h-[calc(100svh-5rem)] lg:grid-cols-2">
-        <div className="relative order-2 min-h-[20rem] lg:order-1 lg:min-h-0">
+      <PhotoHero
+        short
+        photo={{ src: "/media/site/roller.webp", alt: "A road roller working on a street behind traffic cones", position: "50% 55%" }}
+        section="Contact"
+        title="Talk to us"
+        lead="A survey you are planning, a corridor you need counted, a platform you want to try or a research question."
+        cta={{ label: "Write to us", href: "#message" }}
+      />
+
+      <section id="message" className="grid scroll-mt-16 bg-white text-ink [color-scheme:light] lg:grid-cols-2">
+        <div className="order-2 bg-mist p-5 sm:p-10 lg:order-1 lg:p-14">
           <Image
             src="/media/asset-map-fargo.webp"
             alt="A map of Fargo, where we are based, with the signs found on our survey routes"
-            fill
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-left"
+            width={1140}
+            height={818}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            className="h-auto w-full border border-rule lg:sticky lg:top-24"
           />
         </div>
         <div className="order-1 px-5 pt-12 pb-16 sm:px-10 lg:order-2 lg:px-14 lg:pt-14 xl:px-20">
-          <h1 className="t-h1">Talk to us</h1>
+          <h2 className="t-h2">Send us a message</h2>
           <p className="mt-4 max-w-[34rem] text-[1.0625rem] leading-relaxed text-ink-2">
-            A survey you are planning, a corridor you need counted, a platform you want to try or a research question. A person on the team will reply.
+            A person on the team will reply.
           </p>
           <div className="theme-light form-light mt-8 bg-white">
             <ContactForm />
