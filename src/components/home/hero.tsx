@@ -44,7 +44,7 @@ export default function Hero() {
     <section
       ref={ref}
       aria-labelledby="hero-title"
-      className="relative isolate -mt-[4.5rem] flex min-h-[37.5rem] overflow-clip bg-deep md:min-h-[max(37.5rem,80svh)]"
+      className="relative isolate -mt-20 flex min-h-[37.5rem] overflow-clip bg-deep md:min-h-[max(37.5rem,80svh)]"
     >
       {/* The photo zooms in and drifts very slowly */}
       <motion.div className="absolute inset-0" style={reduce ? undefined : { y: photoY }}>
