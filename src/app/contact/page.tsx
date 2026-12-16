@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import ContactForm from "@/components/contact-form";
 import { Accordion } from "@/components/site/motion-bits";
-import { H2, Lead, PageOpening, Section, TextLink } from "@/components/site/ui";
+import { H2, Section, TextLink } from "@/components/site/ui";
 import { office } from "@/content/company";
 import { faqGroups } from "@/content/faqs";
 import { site } from "@/content/site";
@@ -32,60 +32,61 @@ export default function ContactPage() {
   const faqs = pick(["Can we try it on our own roads before committing?", "How is pricing structured?", "How is our footage and data handled?", "Do you take on custom projects or research collaborations?"]);
   return (
     <>
-      <PageOpening
-        title="Talk to us"
-        lead="A survey you are planning, a corridor you need counted, a platform you want to try or a research question. Write to us and a person on the team will reply."
-        aside={
-          <dl className="grid gap-x-10 gap-y-8 border-t border-white/15 pt-8 sm:grid-cols-2">
+      <section className="grid bg-white text-ink [color-scheme:light] lg:min-h-[calc(100svh-5rem)] lg:grid-cols-2">
+        <div className="relative order-2 min-h-[20rem] lg:order-1 lg:min-h-0">
+          <Image
+            src="/media/asset-map-fargo.webp"
+            alt="A map of Fargo, where we are based, with the signs found on our survey routes"
+            fill
+            priority
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover object-left"
+          />
+        </div>
+        <div className="order-1 px-5 pt-12 pb-16 sm:px-10 lg:order-2 lg:px-14 lg:pt-14 xl:px-20">
+          <h1 className="t-h1">Talk to us</h1>
+          <p className="mt-4 max-w-[34rem] text-[1.0625rem] leading-relaxed text-ink-2">
+            A survey you are planning, a corridor you need counted, a platform you want to try or a research question. A person on the team will reply.
+          </p>
+          <div className="theme-light form-light mt-8 bg-white">
+            <ContactForm />
+          </div>
+          <dl className="mt-10 grid gap-6 border-t border-rule pt-8 sm:grid-cols-3">
             <div>
-              <dt className="text-white/65">Email</dt>
-              <dd className="mt-1 text-lg font-semibold">
+              <dt className="text-ink-3">Email</dt>
+              <dd className="mt-1 font-semibold">
                 <a href={`mailto:${site.email}`} className="underline decoration-orange decoration-2 underline-offset-4">
                   {site.email}
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="text-white/65">Office</dt>
-              <dd className="mt-1 text-lg font-semibold">{office.city}</dd>
+              <dt className="text-ink-3">Office</dt>
+              <dd className="mt-1 font-semibold">{office.city}</dd>
             </div>
             <div>
-              <dt className="text-white/65">Hours</dt>
-              <dd className="mt-1 text-lg font-semibold">{office.hours}</dd>
-            </div>
-            <div>
-              <dt className="text-white/65">Platform users</dt>
-              <dd className="mt-1 text-lg font-semibold">
-                <a href="https://app.infinicitylabs.org" className="underline decoration-orange decoration-2 underline-offset-4">
-                  Sign in
-                </a>
-              </dd>
+              <dt className="text-ink-3">Hours</dt>
+              <dd className="mt-1 font-semibold">{office.hours}</dd>
             </div>
           </dl>
-        }
-      />
-
-      <Section labelledBy="form-title">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <H2 id="form-title">Send us a message</H2>
-            <p className="mt-6 text-ink-2">These four things help us reply with something useful the first time:</p>
-            <dl className="mt-6 border-t border-rule">
-              {helps.map((h) => (
-                <div key={h.k} className="border-b border-rule py-4">
-                  <dt className="font-semibold text-ink">{h.k}</dt>
-                  <dd className="mt-1 text-[0.9375rem] leading-relaxed text-ink-2">{h.v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="theme-light form-light bg-white lg:col-span-7 lg:col-start-6">
-            <ContactForm />
-          </div>
         </div>
+      </section>
+
+      <Section tone="mist" labelledBy="form-title">
+        <H2 id="form-title" className="max-w-[24ch]">
+          Four things that help us reply with something useful the first time
+        </H2>
+        <dl className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {helps.map((h) => (
+            <div key={h.k} className="border-t-2 border-orange pt-5">
+              <dt className="font-serif text-2xl font-bold text-ink">{h.k}</dt>
+              <dd className="mt-3 leading-relaxed text-ink-2">{h.v}</dd>
+            </div>
+          ))}
+        </dl>
       </Section>
 
-      <Section tone="mist" labelledBy="next-title">
+      <Section labelledBy="next-title">
         <H2 id="next-title">What happens after you write</H2>
         <ol className="mt-12 grid gap-10 md:grid-cols-3">
           {next.map((s, i) => (
@@ -96,30 +97,6 @@ export default function ContactPage() {
             </li>
           ))}
         </ol>
-      </Section>
-
-      <Section labelledBy="where-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <H2 id="where-title">Based in Fargo, North Dakota</H2>
-            <Lead className="mt-5">
-              We grew out of the SMART Lab at North Dakota State University. Many of the maps on this site show survey routes around Fargo.
-            </Lead>
-            <TextLink href="/about" className="mt-6">
-              About us
-            </TextLink>
-          </div>
-          <div className="lg:col-span-7">
-            <Image
-              src="/media/asset-map-fargo.webp"
-              alt="A map of Fargo with signs found on our survey routes"
-              width={1140}
-              height={818}
-              className="h-auto w-full border border-rule"
-              sizes="(min-width: 1024px) 55vw, 100vw"
-            />
-          </div>
-        </div>
       </Section>
 
       <Section tone="mist" labelledBy="cfaq-title">
