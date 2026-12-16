@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ClosingCta, H2, Section, TextLink } from "@/components/site/ui";
-import { ParallaxBreak, Statement, Ticker } from "@/components/site/patterns";
-import { platforms, services } from "@/content/catalog";
+import { platforms } from "@/content/catalog";
 import { office } from "@/content/company";
 import { team } from "@/content/team";
 import { PhotoHero } from "@/components/site/photo-hero";
@@ -32,24 +31,21 @@ export default function AboutPage() {
         lead="Automated data collection, AI-driven analysis and engineering consulting for transportation agencies and municipalities."
       />
 
-      {/* What we do: one sentence that fills in, then the facts */}
-      <section aria-labelledby="what-title" className="bg-white py-20 text-ink [color-scheme:light] lg:py-32">
-        <div className="wrap">
-          <h2 id="what-title" className="text-lg font-semibold text-ink-2">
-            Less time in the field, records that stay current
-          </h2>
-          <Statement
-            className="mt-6 max-w-[30ch] text-[2rem] leading-[1.2] sm:text-[2.75rem] lg:text-[3.25rem]"
-            text="Surveys go out of date, sign inventories live in spreadsheets and traffic counts are taken once and filed away. We help agencies keep their records current and put maintenance money where it matters most."
-          />
-          <div className="mt-16 grid gap-12 lg:grid-cols-12">
-            <div className="space-y-5 text-[1.0625rem] leading-relaxed text-ink-2 lg:col-span-7">
+      <Section labelledBy="what-title">
+        <div className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <H2 id="what-title">Less time in the field, records that stay current</H2>
+            <div className="mt-8 space-y-5 text-[1.0625rem] leading-relaxed text-ink-2">
               <p>
-                A survey vehicle or a crew&apos;s phone collects the video, our models extract what is in it, and an engineer checks the result before it is delivered.
+                Agencies spend a lot of time and money finding out what condition their roads are in. Surveys go out of date, sign inventories live in spreadsheets, and
+                traffic counts are taken once and filed away.
               </p>
               <p>
-                The same software we use is available to agencies that want to run studies themselves:{" "}
-                {platforms.map((p, i) => (
+                We help them spend less time in the field, keep asset records current and direct maintenance budgets where they matter most. A survey vehicle or a
+                crew&apos;s phone collects the video, our models extract what is in it, and an engineer checks the result before it is delivered.
+              </p>
+              <p>
+                The same software we use is available to agencies that want to run studies themselves: {platforms.map((p, i) => (
                   <span key={p.slug}>
                     <Link href={p.href} className="ulink font-semibold text-ink">
                       {p.name}
@@ -59,20 +55,20 @@ export default function AboutPage() {
                 ))}
               </p>
             </div>
-            <dl data-reveal="stagger" suppressHydrationWarning className="self-start border-t border-ink/20 lg:col-span-4 lg:col-start-9">
-              {facts.map((f, i) => (
-                <div key={f.k} style={{ ["--i" as string]: i }} className="border-b border-rule py-4">
-                  <dt className="text-sm text-ink-3">{f.k}</dt>
-                  <dd className="mt-1 font-semibold text-ink">{f.v}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
+          <dl className="self-start border-t border-ink/20 lg:col-span-4 lg:col-start-9">
+            {facts.map((f) => (
+              <div key={f.k} className="border-b border-rule py-4">
+                <dt className="text-sm text-ink-3">{f.k}</dt>
+                <dd className="mt-1 font-semibold text-ink">{f.v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      </section>
+      </Section>
 
-      {/* Origin: full-width photo that drifts */}
-      <ParallaxBreak src="/media/site/interchange.webp" alt="A highway bridge over a railway and fields, seen from directly above" height="min-h-[32rem] md:min-h-[75svh]">
+      {/* Origin */}
+      <Section tone="navy" labelledBy="origin-title">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <H2 id="origin-title" className="lg:col-span-5">
             Started in a university lab
@@ -87,7 +83,7 @@ export default function AboutPage() {
             </TextLink>
           </div>
         </div>
-      </ParallaxBreak>
+      </Section>
 
       {/* What we hold ourselves to */}
       <Section labelledBy="standard-title">
@@ -110,8 +106,6 @@ export default function AboutPage() {
           </div>
         </div>
       </Section>
-
-      <Ticker items={[...services.map((x) => x.short), ...platforms.map((x) => x.name)]} tone="navy" seconds={55} />
 
       {team.length > 0 && (
         <Section tone="mist" labelledBy="team-title">
