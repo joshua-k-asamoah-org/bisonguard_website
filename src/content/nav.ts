@@ -1,7 +1,9 @@
 /**
- * Header navigation. Items with `panel` open a full-width mega panel;
- * items with only `href` are ordinary links.
+ * Header navigation. Items with `panel` open a full-width panel; items with
+ * only `href` are ordinary links. Services and platforms come from catalog.ts.
  */
+import { platforms, services } from "@/content/catalog";
+
 export type NavLink = { label: string; href: string; description?: string; status?: string };
 export type NavGroup = { heading?: string; links: NavLink[] };
 export type NavPanel = {
@@ -11,80 +13,30 @@ export type NavPanel = {
 };
 export type NavItem = { id: string; label: string; href: string; panel?: NavPanel };
 
+const serviceLink = (s: (typeof services)[number]): NavLink => ({ label: s.name, href: s.href, description: s.line });
+
 export const nav: NavItem[] = [
   {
-    id: "products",
-    label: "Products",
-    href: "/products",
+    id: "services",
+    label: "Services",
+    href: "/services",
     panel: {
-      intro: "Software that reads road and traffic video and writes the record.",
-      all: { label: "All products", href: "/products" },
+      intro: "Start from the problem. Each service covers the method and the deliverables.",
+      all: { label: "All services", href: "/services" },
       groups: [
-        {
-          links: [
-            {
-              label: "AdAMS",
-              href: "/products/adams",
-              description: "Drive video → mapped assets, rated pavement defects",
-              status: "In service",
-            },
-            {
-              label: "TMC",
-              href: "/products/traffic-management",
-              description: "Live cameras → monitoring, recordings, traffic analysis",
-              status: "In service",
-            },
-            {
-              label: "Turnflow",
-              href: "/products/turnflow",
-              description: "Intersection video → movement counts, engineering reports",
-              status: "In service",
-            },
-            {
-              label: "RoadLogger",
-              href: "/products/roadlogger",
-              description: "Field inspections → cases tracked to repair",
-              status: "In service",
-            },
-            {
-              label: "BisonGuard",
-              href: "/products/bisonguard",
-              description: "Range cameras → wildlife alerts, evidence, trends",
-              status: "Pilot",
-            },
-          ],
-        },
+        { heading: "Roads and assets", links: services.filter((s) => s.group === "Roads and assets").map(serviceLink) },
+        { heading: "Traffic", links: services.filter((s) => s.group === "Traffic").map(serviceLink) },
       ],
     },
   },
   {
-    id: "solutions",
-    label: "Solutions",
-    href: "/solutions",
+    id: "platforms",
+    label: "Platforms",
+    href: "/platforms",
     panel: {
-      intro: "Start from the problem. Each solution shows the method and a project where we've done it.",
-      all: { label: "All solutions", href: "/solutions" },
-      groups: [
-        {
-          heading: "Roads and assets",
-          links: [
-            { label: "Road asset inventory", href: "/solutions/road-asset-inventory", description: "Signs, markings, guardrails" },
-            { label: "Pavement condition", href: "/solutions/pavement-condition", description: "Roughness, distress, PCI" },
-            { label: "Field inspection", href: "/solutions/field-inspection", description: "Issues and cases from the field" },
-          ],
-        },
-        {
-          heading: "Traffic",
-          links: [
-            { label: "Traffic studies", href: "/solutions/traffic-studies", description: "Counts, headways, occupancy" },
-            { label: "Traffic operations", href: "/solutions/traffic-operations", description: "Live cameras and incidents" },
-          ],
-        },
-        {
-          heading: "Beyond the road",
-          links: [{ label: "Herd monitoring", href: "/solutions/herd-monitoring", description: "Livestock on open range" }],
-        },
-      ],
+      intro: "The software behind our services, available to agencies that want to run studies and manage their network in-house.",
+      all: { label: "All platforms", href: "/platforms" },
+      groups: [{ links: platforms.map((p) => ({ label: p.name, href: p.href, description: p.line })) }],
     },
   },
   {
@@ -92,38 +44,37 @@ export const nav: NavItem[] = [
     label: "Research",
     href: "/research",
     panel: {
-      intro: "Applied research by our team in pavement analysis, traffic safety and multimodal AI.",
+      intro: "Applied research in computer vision and transportation engineering, carried into the services and platforms.",
       all: { label: "Research overview", href: "/research" },
       groups: [
         {
           links: [
-            { label: "Pavement analysis", href: "/research#pavement", description: "Distress, roughness, condition indices" },
-            { label: "Traffic safety", href: "/research#traffic-safety", description: "Anomalies, violations, driver behaviour" },
-            { label: "Multimodal AI", href: "/research#multimodal", description: "Vision-language models for roads" },
+            { label: "Pavement analysis", href: "/research#pavement", description: "Condition indices from images, roughness from phone sensors" },
+            { label: "Traffic safety", href: "/research#traffic-safety", description: "Anomalies, violations and driver behaviour in video" },
+            { label: "Multimodal AI", href: "/research#multimodal", description: "Vision-language models that answer questions about road video" },
+            { label: "Mobility", href: "/research#mobility", description: "Traffic prediction and traffic parameters from sensors" },
           ],
         },
       ],
     },
   },
   {
-    id: "company",
-    label: "Company",
-    href: "/company",
+    id: "about",
+    label: "About",
+    href: "/about",
     panel: {
-      intro: "Engineers and researchers who would rather see a model run on a live network than sit in a paper.",
-      all: { label: "About InfiniCity Labs", href: "/company" },
+      intro: "A smart infrastructure company in Fargo, North Dakota, spun out of the SMART Lab at North Dakota State University.",
+      all: { label: "About InfiniCity Labs", href: "/about" },
       groups: [
         {
           links: [
-            { label: "About", href: "/company", description: "What we do and how we work" },
-            { label: "Team", href: "/company/team", description: "The people behind the products" },
-            { label: "Careers", href: "/company/careers", description: "Engineering and research roles" },
-            { label: "Questions", href: "/faq", description: "Answers before you get in touch" },
-            { label: "Contact", href: "/contact", description: "Write to us" },
+            { label: "About us", href: "/about", description: "Who we are, where we come from and how we work" },
+            { label: "Our approach", href: "/approach", description: "The four steps of every engagement" },
+            { label: "Who we serve", href: "/who-we-serve", description: "State DOTs, local agencies, MPOs and engineering firms" },
+            { label: "Contact", href: "/contact", description: "Fargo, North Dakota. Mon to Fri, 8:00 AM to 5:00 PM CT" },
           ],
         },
       ],
     },
   },
-  { id: "work", label: "Work", href: "/work" },
 ];

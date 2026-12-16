@@ -4,67 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/logo";
-import { nav as siteNav, type NavItem, type NavPanel } from "@/content/nav";
+import { nav, type NavItem, type NavPanel } from "@/content/nav";
 import { cn } from "@/lib/utils";
 
-/** Header labels and order. Dropdown contents come unchanged from content/nav. */
-const HEADER_ITEMS: { id: string; label: string }[] = [
-  { id: "solutions", label: "Services" },
-  { id: "products", label: "Platforms" },
-  { id: "research", label: "Research" },
-  { id: "company", label: "About" },
-];
-/** Services: the four lines of work, linked to the closest solution page, in two titled groups. */
-const servicesLinks = [
-  {
-    label: "Roadway data collection and engineering services",
-    href: "/solutions/road-asset-inventory",
-    description: "Road assets and pavement condition, recorded from routine drives",
-  },
-  {
-    label: "Traffic data collection",
-    href: "/solutions/traffic-studies",
-    description: "Counts, turning movements and headways from intersection video",
-  },
-  {
-    label: "Traffic intelligence assessment and analysis",
-    href: "/solutions",
-    description: "Study results turned into engineering reports and recommendations",
-  },
-  {
-    label: "Traffic management solutions",
-    href: "/solutions/traffic-operations",
-    description: "Live camera monitoring, recordings and incident response",
-  },
-];
-
-const nav: NavItem[] = HEADER_ITEMS.flatMap(({ id, label }): NavItem[] => {
-  const item = siteNav.find((n) => n.id === id);
-  if (!item) return [];
-  if (id === "solutions" && item.panel) {
-    const services: NavPanel = {
-      intro: "Start from the problem. Each service covers the method and the deliverables.",
-      all: { label: "All services", href: "/solutions" },
-      groups: [
-        { heading: "Roads and assets", links: servicesLinks.slice(0, 1) },
-        { heading: "Traffic", links: servicesLinks.slice(1) },
-      ],
-    };
-    return [{ ...item, label, panel: services }];
-  }
-  if (id === "products" && item.panel) {
-    // Platforms: no status badges, and BisonGuard is left out.
-    const groups = item.panel.groups.map((g) => ({
-      ...g,
-      links: g.links.filter((l) => l.label !== "BisonGuard").map((l) => ({ ...l, status: undefined })),
-    }));
-    return [{ ...item, label, panel: { ...item.panel, groups } }];
-  }
-  return [{ ...item, label }];
-});
-
 const SIGN_IN_URL = "https://app.infinicitylabs.org";
-const DEMO_HREF = "/contact";
+const DEMO_HREF = "/request-a-demo";
 const demoButton =
   "inline-flex min-h-11 items-center justify-center bg-[#CC4410] px-5 text-[0.9375rem] font-semibold text-white transition-colors duration-200 hover:bg-[#b03a0b] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none";
 

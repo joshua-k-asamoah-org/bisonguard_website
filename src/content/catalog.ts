@@ -1,0 +1,204 @@
+/**
+ * The four services and four platforms. The header menu, footer, home page and
+ * overview pages all read from here, so a name or link changes in one place.
+ */
+
+export type Img = { src: string; alt: string; width: number; height: number };
+
+export type Service = {
+  slug: string;
+  href: string;
+  name: string;
+  /** Short name for tight places */
+  short: string;
+  group: "Roads and assets" | "Traffic";
+  /** One line for menus */
+  line: string;
+  /** Two sentences for overviews */
+  summary: string;
+  covers: string[];
+  deliverables: string;
+  image: Img;
+};
+
+export const services: Service[] = [
+  {
+    slug: "roadway-data-collection",
+    href: "/services/roadway-data-collection",
+    name: "Roadway data collection and engineering services",
+    short: "Roadway data and engineering",
+    group: "Roads and assets",
+    line: "Pavement condition, roadway assets and field reporting, collected and rated",
+    summary:
+      "Pavement condition surveys rated to ASTM D6433, roadway asset inventories with MUTCD sign codes, and smartphone collection with RoadLogger. Every result is checked by an engineer before it reaches you.",
+    covers: ["Pavement condition surveys and PCI", "Asset extraction and sign inventories", "RoadLogger mobile data collection"],
+    deliverables: "PCI by segment, a geolocated asset inventory, distress and asset imagery, GIS layers and a network condition report.",
+    image: {
+      src: "/images/real/adams-recordings-gyroscope.webp",
+      alt: "The AdAMS recordings workspace: nine survey legs recorded on July 27, a road frame with work-zone signs and cones, and the gyroscope trace for the selected recording",
+      width: 1295,
+      height: 727,
+    },
+  },
+  {
+    slug: "traffic-data-collection",
+    href: "/services/traffic-data-collection",
+    name: "Traffic data collection",
+    short: "Traffic data collection",
+    group: "Traffic",
+    line: "Turning movement counts, vehicle classes, pedestrians, speed and queues",
+    summary:
+      "Video-based counts at intersections and along corridors, from your existing cameras or our temporary deployments. Turning movements in 15-minute intervals, FHWA vehicle classes, pedestrian and bicycle volumes, speed, delay and queues.",
+    covers: ["Turning movement counts", "FHWA 13-category classification", "Pedestrian, bicycle, speed and queue studies"],
+    deliverables: "Count summaries, annotated video and technical memoranda.",
+    image: {
+      src: "/images/real/turnflow-vehicle-counting.webp",
+      alt: "The Turnflow dashboard for a vehicle counting research project, with an overhead intersection camera and the twelve movement counters",
+      width: 1293,
+      height: 738,
+    },
+  },
+  {
+    slug: "traffic-intelligence",
+    href: "/services/traffic-intelligence",
+    name: "Traffic intelligence assessment and analysis",
+    short: "Traffic intelligence and analysis",
+    group: "Traffic",
+    line: "Safety audits, signal retiming, maintenance priorities and network reporting",
+    summary:
+      "We combine pavement, asset, traffic and safety data to find where the risk is and where the money should go. Findings arrive as reports and dashboards your decision makers can use directly.",
+    covers: ["Intersection safety audits", "Signal retiming and coordination", "Maintenance prioritization and performance reporting"],
+    deliverables: "Technical reports, prioritized recommendations and performance dashboards.",
+    image: {
+      src: "/media/products/turnflow/analysis.webp",
+      alt: "A traffic intelligence view in Turnflow: movement volumes by approach and a diagram of the paths through the intersection",
+      width: 1235,
+      height: 867,
+    },
+  },
+  {
+    slug: "traffic-management",
+    href: "/services/traffic-management",
+    name: "Traffic management solutions",
+    short: "Traffic management",
+    group: "Traffic",
+    line: "Live and recorded camera monitoring, automated studies and safety events",
+    summary:
+      "We set up and run the Traffic Management Control System on your camera network: live and recorded feeds, intersection operations monitoring, automated turning movement counts and safety event review.",
+    covers: ["Live camera wall and camera map", "Scheduled and incident recordings", "Automated counts and safety event review"],
+    deliverables: "A configured TMC workspace, recordings, traffic studies and event reports for your operations team.",
+    image: {
+      src: "/media/products/tmc/results.webp",
+      alt: "A TMC analysis result: a highway camera with a box drawn on a large bus or truck, beside volume, speed and occupancy figures",
+      width: 1719,
+      height: 865,
+    },
+  },
+];
+
+export type Platform = {
+  slug: string;
+  href: string;
+  name: string;
+  fullName?: string;
+  line: string;
+  summary: string;
+  capabilities: string[];
+  image: Img & { frame: "browser" | "phone"; title?: string };
+  signIn?: string;
+};
+
+export const platforms: Platform[] = [
+  {
+    slug: "adams",
+    href: "/platforms/adams",
+    name: "AdAMS",
+    fullName: "Advanced Asset and Infrastructure Management System",
+    line: "Pavement condition, asset inventories, recordings and work orders on one map",
+    summary:
+      "A cloud platform for monitoring, analysing and managing a roadway network. Pavement condition, asset inventories, field recordings and work orders sit together on one map.",
+    capabilities: [
+      "Signs located and coded to MUTCD, with the frame each was found in",
+      "Pavement distress and condition segments mapped across the network",
+      "Work orders, reports, sharing, user roles and an API",
+    ],
+    image: {
+      src: "/images/real/adams-assets-map-fargo.webp",
+      alt: "The AdAMS assets map of Fargo with sign markers along the survey routes and the record for a Do Not Enter sign, MUTCD code R5-1, with its photo and GPS position",
+      width: 1293,
+      height: 714,
+      frame: "browser",
+      title: "AdAMS · Assets map",
+    },
+    signIn: "https://app.infinicitylabs.org",
+  },
+  {
+    slug: "tmc",
+    href: "/platforms/tmc",
+    name: "TMC",
+    fullName: "Traffic Management Control System",
+    line: "Live and recorded camera feeds, traffic studies and safety events",
+    summary:
+      "Processes live and recorded camera feeds to monitor intersection operations, automate traffic studies and flag safety events across a city network.",
+    capabilities: [
+      "Every connected camera on one map and one live wall",
+      "Recordings on a schedule or started when an incident unfolds",
+      "Volume, speed, occupancy and density from the footage",
+    ],
+    image: {
+      src: "/media/products/tmc/card-analysis.webp",
+      alt: "A TMC analysis summary for a highway camera, with a detected bus or truck boxed in the frame and its measures beside it",
+      width: 1456,
+      height: 908,
+      frame: "browser",
+      title: "TMC · Analysis",
+    },
+    signIn: "https://app.infinicitylabs.org",
+  },
+  {
+    slug: "roadlogger",
+    href: "/platforms/roadlogger",
+    name: "RoadLogger",
+    line: "A smartphone as a roadway data collection instrument",
+    summary:
+      "Inspectors and crews record geotagged video, GPS and motion data on routine drives and report defects as they find them. Recordings sync to the cloud and reports become cases in the Road Operation Center.",
+    capabilities: [
+      "Video, GPS, accelerometer and gyroscope from a phone on the dashboard",
+      "Defects, damaged assets and debris reported from the field",
+      "Cases ranked by severity on a shared map, followed to repair",
+    ],
+    image: {
+      src: "/images/real/roadlogger-phone-giffard.webp",
+      alt: "RoadLogger on a phone: recording 1 of 6 from the Giffard to Downtown route, a road frame and the GPS trace with 60 points",
+      width: 322,
+      height: 700,
+      frame: "phone",
+    },
+    signIn: "https://app.infinicitylabs.org",
+  },
+  {
+    slug: "turnflow",
+    href: "/platforms/turnflow",
+    name: "Turnflow",
+    line: "Turning movement counts from intersection video",
+    summary:
+      "Draw the approaches on an intersection camera, run the count and review every passage. Turnflow returns movement counts by interval and an engineering report.",
+    capabilities: [
+      "Zones drawn on each approach of a recorded or public camera",
+      "Twelve movements counted, each passage kept as evidence",
+      "Results compared, reviewed and exported as a report",
+    ],
+    image: {
+      src: "/media/products/turnflow/camera9-annotated.webp",
+      alt: "Turnflow's annotated output for Camera 9: tracked vehicles boxed at the intersection and the movement counts beside the video",
+      width: 1920,
+      height: 1080,
+      frame: "browser",
+      title: "Turnflow · Annotated output",
+    },
+    signIn: "https://turnflow.infinicitylabs.org/signin",
+  },
+];
+
+export const getService = (slug: string) => services.find((s) => s.slug === slug)!;
+export const getPlatform = (slug: string) => platforms.find((p) => p.slug === slug)!;
