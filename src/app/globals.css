@@ -21,11 +21,28 @@
   --color-accent: oklch(0.82 0.15 78);
   --color-danger: oklch(0.7 0.19 25);
 
-  --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  /* Two typefaces: Arvo for large headings, IBM Plex Sans for everything else */
+  --font-display: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
   /* Large headings only: hero, page and section titles */
   --font-serif: var(--font-arvo), ui-serif, Georgia, serif;
-  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand palette, 60/30/10: white and light grey, navy, one orange */
+  --color-paper: #ffffff;
+  --color-mist: #f3f4f6;
+  --color-rule: #dde1e7;
+  --color-ink: #12151c;
+  --color-ink-2: #444c5a;
+  --color-ink-3: #5f6776;
+  --color-navy: #12151c;
+  --color-navy-2: #1b1f28;
+  --color-navy-3: #2a2f3b;
+  --color-orange: #ff5f1f;
+  /* Buttons with white text: #cc4410 is 4.8:1 with white, hover #b03a0b */
+  --color-orange-btn: #cc4410;
+  --color-orange-btn-hover: #b03a0b;
+  --shadow-frame: 0 24px 60px -28px rgb(18 21 28 / 0.45);
 
   /* Square corners everywhere; rounded-full stays for dots and round controls */
   --radius-xs: 0px;
@@ -79,6 +96,9 @@
   }
   p {
     text-wrap: pretty;
+  }
+  .font-mono {
+    font-variant-numeric: tabular-nums;
   }
   ::selection {
     background: var(--color-primary);

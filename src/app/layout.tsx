@@ -1,16 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Arvo, Instrument_Sans, Schibsted_Grotesk } from "next/font/google";
+import { Arvo, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 import CookieConsent from "@/components/cookie-consent";
 import { site } from "@/content/site";
 
-const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
-const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted", display: "swap" });
+// Body, navigation, buttons and small headings.
+const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex", display: "swap" });
 // Slab serif for large headings only.
 const arvo = Arvo({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-arvo", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -44,7 +43,7 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${instrument.variable} ${schibsted.variable} ${geistMono.variable} ${arvo.variable}`}>
+    <html lang="en" className={`${plex.variable} ${arvo.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <SiteHeader />

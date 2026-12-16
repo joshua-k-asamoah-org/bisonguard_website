@@ -113,7 +113,7 @@ export default function Hero() {
               >
                 Talk to us
               </Link>
-              <Link href="/products" className="text-link text-white">
+              <Link href="/platforms" className="text-link text-white">
                 See our platforms
               </Link>
             </div>

@@ -1,0 +1,197 @@
+/**
+ * Figures drawn from published standards, used across the services pages.
+ * Each one shows a real scale or count, never decoration.
+ */
+import { cn } from "@/lib/utils";
+
+/** Pavement Condition Index bands, as rated under ASTM D6433. */
+export const pciBands = [
+  { name: "Good", range: "86–100", from: 86, to: 100, color: "#1f7a3c" },
+  { name: "Satisfactory", range: "71–85", from: 71, to: 85, color: "#76b043" },
+  { name: "Fair", range: "56–70", from: 56, to: 70, color: "#e9c234" },
+  { name: "Poor", range: "41–55", from: 41, to: 55, color: "#e8892b" },
+  { name: "Very Poor", range: "26–40", from: 26, to: 40, color: "#cf3f2a" },
+  { name: "Serious", range: "11–25", from: 11, to: 25, color: "#8c1d1d" },
+  { name: "Failed", range: "0–10", from: 0, to: 10, color: "#5b606b" },
+];
+
+export const asphaltDistresses = [
+  "Alligator (fatigue) cracking",
+  "Longitudinal and transverse cracking",
+  "Block cracking",
+  "Potholes",
+  "Patching and utility cuts",
+  "Raveling",
+  "Rutting",
+];
+
+/** The PCI scale as a ruled table with a colour swatch per band. */
+export function PciScale({ className, dark = false }: { className?: string; dark?: boolean }) {
+  return (
+    <figure className={className}>
+      <figcaption className={cn("flex items-baseline justify-between text-sm font-semibold", dark ? "text-white" : "text-ink")}>
+        <span>Pavement Condition Index</span>
+        <span className={cn("font-normal", dark ? "text-white/60" : "text-ink-3")}>0 to 100, ASTM D6433</span>
+      </figcaption>
+      <ol className={cn("mt-4 border-t", dark ? "border-white/15" : "border-rule")}>
+        {pciBands.map((b) => (
+          <li key={b.name} className={cn("grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 border-b py-2.5", dark ? "border-white/15" : "border-rule")}>
+            <span aria-hidden className="h-4 w-full" style={{ background: b.color }} />
+            <span className={cn("text-[0.9375rem] font-medium", dark ? "text-white" : "text-ink")}>{b.name}</span>
+            <span className={cn("font-mono text-[0.9375rem]", dark ? "text-white/70" : "text-ink-2")}>{b.range}</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  );
+}
+
+/** The same scale as one horizontal bar from 0 to 100. */
+export function PciBar({ className }: { className?: string }) {
+  const bands = [...pciBands].reverse();
+  return (
+    <div className={className}>
+      <div className="flex h-3 w-full" aria-hidden>
+        {bands.map((b) => (
+          <span key={b.name} style={{ background: b.color, width: `${b.to - b.from + 1}%` }} />
+        ))}
+      </div>
+      <div className="mt-2 flex justify-between font-mono text-xs text-ink-3" aria-hidden>
+        <span>0</span>
+        <span>25</span>
+        <span>50</span>
+        <span>75</span>
+        <span>100</span>
+      </div>
+    </div>
+  );
+}
+
+/** FHWA vehicle classification, 13 categories. */
+export const fhwaClasses = [
+  "Motorcycles",
+  "Passenger cars",
+  "Other two-axle, four-tire single-unit vehicles",
+  "Buses",
+  "Two-axle, six-tire single-unit trucks",
+  "Three-axle single-unit trucks",
+  "Four or more axle single-unit trucks",
+  "Four or fewer axle single-trailer trucks",
+  "Five-axle single-trailer trucks",
+  "Six or more axle single-trailer trucks",
+  "Five or fewer axle multi-trailer trucks",
+  "Six-axle multi-trailer trucks",
+  "Seven or more axle multi-trailer trucks",
+];
+
+/**
+ * The twelve turning movements at a four-leg intersection: each approach
+ * (northbound, southbound, eastbound, westbound) turns left, goes through or
+ * turns right. Arrows are drawn for each approach in its own lane.
+ */
+export function TurningMovements({ className, dark = false }: { className?: string; dark?: boolean }) {
+  const road = dark ? "#2a2f3b" : "#e6e8ec";
+  const edge = dark ? "rgba(255,255,255,0.25)" : "#c9ced6";
+  const ink = dark ? "#ffffff" : "#12151c";
+  const muted = dark ? "rgba(255,255,255,0.6)" : "#5f6776";
+  // One approach drawn for northbound (coming up from the bottom, right-hand lane),
+  // then rotated for the other three.
+  const approach = (
+    <g>
+      {/* through */}
+      <path d="M212 330 V170" stroke={ink} strokeWidth="2.5" fill="none" markerEnd="url(#tm-arrow)" />
+      {/* left */}
+      <path d="M212 330 V232 Q212 175 155 175 H100" stroke={ink} strokeWidth="2.5" fill="none" markerEnd="url(#tm-arrow)" />
+      {/* right */}
+      <path d="M212 330 V262 Q212 238 236 238 H300" stroke="#ff5f1f" strokeWidth="2.5" fill="none" markerEnd="url(#tm-arrow-o)" />
+    </g>
+  );
+  return (
+    <figure className={className}>
+      <svg viewBox="0 0 400 400" role="img" aria-labelledby="tm-title" className="h-auto w-full">
+        <title id="tm-title">
+          A four-leg intersection with twelve movements: left, through and right for the northbound, southbound, eastbound and westbound approaches
+        </title>
+        <defs>
+          <marker id="tm-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill={ink} />
+          </marker>
+          <marker id="tm-arrow-o" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#ff5f1f" />
+          </marker>
+        </defs>
+        <rect x="150" y="0" width="100" height="400" fill={road} />
+        <rect x="0" y="150" width="400" height="100" fill={road} />
+        <path d="M150 0 V150 H0 M250 0 V150 H400 M150 400 V250 H0 M250 400 V250 H400" stroke={edge} strokeWidth="1.5" fill="none" />
+        <path d="M200 0 V140 M200 260 V400 M0 200 H140 M260 200 H400" stroke={edge} strokeWidth="1.5" strokeDasharray="8 8" fill="none" />
+        {[0, 90, 180, 270].map((r) => (
+          <g key={r} transform={`rotate(${r} 200 200)`} opacity={r === 0 ? 1 : 0.55}>
+            {approach}
+          </g>
+        ))}
+        <g fontFamily="var(--font-plex)" fontSize="15" fontWeight="600" fill={muted} textAnchor="middle">
+          <text x="212" y="392">NB</text>
+          <text x="188" y="20">SB</text>
+          <text x="22" y="218">EB</text>
+          <text x="378" y="190">WB</text>
+        </g>
+      </svg>
+    </figure>
+  );
+}
+
+/**
+ * Conflict points at a four-leg intersection with two-way approaches:
+ * 16 crossing, 8 merging and 8 diverging, 32 in all.
+ */
+export function ConflictPoints({ className, dark = false }: { className?: string; dark?: boolean }) {
+  const road = dark ? "#2a2f3b" : "#e6e8ec";
+  const edge = dark ? "rgba(255,255,255,0.25)" : "#c9ced6";
+  const label = dark ? "#ffffff" : "#12151c";
+  // Crossing points: a 4 x 4 grid where the through and left paths cross inside the box.
+  const crossing: [number, number][] = [];
+  for (const x of [164, 188, 212, 236]) for (const y of [164, 188, 212, 236]) crossing.push([x, y]);
+  // Merging and diverging: two on each leg, at the mouth of the intersection.
+  const merging: [number, number][] = [
+    [178, 140], [222, 260], [140, 222], [260, 178],
+    [190, 128], [210, 272], [128, 210], [272, 190],
+  ];
+  const diverging: [number, number][] = [
+    [222, 140], [178, 260], [140, 178], [260, 222],
+    [234, 128], [166, 272], [128, 166], [272, 234],
+  ];
+  return (
+    <figure className={className}>
+      <svg viewBox="0 0 400 400" role="img" aria-labelledby="cp-title" className="h-auto w-full">
+        <title id="cp-title">Conflict points at a four-leg intersection: 16 crossing, 8 merging and 8 diverging</title>
+        <rect x="150" y="0" width="100" height="400" fill={road} />
+        <rect x="0" y="150" width="400" height="100" fill={road} />
+        <path d="M150 0 V150 H0 M250 0 V150 H400 M150 400 V250 H0 M250 400 V250 H400" stroke={edge} strokeWidth="1.5" fill="none" />
+        <path d="M200 0 V120 M200 280 V400 M0 200 H120 M280 200 H400" stroke={edge} strokeWidth="1.5" strokeDasharray="8 8" fill="none" />
+        {crossing.map(([x, y], i) => (
+          <circle key={`c${i}`} cx={x} cy={y} r="6" fill="#ff5f1f" />
+        ))}
+        {merging.map(([x, y], i) => (
+          <rect key={`m${i}`} x={x - 5} y={y - 5} width="10" height="10" fill={label} />
+        ))}
+        {diverging.map(([x, y], i) => (
+          <path key={`d${i}`} d={`M${x} ${y - 6} L${x + 6} ${y + 5} L${x - 6} ${y + 5} Z`} fill="none" stroke={label} strokeWidth="2" />
+        ))}
+      </svg>
+      <figcaption className={cn("mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm", dark ? "text-white/75" : "text-ink-2")}>
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden className="h-3 w-3 rounded-full bg-orange" />16 crossing
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden className={cn("h-3 w-3", dark ? "bg-white" : "bg-ink")} />8 merging
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3">
+            <path d="M6 1 L11 11 L1 11 Z" fill="none" stroke={label} strokeWidth="1.6" />
+          </svg>
+          8 diverging
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
