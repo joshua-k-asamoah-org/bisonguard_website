@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import ContactForm from "@/components/contact-form";
 import { Accordion } from "@/components/site/motion-bits";
 import { BrowserFrame, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { platforms } from "@/content/catalog";
+import { DeskAndPhone, Desktop, real } from "@/components/site/devices";
 import { faqGroups } from "@/content/faqs";
 import { site } from "@/content/site";
 
@@ -32,31 +32,33 @@ export default function RequestDemoPage() {
   ];
   return (
     <>
-      {/* Opening with the form beside the title */}
-      <section className="-mt-[4.5rem] bg-navy pt-[4.5rem] text-white">
-        <div className="wrap grid gap-12 pt-14 pb-20 lg:grid-cols-12 lg:pt-20 lg:pb-28">
+      <section className="overflow-clip bg-mist pt-12 pb-20 text-ink [color-scheme:light] lg:pt-14 lg:pb-24">
+        <div className="wrap grid gap-14 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
             <h1 className="t-h1 max-w-[14ch]">See the platforms on data like yours</h1>
-            <p className="mt-6 text-[1.0625rem] leading-relaxed text-white/80 sm:text-lg">
-              A live session with our team. Tell us which platform you are interested in and what you manage, and we will set up the demo around it.
+            <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">
+              Tell us which platform and what you manage, and we will set up a live session around it.
             </p>
-            <ul className="mt-10 space-y-4 border-t border-white/15 pt-8">
-              {platforms.map((p) => (
-                <li key={p.slug} className="flex gap-4">
-                  <span className="w-28 shrink-0 font-semibold">{p.name}</span>
-                  <span className="text-white/70">{p.line}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-10 text-white/70">
+            <div className="theme-light form-light mt-8 bg-white p-6 sm:p-8">
+              <ContactForm />
+            </div>
+            <p className="mt-6 text-ink-2">
               Prefer email?{" "}
-              <a href={`mailto:${site.email}`} className="font-semibold text-white underline decoration-orange decoration-2 underline-offset-4">
+              <a href={`mailto:${site.email}`} className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">
                 {site.email}
               </a>
             </p>
           </div>
-          <div className="theme-light form-light bg-white p-6 text-ink sm:p-10 lg:col-span-7">
-            <ContactForm />
+          <div className="lg:col-span-7 lg:pt-28">
+            <DeskAndPhone shot={real.assetsMap} phoneAt="left" priority className="lg:w-[64vw] lg:max-w-none" />
+            <ul className="mt-12 grid gap-x-8 gap-y-5 border-t border-rule pt-8 sm:grid-cols-2">
+              {platforms.map((p) => (
+                <li key={p.slug}>
+                  <span className="font-semibold text-ink">{p.name}</span>
+                  <span className="mt-1 block text-ink-2">{p.line}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -83,18 +85,12 @@ export default function RequestDemoPage() {
                 </TextLink>
               </div>
               <div className="lg:col-span-8">
-                {p.image.frame === "phone" ? (
-                  <div className="flex justify-center gap-6 bg-mist py-10">
-                    <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} className="h-auto w-[40%] max-w-[15rem]" sizes="15rem" />
-                    <Image
-                      src="/media/products/roadlogger/visit-1.webp"
-                      alt="A RoadLogger inspection photo of cracked concrete beside a painted curb"
-                      width={720}
-                      height={1280}
-                      className="h-auto w-[34%] max-w-[12rem] self-end"
-                      sizes="12rem"
-                    />
-                  </div>
+                {p.slug === "adams" ? (
+                  <Desktop shot={real.annotate} light sizes="(min-width: 1024px) 60vw, 100vw" />
+                ) : p.slug === "roadlogger" ? (
+                  <Desktop shot={real.roc} sizes="(min-width: 1024px) 60vw, 100vw" />
+                ) : p.slug === "turnflow" ? (
+                  <Desktop shot={real.turnflow} sizes="(min-width: 1024px) 60vw, 100vw" />
                 ) : (
                   <BrowserFrame {...p.image} sizes="(min-width: 1024px) 60vw, 100vw" />
                 )}
