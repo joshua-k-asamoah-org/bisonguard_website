@@ -97,15 +97,19 @@ export function DeskAndPhone({
   phoneAt = "left",
   className,
   priority,
+  light,
+  sizes,
 }: {
   shot: Shot;
   phoneAt?: "left" | "right";
   className?: string;
   priority?: boolean;
+  light?: boolean;
+  sizes?: string;
 }) {
   return (
     <div className={cn("relative", phoneAt === "left" ? "pl-[8%]" : "pr-[8%]", "pb-[6%]", className)}>
-      <Desktop shot={shot} priority={priority} />
+      <Desktop shot={shot} priority={priority} light={light} sizes={sizes} />
       <Phone
         priority={priority}
         className={cn("absolute bottom-0 w-[17%] max-w-[15rem]", phoneAt === "left" ? "left-0" : "right-0")}
