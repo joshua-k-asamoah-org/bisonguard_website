@@ -51,25 +51,25 @@ export default function RoadwayPage() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-paper pt-12 text-ink [color-scheme:light] lg:pt-16">
+      <section className="bg-paper pt-8 text-ink [color-scheme:light]">
         <div className="wrap text-center">
           <p className="text-ink-2">
             <Link href="/services" className="underline decoration-orange decoration-2 underline-offset-4">
               Services
             </Link>
           </p>
-          <h1 className="t-h1 mx-auto mt-5 max-w-[20ch]">Roadway data collection and engineering services</h1>
-          <p className="mx-auto mt-6 max-w-[42rem] text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg">
+          <h1 className="mx-auto mt-3 max-w-[26ch] font-serif text-[2.25rem] leading-[1.1] font-bold sm:text-[2.75rem]">Roadway data collection and engineering services</h1>
+          <p className="mx-auto mt-4 max-w-[42rem] text-[1.0625rem] leading-relaxed text-ink-2">
             Pavement rated to ASTM D6433, every sign and roadside asset on a map, and a phone your crews can drive with.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button href="/contact">Ask for a survey quote</Button>
             <Button href="/platforms/adams" kind="outline-dark">
               See AdAMS
             </Button>
           </div>
         </div>
-        <div className="wrap mt-10 lg:mt-14">
+        <div className="wrap mt-7 lg:mt-8">
           <div className="relative overflow-hidden">
             <Image
               src="/media/products/adams/crack-detect.webp"
@@ -78,7 +78,7 @@ export default function RoadwayPage() {
               height={760}
               priority
               sizes="(min-width: 1280px) 1200px, 100vw"
-              className="block aspect-[16/7] h-auto w-full object-cover object-[center_78%]"
+              className="block aspect-[16/9] h-auto w-full object-cover object-bottom sm:aspect-[8/3]"
             />
             <div className="absolute inset-x-0 bottom-0 flex h-2.5" aria-hidden>
               {[...pciBands].reverse().map((b) => (
