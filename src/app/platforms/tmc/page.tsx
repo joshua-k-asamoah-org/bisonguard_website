@@ -3,7 +3,7 @@ import { Accordion } from "@/components/site/motion-bits";
 import { productFaqs } from "@/content/faqs";
 import Image from "next/image";
 import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
-import { ScreenTabs, Statement } from "@/components/site/patterns";
+import { ScreenTabs } from "@/components/site/patterns";
 import { getPlatform } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
@@ -99,21 +99,23 @@ export default function TmcPage() {
         </div>
       </Section>
 
-      {/* Who uses it: a sentence that fills in as you read */}
-      <section aria-labelledby="who-title" className="bg-mist py-20 text-ink [color-scheme:light] lg:py-32">
-        <div className="wrap">
-          <h2 id="who-title" className="text-lg font-semibold text-ink-2">
+      {/* Who uses it */}
+      <Section labelledBy="who-title">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <H2 id="who-title" className="lg:col-span-5">
             Who uses TMC
-          </h2>
-          <Statement
-            className="mt-6 max-w-[32ch] text-[2rem] leading-[1.2] sm:text-[2.75rem] lg:text-[3.25rem]"
-            text="Traffic management centers, city transportation departments, and corridor and signal engineers. If you would rather we set it up and run it on your cameras, that is our traffic management service."
-          />
-          <TextLink href="/services/traffic-management" className="mt-10">
-            Traffic management service
-          </TextLink>
+          </H2>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <Lead>
+              Traffic management centers, city transportation departments, and corridor and signal engineers. If you would rather we set it up and run it on your cameras,
+              that is our traffic management service.
+            </Lead>
+            <TextLink href="/services/traffic-management" className="mt-6">
+              Traffic management service
+            </TextLink>
+          </div>
         </div>
-      </section>
+      </Section>
 
       <Section tone="mist" labelledBy="pfaq-title">
         <div className="grid gap-12 lg:grid-cols-12">

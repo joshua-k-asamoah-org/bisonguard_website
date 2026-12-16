@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { BrowserFrame, ClosingCta, H2, Section, TextLink, Ticks } from "@/components/site/ui";
-import { Fan, StackCards } from "@/components/site/patterns";
+import { ExpandPanels, StackCards } from "@/components/site/patterns";
 import { Phone } from "@/components/site/devices";
 import { platforms } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
@@ -19,6 +18,13 @@ const compare = [
   { slug: "roadlogger", input: "A phone on the dashboard during routine drives", output: "Geotagged recordings, defect reports, cases tracked to repair", who: "Inspectors and maintenance crews" },
   { slug: "turnflow", input: "Recorded or public intersection camera video", output: "Turning movement counts by interval, evidence video, engineering report", who: "Traffic engineers and consultants" },
 ];
+
+const panelImg: Record<string, { src: string; alt: string }> = {
+  adams: { src: "/images/real/adams-assets-map-fargo.webp", alt: "The AdAMS assets map of Fargo with a sign record open" },
+  tmc: { src: "/media/products/tmc/cam-shrewsbury.webp", alt: "A highway camera in TMC with a truck detected and classified" },
+  roadlogger: { src: "/media/products/roadlogger/visit-1.webp", alt: "A crack reported from RoadLogger, photographed at the roadside" },
+  turnflow: { src: "/media/products/turnflow/camera9-annotated.webp", alt: "Turnflow output for an intersection camera, with every tracked vehicle boxed and labelled" },
+};
 
 export default function PlatformsPage() {
   return (
@@ -40,49 +46,15 @@ export default function PlatformsPage() {
             Agencies use the same ones to run studies and manage their network themselves. Sign in at app.infinicitylabs.org.
           </p>
         </div>
-        <div className="mx-auto mt-12 max-w-[88rem] px-4 sm:px-8 lg:mt-14">
-          <Fan
-            className="relative aspect-[16/9] sm:aspect-[16/8]"
-            items={[
-              {
-                cls: "absolute top-[14%] left-0 z-10 w-[44%]",
-                to: { x: "45%", y: "10%", r: -6 },
-                node: <Image src="/media/products/tmc/card-analysis.webp" alt="TMC analysis summary for a highway camera" width={1456} height={908} sizes="45vw" className="h-auto w-full border border-rule shadow-frame" />,
-              },
-              {
-                cls: "absolute top-[18%] right-0 z-10 w-[44%]",
-                to: { x: "-45%", y: "8%", r: 6 },
-                node: (
-                  <Image
-                    src="/media/products/turnflow/camera9-annotated.webp"
-                    alt="Turnflow annotated output for an intersection count"
-                    width={1920}
-                    height={1080}
-                    sizes="45vw"
-                    className="h-auto w-full border border-rule shadow-frame"
-                  />
-                ),
-              },
-              {
-                cls: "absolute top-0 left-[19%] z-20 w-[56%]",
-                to: { x: "0%", y: "14%", r: 0 },
-                node: (
-                  <Image
-                    src="/images/real/adams-assets-map-fargo.webp"
-                    alt="The AdAMS assets map of Fargo with a sign record open"
-                    width={1293}
-                    height={714}
-                    sizes="60vw"
-                    className="h-auto w-full border border-rule shadow-frame"
-                  />
-                ),
-              },
-              {
-                cls: "absolute top-[28%] right-[13%] z-30 w-[15%]",
-                to: { x: "-120%", y: "20%", r: 10 },
-                node: <Phone className="w-full" />,
-              },
-            ]}
+        <div className="wrap mt-12 lg:mt-14">
+          <ExpandPanels
+            panels={platforms.map((p) => ({
+              title: p.name,
+              text: p.line,
+              href: p.href,
+              img: panelImg[p.slug],
+              links: [{ label: `Read about ${p.name}`, href: p.href }],
+            }))}
           />
         </div>
       </section>

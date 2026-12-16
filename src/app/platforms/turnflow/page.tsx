@@ -4,7 +4,7 @@ import { productFaqs } from "@/content/faqs";
 import { BeforeAfter } from "@/components/site/before-after";
 import { TurningMovements } from "@/components/site/figures";
 import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
-import { HRail, StatBand } from "@/components/site/patterns";
+import { HRail } from "@/components/site/patterns";
 import Image from "next/image";
 import { getPlatform } from "@/content/catalog";
 import { Desktop, real } from "@/components/site/devices";
@@ -100,25 +100,6 @@ export default function TurnflowPage() {
           <TurningMovements className="mx-auto w-full max-w-sm lg:col-span-6" />
         </div>
       </Section>
-
-      {/* Figures from one real Turnflow project */}
-      <section aria-labelledby="figs-title" className="bg-mist py-20 text-ink [color-scheme:light] lg:py-24">
-        <div className="wrap">
-          <h2 id="figs-title" className="text-lg font-semibold text-ink-2">
-            From the dashboard of one vehicle counting research project
-          </h2>
-          <StatBand
-            tone="white"
-            className="mt-10 md:!grid-cols-4"
-            stats={[
-              { value: "1,529", label: "Vehicles counted in the latest run" },
-              { value: "46", label: "Saved runs in the project" },
-              { value: "27,361", label: "Public traffic cameras in the built-in directory" },
-              { value: "28", label: "States the camera directory covers" },
-            ]}
-          />
-        </div>
-      </section>
 
       <Section tone="navy" labelledBy="dash-title">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">

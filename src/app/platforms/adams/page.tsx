@@ -3,7 +3,7 @@ import { Accordion } from "@/components/site/motion-bits";
 import { productFaqs } from "@/content/faqs";
 import Image from "next/image";
 import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
-import { Bento, OffsetSplit, StickyStory, Ticker } from "@/components/site/patterns";
+import { Bento, OffsetSplit, StickyStory } from "@/components/site/patterns";
 import { getPlatform } from "@/content/catalog";
 import { DeskAndPhone, real } from "@/components/site/devices";
 import { PhotoHero } from "@/components/site/photo-hero";
@@ -155,33 +155,33 @@ export default function AdamsPage() {
         </div>
       </Section>
 
-      {/* Layers: names run past, then the dashboard */}
-      <section aria-labelledby="layers-title" className="bg-navy pt-20 text-white lg:pt-28">
-        <div className="wrap grid gap-6 lg:grid-cols-12 lg:items-end">
-          <H2 id="layers-title" className="lg:col-span-6">
-            Layers you switch on and off
-          </H2>
-          <Lead tone="navy" className="lg:col-span-6">
-            Every survey adds to the same map. Filter by layer, project or condition, and open any point to see the evidence behind it.
-          </Lead>
-        </div>
-        <Ticker items={layers} tone="navy" seconds={45} className="mt-12" />
-        <div className="wrap pt-14 pb-20 lg:pb-28">
-          <div data-reveal="clip" suppressHydrationWarning>
-            <div>
-              <BrowserFrame
-                tone="navy"
-                src="/media/products/adams/dashboard.webp"
-                alt="The AdAMS dashboard with project totals, a map of recent activity and the condition breakdown"
-                width={1709}
-                height={693}
-                title="AdAMS · Dashboard"
-                sizes="(min-width: 1344px) 1248px, 100vw"
-              />
-            </div>
+      <Section tone="navy" labelledBy="layers-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-4">
+            <H2 id="layers-title">Layers you switch on and off</H2>
+            <Lead tone="navy" className="mt-5">
+              Every survey adds to the same map. Filter by layer, project or condition, and open any point to see the evidence behind it.
+            </Lead>
+            <ul data-reveal="stagger" suppressHydrationWarning className="mt-8 grid grid-cols-2 gap-x-6 border-t border-white/15">
+              {layers.map((l, i) => (
+                <li key={l} style={{ ["--i" as string]: i }} className="border-b border-white/15 py-3 text-white/80">
+                  {l}
+                </li>
+              ))}
+            </ul>
           </div>
+          <BrowserFrame
+            className="lg:col-span-8"
+            tone="navy"
+            src="/media/products/adams/dashboard.webp"
+            alt="The AdAMS dashboard with project totals, a map of recent activity and the condition breakdown"
+            width={1709}
+            height={693}
+            title="AdAMS · Dashboard"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+          />
         </div>
-      </section>
+      </Section>
 
       {/* Team: the recordings screen over an orange block */}
       <section aria-labelledby="team-title" className="bg-white py-20 text-ink [color-scheme:light] lg:py-28">
