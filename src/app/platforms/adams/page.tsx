@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import { productFaqs } from "@/content/faqs";
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/motion";
 import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, Shot, TextLink } from "@/components/site/ui";
 import { getPlatform } from "@/content/catalog";
@@ -38,30 +39,34 @@ const severity = [
 export default function AdamsPage() {
   return (
     <>
-      {/* Opening: title on navy, then the real asset map across the full width */}
-      <section className="-mt-[4.5rem] bg-navy pt-[4.5rem] text-white">
-        <div className="wrap pt-14 pb-12 lg:pt-20">
-          <p className="text-lg text-white/75">AdAMS, the {p.fullName}</p>
-          <div className="mt-4 grid gap-8 lg:grid-cols-12 lg:items-end">
-            <h1 className="t-h1 max-w-[16ch] lg:col-span-7">Every sign, segment and work order on one map</h1>
-            <div className="lg:col-span-5">
-              <p className="text-[1.0625rem] leading-relaxed text-white/80 sm:text-lg">{p.summary}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button href="/request-a-demo">Request a demo</Button>
-                <Button href={p.signIn!} kind="outline-light">
-                  Sign in to AdAMS
-                </Button>
-              </div>
-            </div>
+      {/* HERO */}
+      <section className="bg-paper pt-12 text-ink [color-scheme:light] lg:pt-16">
+        <div className="wrap text-center">
+          <p className="text-ink-2">
+            <Link href="/platforms" className="underline decoration-orange decoration-2 underline-offset-4">
+              Platforms
+            </Link>{" "}
+            / AdAMS, the {p.fullName}
+          </p>
+          <h1 className="mx-auto mt-5 max-w-[24ch] font-serif text-[2rem] leading-[1.15] font-bold sm:text-[2.5rem]">
+            Every sign, segment and work order on one map
+          </h1>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Button href="/request-a-demo">Request a demo</Button>
+            <Button href={p.signIn!} kind="outline-dark">
+              Sign in to AdAMS
+            </Button>
           </div>
         </div>
-        <div className="wrap pb-0">
-          <BrowserFrame {...p.image} tone="navy" priority sizes="(min-width: 1280px) 1200px, 100vw" className="translate-y-16 lg:translate-y-24" />
+        <div className="mx-auto mt-10 max-w-[90rem] px-3 sm:px-6 lg:mt-12">
+          <BrowserFrame {...p.image} priority sizes="(min-width: 1440px) 1400px, 100vw" />
         </div>
       </section>
+      {/* /HERO */}
 
-      <Section className="pt-36 lg:pt-48" labelledBy="flow-title">
+      <Section labelledBy="flow-title">
         <H2 id="flow-title">From a drive to a work order</H2>
+        <Lead className="mt-5">{p.summary}</Lead>
         <div className="mt-14 grid gap-14 lg:grid-cols-3">
           <Reveal>
             <Shot
