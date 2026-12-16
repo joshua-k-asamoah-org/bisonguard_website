@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import { productFaqs } from "@/content/faqs";
 import Image from "next/image";
+import Link from "next/link";
 import { BeforeAfter } from "@/components/site/before-after";
-import { BrowserFrame, Button, ClosingCta, H2, Lead, PageOpening, Section, TextLink } from "@/components/site/ui";
+import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { getPlatform } from "@/content/catalog";
 
 const p = getPlatform("roadlogger");
@@ -33,32 +34,37 @@ const sensors = [
 export default function RoadLoggerPage() {
   return (
     <>
-      <PageOpening
-        crumbs={[{ label: "Platforms", href: "/platforms" }]}
-        title="A phone on the dashboard is a survey vehicle"
-        lead={p.summary}
-        actions={
-          <>
+      {/* HERO */}
+      <section className="relative isolate overflow-clip bg-mist pt-12 pb-16 text-ink [color-scheme:light] lg:pt-16 lg:pb-20">
+        <Image src="/images/real/roadlogger-road-blur.webp" alt="" fill priority sizes="100vw" className="-z-20 object-cover opacity-60" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-mist via-mist/60 to-mist/20" />
+        <div className="wrap text-center">
+          <p className="text-ink-2">
+            <Link href="/platforms" className="underline decoration-orange decoration-2 underline-offset-4">
+              Platforms
+            </Link>{" "}
+            / RoadLogger
+          </p>
+          <h1 className="t-h1 mx-auto mt-5 max-w-[18ch]">A phone on the dashboard is a survey vehicle</h1>
+          <p className="mx-auto mt-6 max-w-[40rem] text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg">{p.summary}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button href="/request-a-demo">Request a demo</Button>
-            <Button href={p.signIn!} kind="outline-light">
+            <Button href={p.signIn!} kind="outline-dark">
               Sign in
             </Button>
-          </>
-        }
-        aside={
-          <div className="flex items-end justify-center gap-6">
-            <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} priority className="h-auto w-[46%] max-w-[16rem]" sizes="16rem" />
-            <Image
-              src="/media/products/roadlogger/visit-2.webp"
-              alt="A RoadLogger inspection photo of cracked concrete at the edge of a painted curb"
-              width={720}
-              height={1280}
-              className="mb-10 h-auto w-[38%] max-w-[12rem] border border-white/15"
-              sizes="12rem"
-            />
           </div>
-        }
-      />
+          <Image
+            src={p.image.src}
+            alt={p.image.alt}
+            width={p.image.width}
+            height={p.image.height}
+            priority
+            sizes="22rem"
+            className="mx-auto mt-12 h-auto w-[68%] max-w-[22rem] drop-shadow-2xl"
+          />
+        </div>
+      </section>
+      {/* /HERO */}
 
       <Section labelledBy="sensors-title">
         <div className="grid gap-12 lg:grid-cols-12">
