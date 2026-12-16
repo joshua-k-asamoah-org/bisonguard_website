@@ -70,6 +70,7 @@
     scroll-padding-top: 5.5rem;
     color-scheme: dark;
     background: var(--color-bg);
+    overflow-x: clip;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -77,6 +78,7 @@
     }
   }
   body {
+    overflow-x: clip;
     background: var(--color-bg);
     color: var(--color-fg);
     font-family: var(--font-sans);
@@ -183,6 +185,13 @@
     line-height: 1.6;
   }
 
+  /* The contact form on a white ground with the orange accent */
+  .theme-light.form-light {
+    --color-bg: var(--color-paper);
+    --color-primary: var(--color-orange-btn);
+    --color-primary-strong: var(--color-orange-btn-hover);
+    --color-danger: #b42318;
+  }
   /* Light sections: the same tokens, redrawn for a white ground */
   .theme-light {
     --color-deep: #e4e7ec;
