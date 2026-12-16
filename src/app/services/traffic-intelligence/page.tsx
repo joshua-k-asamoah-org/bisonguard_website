@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Accordion } from "@/components/site/motion-bits";
 import { ConflictPoints } from "@/components/site/figures";
-import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, PageOpening, Section, Shot } from "@/components/site/ui";
+import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, Section, Shot } from "@/components/site/ui";
 import { getService } from "@/content/catalog";
 
 const s = getService("traffic-intelligence");
@@ -49,17 +50,30 @@ const faqs = [
 export default function TrafficIntelligencePage() {
   return (
     <>
-      <PageOpening
-        crumbs={[{ label: "Services", href: "/services" }]}
-        title="Traffic intelligence assessment and analysis"
-        lead="Data only helps once someone turns it into a decision. Our analysts combine pavement, asset, traffic and safety data to show where the risk is, how the network is performing and where the next dollar should go."
-        actions={
-          <Button href="/contact" kind="white">
-            Discuss a study
-          </Button>
-        }
-        aside={<BrowserFrame {...s.image} tone="navy" title="Turnflow · Traffic intelligence" priority sizes="(min-width: 1024px) 45vw, 100vw" />}
-      />
+      {/* HERO */}
+      <section className="relative isolate -mt-20 flex min-h-[32rem] items-center overflow-clip bg-navy text-white md:min-h-[68svh]">
+        <Image
+          src="/media/products/turnflow/camera9-source.webp"
+          alt="An intersection seen from a high traffic camera, with all four approaches and the street sign in view"
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-navy/80" />
+        <div className="wrap pt-32 pb-20 text-center">
+          <h1 className="t-h1 mx-auto max-w-[18ch]">Traffic intelligence assessment and analysis</h1>
+          <p className="mx-auto mt-6 max-w-[38rem] text-[1.0625rem] leading-relaxed text-white/85 sm:text-lg">
+            Where the risk is, how the network is performing and where the next dollar should go.
+          </p>
+          <div className="mt-9 flex justify-center">
+            <Button href="/contact" kind="white">
+              Discuss a study
+            </Button>
+          </div>
+        </div>
+      </section>
+      {/* /HERO */}
 
       <Section labelledBy="work-title">
         <h2 id="work-title" className="sr-only">
