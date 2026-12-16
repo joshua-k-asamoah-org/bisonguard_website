@@ -47,7 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <SiteHeader />
-        <main id="main" className="pt-[4.5rem]">
+        <main id="main" className="pt-20">
           {children}
         </main>
         <SiteFooter />

@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 
 const SIGN_IN_URL = "https://app.infinicitylabs.org";
 const DEMO_HREF = "/request-a-demo";
+const DARK_HEROES = ["/", "/services", "/services/traffic-intelligence", "/platforms/tmc"];
 const demoButton =
   "inline-flex min-h-11 items-center justify-center bg-[#CC4410] px-5 text-[0.9375rem] font-semibold text-white transition-colors duration-200 hover:bg-[#b03a0b] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none";
 
@@ -138,7 +139,9 @@ export default function SiteHeader() {
   const isActive = (item: NavItem) => pathname === item.href || pathname.startsWith(item.href + "/");
 
   // Transparent over the hero; solid dark blue once scrolled or while a panel is open.
-  const solid = scrolled || !!open || mobileOpen;
+  // Pages whose opening is a dark photo or navy band keep the bar see-through at the top.
+  const overDark = DARK_HEROES.includes(pathname);
+  const solid = scrolled || !!open || mobileOpen || !overDark;
   const linkTone = (on: boolean) => (on ? "text-white" : "text-white/80 hover:text-white");
 
   return (

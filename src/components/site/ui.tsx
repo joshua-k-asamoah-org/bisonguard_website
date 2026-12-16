@@ -247,7 +247,7 @@ export function PageOpening({
   className?: string;
 }) {
   return (
-    <section className={cn("-mt-[4.5rem] bg-navy pt-[4.5rem] text-white", className)}>
+    <section className={cn("-mt-20 bg-navy pt-20 text-white", className)}>
       <div className={cn("wrap grid gap-12 pt-14 pb-16 lg:pt-20 lg:pb-24", aside && "lg:grid-cols-12 lg:items-center")}>
         <div className={cn(aside && "lg:col-span-6")}>
           {crumbs && (
