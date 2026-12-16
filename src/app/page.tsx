@@ -3,10 +3,11 @@ import Link from "next/link";
 import Hero from "@/components/home/hero";
 import { Reveal } from "@/components/motion";
 import { PlatformTabs } from "@/components/site/platform-tabs";
+import { DeskAndPhone, real } from "@/components/site/devices";
 import { PciScale, asphaltDistresses } from "@/components/site/figures";
 import { Accordion } from "@/components/site/motion-bits";
 import { Partners, Testimonial } from "@/components/site/proof";
-import { BrowserFrame, ClosingCta, H2, Lead, Section, Shot, TextLink, Ticks } from "@/components/site/ui";
+import { ClosingCta, H2, Lead, Section, Shot, TextLink, Ticks } from "@/components/site/ui";
 import { services } from "@/content/catalog";
 import { clients } from "@/content/company";
 
@@ -243,27 +244,22 @@ export default function HomePage() {
       </Section>
 
       {/* Who we are, with a real screen of the work */}
-      <Section tone="white" labelledBy="intro-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <Section tone="navy" labelledBy="intro-title">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <H2 id="intro-title" className="lg:col-span-7">
+            We turn field data into maintenance and operations decisions you can defend
+          </H2>
           <div className="lg:col-span-5">
-            <H2 id="intro-title">We turn field data into maintenance and operations decisions you can defend</H2>
-            <Lead className="mt-7">
-              InfiniCity Labs provides automated data collection, AI-driven analysis and engineering consulting to transportation agencies and municipalities.
-              Pavement surveys, asset inventories, traffic studies and safety assessments arrive with the imagery and the method behind every number.
-            </Lead>
-            <TextLink href="/about" className="mt-8">
+            <p className="text-[1.0625rem] leading-relaxed text-white/80">
+              Pavement surveys, asset inventories, traffic studies and safety assessments arrive with the imagery and the method behind every number. A crew&apos;s phone
+              reports a defect, and it lands on the Road Operation Center map as a case.
+            </p>
+            <TextLink href="/about" tone="navy" className="mt-6">
               About InfiniCity Labs
             </TextLink>
           </div>
-          <BrowserFrame
-            className="lg:col-span-7"
-            src="/images/real/road-operation-center.webp"
-            alt="The Road Operation Center: active defect cases on a map of Fargo, an action queue and a severity chart"
-            width={1293}
-            height={727}
-            sizes="(min-width: 1024px) 55vw, 100vw"
-          />
         </div>
+        <DeskAndPhone shot={real.roc} phoneAt="right" className="mt-14 lg:mt-16" />
       </Section>
 
       {/* Questions */}
