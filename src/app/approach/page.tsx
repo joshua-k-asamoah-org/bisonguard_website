@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ClosingCta, H2, Lead, PageOpening, Section } from "@/components/site/ui";
+import { ClosingCta, H2, Lead, PageOpening, Section, TextLink } from "@/components/site/ui";
 import { approach } from "@/content/company";
+import { Accordion } from "@/components/site/motion-bits";
+import { faqGroups } from "@/content/faqs";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -99,6 +101,29 @@ export default function ApproachPage() {
               </p>
             </div>
           </div>
+        </div>
+      </Section>
+
+      <Section tone="mist" labelledBy="afaq-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <H2 id="afaq-title">Questions about working with us</H2>
+            <TextLink href="/faq" className="mt-6">
+              All questions
+            </TextLink>
+          </div>
+          <Accordion
+            items={faqGroups.flatMap((g) => g.items).filter((f) =>
+              [
+                "Can we try it on our own roads before committing?",
+                "How long does it take to get results from a survey?",
+                "How is our footage and data handled?",
+                "We already use another asset system. Can you fit in?",
+                "How is pricing structured?",
+              ].includes(f.q),
+            )}
+            className="lg:col-span-8"
+          />
         </div>
       </Section>
 
