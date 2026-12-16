@@ -1,23 +1,20 @@
 import type { MetadataRoute } from "next";
-import { productPages } from "@/content/product-pages";
+import { platforms, services } from "@/content/catalog";
 import { site } from "@/content/site";
-import { solutions } from "@/content/solutions";
-import { projects } from "@/content/work";
 
 const pages = [
   "",
-  "/products",
-  ...productPages.map((p) => `/products/${p.slug}`),
-  "/solutions",
-  ...solutions.map((s) => `/solutions/${s.slug}`),
-  "/work",
-  ...projects.map((p) => `/work/${p.slug}`),
+  "/services",
+  ...services.map((s) => s.href),
+  "/platforms",
+  ...platforms.map((p) => p.href),
+  "/approach",
+  "/who-we-serve",
   "/research",
-  "/company",
-  "/company/team",
-  "/company/careers",
+  "/about",
   "/faq",
   "/contact",
+  "/request-a-demo",
   "/privacy",
   "/cookies",
   "/terms",
@@ -28,6 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${site.url}${path}`,
     lastModified: new Date(),
     changeFrequency: path === "" ? "weekly" : "monthly",
-    priority: path === "" ? 1 : path.startsWith("/products") ? 0.9 : path.startsWith("/solutions") ? 0.8 : 0.5,
+    priority: path === "" ? 1 : path.startsWith("/services") || path.startsWith("/platforms") ? 0.9 : 0.5,
   }));
 }
