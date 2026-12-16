@@ -203,10 +203,9 @@ export function ParallaxBreak({
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-14%", "14%"]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.18, 1.08, 1.18]);
   return (
     <section ref={ref} className={cn("relative isolate flex items-end overflow-clip bg-navy text-white", height, className)}>
-      <motion.div className="absolute -inset-y-[16%] inset-x-0 -z-20" style={reduce ? undefined : { y, scale }}>
+      <motion.div className="absolute -inset-y-[16%] inset-x-0 -z-20" style={reduce ? undefined : { y }}>
         <Image src={src} alt={alt} fill sizes="100vw" className="object-cover" style={{ objectPosition: position }} />
       </motion.div>
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/90 via-navy/45 to-navy/10" />
@@ -447,7 +446,7 @@ export function StackCards({ cards, className }: { cards: { key: string; node: R
 /* ───────────────────────── Hover list ─────────────────────────
    Large rows; the picture for the row under the pointer shows beside the list.
    On small screens each row carries its own picture. */
-export type HoverRow = { title: string; text: string; href: string; img: { src: string; alt: string; w: number; h: number }; meta?: string };
+export type HoverRow = { title: string; text: string; href: string; img: { src: string; alt: string; w: number; h: number }; meta?: string; id?: string };
 export function HoverList({ rows, tone = "white", className }: { rows: HoverRow[]; tone?: "white" | "navy" | "mist"; className?: string }) {
   const [active, setActive] = useState(0);
   const dark = tone === "navy";
@@ -455,7 +454,7 @@ export function HoverList({ rows, tone = "white", className }: { rows: HoverRow[
     <div className={cn("grid gap-10 lg:grid-cols-12 lg:gap-14", className)}>
       <ul className={cn("border-t lg:col-span-7", dark ? "border-white/20" : "border-ink/20")}>
         {rows.map((r, i) => (
-          <li key={r.href + r.title} className={cn("border-b", dark ? "border-white/15" : "border-rule")}>
+          <li key={r.href + r.title} id={r.id} className={cn("scroll-mt-28 border-b", dark ? "border-white/15" : "border-rule")}>
             <Link
               href={r.href}
               onMouseEnter={() => setActive(i)}

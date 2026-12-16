@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ClosingCta, H2, Section } from "@/components/site/ui";
+import { ClosingCta, H2 } from "@/components/site/ui";
 import { getPlatform, getService } from "@/content/catalog";
 import { clients } from "@/content/company";
-import { Partners, Testimonial } from "@/components/site/proof";
+import { QuoteSpotlight, StackCards } from "@/components/site/patterns";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
@@ -54,9 +54,9 @@ export default function WhoWeServePage() {
         <div className="wrap">
           <h2 className="t-h2 max-w-[22ch]">Four kinds of client</h2>
         </div>
-        <ul className="mt-12 grid grid-cols-2 gap-1 bg-white lg:mt-14 lg:grid-cols-4">
+        <ul data-reveal="stagger" suppressHydrationWarning className="mt-12 grid grid-cols-2 gap-1 bg-white lg:mt-14 lg:grid-cols-4">
           {clients.map((c, i) => (
-            <li key={c.slug}>
+            <li key={c.slug} style={{ ["--i" as string]: i }}>
               <a href={`#${c.slug}`} className="group relative isolate flex h-[22rem] items-end overflow-hidden bg-navy sm:h-[30rem] lg:h-[min(36rem,62svh)]">
                 <Image
                   src={fit[c.slug].img.src}
@@ -64,7 +64,7 @@ export default function WhoWeServePage() {
                   fill
                   priority={i < 2}
                   sizes="(min-width: 1024px) 25vw, 50vw"
-                  className="-z-20 object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
+                  className="-z-20 object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07] motion-reduce:transition-none"
                 />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent" />
                 <span className="p-5 font-serif text-xl leading-tight font-bold text-white sm:p-7 sm:text-2xl">{c.name}</span>
@@ -74,57 +74,69 @@ export default function WhoWeServePage() {
         </ul>
       </section>
 
-      <Section tone="mist" labelledBy="fit-title">
-        <H2 id="fit-title" className="max-w-[22ch]">
-          What each of them comes to us for
-        </H2>
-        <div className="mt-12 grid gap-px bg-rule md:grid-cols-2">
-          {clients.map((c) => {
-            const f = fit[c.slug];
-            return (
-              <article key={c.slug} id={c.slug} aria-labelledby={`${c.slug}-title`} className="scroll-mt-24 bg-mist py-10 md:px-10 md:first:pl-0 md:[&:nth-child(3)]:pl-0">
-                <h3 id={`${c.slug}-title`} className="font-serif text-2xl font-bold">
-                  {c.name}
-                </h3>
-                <p className="mt-3 leading-relaxed text-ink-2">{c.line}</p>
-                <ul className="mt-6 space-y-2 text-ink">
-                  {f.needs.map((n) => (
-                    <li key={n} className="border-l-2 border-orange pl-4">
-                      {n}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
-                  {f.services.map((sl) => {
-                    const sv = getService(sl);
-                    return (
-                      <Link key={sl} href={sv.href} className="text-ink-2 underline decoration-orange decoration-2 underline-offset-4 hover:text-ink">
-                        {sv.short}
-                      </Link>
-                    );
-                  })}
-                  {f.platforms.map((sl) => {
-                    const pl = getPlatform(sl);
-                    return (
-                      <Link key={sl} href={pl.href} className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">
-                        {pl.name}
-                      </Link>
-                    );
-                  })}
-                </p>
-              </article>
-            );
-          })}
+      {/* What each comes for: one card per client type, stacking as you scroll */}
+      <section aria-labelledby="fit-title" className="bg-mist py-20 text-ink [color-scheme:light] lg:py-28">
+        <div className="wrap">
+          <H2 id="fit-title" className="max-w-[22ch]">
+            What each of them comes to us for
+          </H2>
+          <StackCards
+            className="mt-12"
+            cards={clients.map((c, i) => {
+              const f = fit[c.slug];
+              return {
+                key: c.slug,
+                tone: i % 2 === 0 ? "white" : "navy",
+                node: (
+                  <article id={c.slug} aria-labelledby={`${c.slug}-title`} className="grid scroll-mt-28 gap-8 lg:grid-cols-12 lg:items-center">
+                    <div className="lg:col-span-6">
+                      <h3 id={`${c.slug}-title`} className="font-serif text-[2rem] leading-tight font-bold">
+                        {c.name}
+                      </h3>
+                      <p className={i % 2 ? "mt-3 leading-relaxed text-white/75" : "mt-3 leading-relaxed text-ink-2"}>{c.line}</p>
+                      <ul className="mt-6 space-y-2">
+                        {f.needs.map((n) => (
+                          <li key={n} className="border-l-2 border-orange pl-4">
+                            {n}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-7 flex flex-wrap gap-x-5 gap-y-2 font-semibold">
+                        {f.services.map((sl) => {
+                          const sv = getService(sl);
+                          return (
+                            <Link key={sl} href={sv.href} className="ulink">
+                              {sv.short}
+                            </Link>
+                          );
+                        })}
+                        {f.platforms.map((sl) => {
+                          const pl = getPlatform(sl);
+                          return (
+                            <Link key={sl} href={pl.href} className="ulink">
+                              {pl.name}
+                            </Link>
+                          );
+                        })}
+                      </p>
+                    </div>
+                    <div className="zoom relative aspect-[16/10] lg:col-span-6">
+                      <Image src={f.img.src} alt={f.img.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+                    </div>
+                  </article>
+                ),
+              };
+            })}
+          />
         </div>
-      </Section>
+      </section>
 
-      <Section labelledBy="proof-title">
-        <h2 id="proof-title" className="sr-only">
-          What a partner says
-        </h2>
-        <Testimonial />
-        <Partners className="mt-24" />
-      </Section>
+      <QuoteSpotlight
+        quote="The quality of research and technological innovation from InfiniCity Labs consistently exceeds expectations. Their asset management solutions have set new standards for infrastructure monitoring and maintenance optimization."
+        name="Elijah Kofi Osei"
+        org="The Greyspaces Ltd."
+        photo={{ src: "/media/site/elijah.webp", alt: "Elijah Kofi Osei" }}
+      />
 
       <ClosingCta title="Does your organization fit somewhere else?" lead="Tell us what you manage and what you need to know about it. We will tell you honestly whether we can help." />
     </>

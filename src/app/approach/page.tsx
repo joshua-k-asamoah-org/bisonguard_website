@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ClosingCta, H2, Section, TextLink } from "@/components/site/ui";
+import { ProgressTimeline } from "@/components/site/patterns";
 import { approach } from "@/content/company";
 import { Accordion } from "@/components/site/motion-bits";
 import { faqGroups } from "@/content/faqs";
@@ -49,9 +50,9 @@ export default function ApproachPage() {
         <div className="wrap">
           <h2 className="t-h2 max-w-[20ch]">Four steps, from scoping to delivery</h2>
         </div>
-        <ol className="mt-12 grid grid-cols-2 gap-px bg-rule lg:mt-16 lg:grid-cols-4">
+        <ol data-reveal="stagger" suppressHydrationWarning className="mt-12 grid grid-cols-2 gap-px bg-rule lg:mt-16 lg:grid-cols-4">
           {approach.map((step, i) => (
-            <li key={step.title} className="bg-white">
+            <li key={step.title} style={{ ["--i" as string]: i }} className="bg-white">
               <a href={`#step-${i}`} className="group block">
                 <div className="relative aspect-[3/4] overflow-hidden sm:aspect-[4/5]">
                   <Image
@@ -60,7 +61,7 @@ export default function ApproachPage() {
                     fill
                     priority
                     sizes="(min-width: 1024px) 25vw, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none"
                   />
                 </div>
                 <p className="flex items-baseline gap-3 px-5 py-5 sm:px-6">
@@ -75,62 +76,64 @@ export default function ApproachPage() {
         </ol>
       </section>
 
+      {/* Who does what: a line fills as the four steps go by */}
       <Section tone="mist" labelledBy="who-title">
         <H2 id="who-title" className="max-w-[20ch]">
           Who does what at each step
         </H2>
-        <div className="mt-12 border-t-2 border-ink">
-          {approach.map((step, i) => (
-            <div key={step.title} id={`step-${i}`} className="grid scroll-mt-24 gap-6 border-b border-rule py-10 lg:grid-cols-12 lg:gap-10">
-              <div className="lg:col-span-4">
-                <h3 className="font-serif text-2xl font-bold">
-                  <span className="mr-3 text-orange">{i + 1}</span>
-                  {step.title}
-                </h3>
-                <p className="mt-3 leading-relaxed text-ink-2">{step.text}</p>
+        <ProgressTimeline
+          className="mt-16"
+          items={approach.map((step, i) => ({
+            title: step.title,
+            body: <p id={`step-${i}`} className="scroll-mt-28">{step.text}</p>,
+            aside: (
+              <div className="grid gap-px bg-rule sm:grid-cols-2">
+                <div className="bg-white p-6">
+                  <h4 className="font-semibold text-ink">From you</h4>
+                  <ul className="mt-3 space-y-2 leading-relaxed text-ink-2">
+                    {detail[i].you.map((t) => (
+                      <li key={t} className="border-l-2 border-ink/15 pl-3">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="bg-navy p-6 text-white">
+                  <h4 className="font-semibold">From us</h4>
+                  <ul className="mt-3 space-y-2 leading-relaxed text-white/75">
+                    {detail[i].we.map((t) => (
+                      <li key={t} className="border-l-2 border-orange pl-3">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <div className="lg:col-span-4">
-                <h4 className="font-semibold text-ink">From you</h4>
-                <ul className="mt-3 space-y-2 leading-relaxed text-ink-2">
-                  {detail[i].you.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="lg:col-span-4">
-                <h4 className="font-semibold text-ink">From us</h4>
-                <ul className="mt-3 space-y-2 leading-relaxed text-ink-2">
-                  {detail[i].we.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
+            ),
+          }))}
+        />
       </Section>
 
-      <Section tone="navy" labelledBy="size-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <H2 id="size-title">One survey or a whole program</H2>
-          </div>
-          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7">
-            <div className="border-t border-white/20 pt-6">
-              <h3 className="text-lg font-semibold">A single job</h3>
-              <p className="mt-2 leading-relaxed text-white/70">
+      {/* One survey or a program: two panels, one lifts toward you */}
+      <section aria-labelledby="size-title" className="bg-white py-20 text-ink [color-scheme:light] lg:py-28">
+        <div className="wrap">
+          <H2 id="size-title">One survey or a whole program</H2>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <div data-reveal="left" suppressHydrationWarning className="lift border-2 border-ink p-8 lg:p-12">
+              <h3 className=" font-serif text-[1.75rem] font-bold">A single job</h3>
+              <p className="mt-3 text-[1.0625rem] leading-relaxed text-ink-2">
                 One count, one corridor study, one sign inventory. Scoped, collected and delivered as a self-contained project.
               </p>
             </div>
-            <div className="border-t border-white/20 pt-6">
-              <h3 className="text-lg font-semibold">A network program</h3>
-              <p className="mt-2 leading-relaxed text-white/70">
+            <div data-reveal="right" suppressHydrationWarning style={{ ["--d" as string]: "150ms" }} className="lift bg-orange-btn p-8 text-white lg:p-12">
+              <h3 className=" font-serif text-[1.75rem] font-bold">A network program</h3>
+              <p className="mt-3 text-[1.0625rem] leading-relaxed text-white/90">
                 Repeat surveys across the network, so each year&apos;s results sit beside the last and you can see how condition and safety are changing.
               </p>
             </div>
           </div>
         </div>
-      </Section>
+      </section>
 
       <Section tone="mist" labelledBy="afaq-title">
         <div className="grid gap-12 lg:grid-cols-12">

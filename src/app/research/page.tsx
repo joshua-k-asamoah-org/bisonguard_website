@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { Reveal } from "@/components/motion";
 import { Button, H2, Lead, Section } from "@/components/site/ui";
+import { Bento, HoverList } from "@/components/site/patterns";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
@@ -68,66 +66,30 @@ export default function ResearchPage() {
               Turnflow or TMC.
             </p>
           </div>
-          <figure className="grid grid-cols-2 gap-2 lg:col-span-8">
-            <Image
-              src="/media/products/adams/crack-detect.webp"
-              alt="A pavement survey frame with cracks boxed by the detection model"
-              width={1320}
-              height={760}
-              priority
-              sizes="(min-width: 1024px) 60vw, 100vw"
-              className="col-span-2 h-auto w-full"
-            />
-            <Image
-              src="/media/products/turnflow/camera9-annotated.webp"
-              alt="Vehicles tracked and labelled at an intersection in Turnflow's annotated output"
-              width={1920}
-              height={1080}
-              sizes="(min-width: 1024px) 30vw, 50vw"
-              className="aspect-[16/10] h-auto w-full object-cover"
-            />
-            <Image
-              src="/media/products/tmc/cam-shrewsbury.webp"
-              alt="A highway camera frame with a truck detected and classified"
-              width={661}
-              height={326}
-              sizes="(min-width: 1024px) 30vw, 50vw"
-              className="aspect-[16/10] h-auto w-full object-cover"
-            />
-          </figure>
+          <Bento
+            className="lg:col-span-8"
+            items={[
+              { src: "/media/products/adams/crack-detect.webp", alt: "A pavement survey frame with cracks boxed by the detection model", w: 1320, h: 760, span: "col-span-2 row-span-2 lg:col-span-6", title: "Cracks found in a pavement survey", href: "/platforms/adams" },
+              { src: "/media/products/turnflow/camera9-annotated.webp", alt: "Vehicles tracked and labelled at an intersection in Turnflow's annotated output", w: 1920, h: 1080, span: "col-span-1 row-span-1 lg:col-span-3", title: "Vehicles tracked", href: "/platforms/turnflow" },
+              { src: "/media/products/tmc/cam-shrewsbury.webp", alt: "A highway camera frame with a truck detected and classified", w: 661, h: 326, span: "col-span-1 row-span-1 lg:col-span-3", title: "A truck classified", href: "/platforms/tmc" },
+            ]}
+          />
         </div>
       </section>
 
       <Section tone="mist" labelledBy="areas-title">
         <H2 id="areas-title">Four areas, and where each one goes</H2>
-        <div className="mt-12 divide-y divide-rule border-y border-rule">
-          {areas.map((a) => (
-            <Reveal key={a.id}>
-              <article id={a.id} aria-labelledby={`${a.id}-title`} className="grid scroll-mt-24 gap-8 py-12 lg:grid-cols-12 lg:gap-10 lg:py-16">
-                <div className="lg:col-span-4">
-                  <h3 id={`${a.id}-title`} className="font-serif text-[2rem] leading-tight font-bold">
-                    {a.title}
-                  </h3>
-                  <p className="mt-4 text-base text-ink-2">Goes into</p>
-                  <p className="mt-1 flex flex-wrap gap-x-4">
-                    {a.feeds.map((f) => (
-                      <Link key={f.name} href={f.href} className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">
-                        {f.name}
-                      </Link>
-                    ))}
-                  </p>
-                </div>
-                <ul className="space-y-3 lg:col-span-7 lg:col-start-6">
-                  {a.topics.map((t) => (
-                    <li key={t} className="border-l-2 border-ink/15 pl-4 text-[1.0625rem] leading-relaxed text-ink-2">
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        <HoverList
+          className="mt-12"
+          rows={areas.map((a) => ({
+            id: a.id,
+            title: a.title,
+            text: a.topics.join(". ") + ".",
+            href: a.feeds[0].href,
+            meta: `Goes into ${a.feeds.map((f) => f.name).join(" and ")}`,
+            img: { src: a.img.src, alt: a.img.alt, w: a.img.w, h: a.img.h },
+          }))}
+        />
       </Section>
 
       <Section labelledBy="lab-title">
