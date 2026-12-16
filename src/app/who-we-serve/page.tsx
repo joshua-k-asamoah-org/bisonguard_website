@@ -5,6 +5,7 @@ import { ClosingCta, H2, Section } from "@/components/site/ui";
 import { getPlatform, getService } from "@/content/catalog";
 import { clients } from "@/content/company";
 import { Partners, Testimonial } from "@/components/site/proof";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
   title: "Who we serve",
@@ -23,7 +24,7 @@ const fit: Record<string, { needs: string[]; services: string[]; platforms: stri
     needs: ["A pavement management plan the council can follow", "A sign inventory with MUTCD codes", "Safer intersections and a way to run daily road operations"],
     services: ["roadway-data-collection", "traffic-intelligence", "traffic-management"],
     platforms: ["adams", "roadlogger", "tmc"],
-    img: { src: "/media/products/adams/drive-frame.webp", w: 821, h: 460, alt: "A city street seen from a survey vehicle" },
+    img: { src: "/media/products/adams/hero-stop.webp", w: 1920, h: 1080, alt: "A downtown street seen from a survey vehicle, with a stop sign detected ahead" },
   },
   mpos: {
     needs: ["Counts for regional models and plans", "Evidence for safety action plans", "Data that supports grant applications"],
@@ -35,19 +36,23 @@ const fit: Record<string, { needs: string[]; services: string[]; platforms: stri
     needs: ["Turning movement counts for traffic impact studies", "Asset extraction from imagery for design projects", "Field data on a tight schedule"],
     services: ["traffic-data-collection", "roadway-data-collection"],
     platforms: ["turnflow", "adams"],
-    img: { src: "/media/products/tmc/cam-shrewsbury.webp", w: 661, h: 326, alt: "A highway camera with a truck boxed by the detection model" },
+    img: { src: "/media/products/turnflow/zones.webp", w: 1686, h: 948, alt: "Zones drawn on the approaches of an intersection camera for a count" },
   },
 };
 
 export default function WhoWeServePage() {
   return (
     <>
-      <section className="bg-white pt-12 text-ink [color-scheme:light] lg:pt-16">
+      <PhotoHero
+        photo={{ src: "/media/site/highway-sign.webp", alt: "Overhead exit signs above a highway approaching a bridge", position: "50% 40%" }}
+        section="Who we serve"
+        title="Public agencies and the firms that support them"
+        lead="Our clients look after roads, intersections and the money that maintains them. Here is what each of them usually comes to us for."
+      />
+
+      <section className="bg-white pt-16 text-ink [color-scheme:light] lg:pt-24">
         <div className="wrap">
-          <h1 className="t-h1 max-w-[22ch]">Public agencies and the firms that support them</h1>
-          <p className="mt-6 max-w-[42rem] text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg">
-            Our clients look after roads, intersections and the money that maintains them. Here is what each of them usually comes to us for.
-          </p>
+          <h2 className="t-h2 max-w-[22ch]">Four kinds of client</h2>
         </div>
         <ul className="mt-12 grid grid-cols-2 gap-1 bg-white lg:mt-14 lg:grid-cols-4">
           {clients.map((c, i) => (
