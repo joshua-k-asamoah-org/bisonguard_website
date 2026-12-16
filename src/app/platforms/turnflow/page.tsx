@@ -7,6 +7,7 @@ import Link from "next/link";
 import { TurningMovements } from "@/components/site/figures";
 import { BrowserFrame, Button, ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
 import { getPlatform } from "@/content/catalog";
+import { Desktop, real } from "@/components/site/devices";
 
 const p = getPlatform("turnflow");
 
@@ -20,7 +21,7 @@ const steps = [
   {
     title: "Choose the footage",
     text: "Upload a recording, or pick a public traffic camera from the built-in directory and record the window you need.",
-    img: { src: "/images/real/turnflow-vehicle-counting.webp", w: 1293, h: 738, alt: "The Turnflow project dashboard with the camera directory, saved runs and the latest annotated output", title: "Turnflow · Dashboard" },
+    img: { src: "/media/products/turnflow/source.webp", w: 1720, h: 867, alt: "Choosing the footage for a count in Turnflow: a recording upload or a public traffic camera", title: "Turnflow · Source" },
   },
   {
     title: "Draw the zones",
@@ -100,6 +101,18 @@ export default function TurnflowPage() {
           </div>
           <TurningMovements className="mx-auto w-full max-w-sm lg:col-span-6" />
         </div>
+      </Section>
+
+      <Section tone="navy" labelledBy="dash-title">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="dash-title" className="lg:col-span-6">
+            One dashboard per counting project
+          </H2>
+          <p className="text-[1.0625rem] leading-relaxed text-white/80 lg:col-span-5 lg:col-start-8">
+            Vehicles counted, movement passages, saved runs and the latest annotated output, for every camera in the study.
+          </p>
+        </div>
+        <Desktop shot={real.turnflow} className="mt-12 lg:mt-14" />
       </Section>
 
       <Section tone="mist" labelledBy="steps-title">
