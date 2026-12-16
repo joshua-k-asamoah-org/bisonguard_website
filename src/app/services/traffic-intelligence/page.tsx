@@ -176,8 +176,20 @@ export default function TrafficIntelligencePage() {
       <Section tone="mist" labelledBy="sources-title">
         <H2 id="sources-title">What goes into the analysis</H2>
         <Lead className="mt-5">Most studies draw on more than one of these. Where you already hold the data, we start from yours.</Lead>
-        <div className="mt-12 overflow-x-auto">
-          <table className="w-full min-w-[36rem] border-collapse text-left">
+        <dl className="mt-10 border-t border-rule md:hidden">
+          {sources.map((r) => (
+            <div key={r.kind} className="border-b border-rule py-5">
+              <dt className="font-serif text-lg font-bold">{r.kind}</dt>
+              <dd className="mt-2 text-ink-2">{r.what}</dd>
+              <dd className="mt-1 text-ink-2">
+                <span className="font-semibold text-ink">From: </span>
+                {r.from}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-12 hidden md:block">
+          <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-ink/30 text-sm text-ink-3">
                 <th scope="col" className="py-3 pr-6 font-semibold">
