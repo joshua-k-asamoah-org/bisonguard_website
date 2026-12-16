@@ -30,21 +30,11 @@ export default function SiteHeader() {
   const triggerRefs = useRef<Record<string, HTMLElement | null>>({});
   const scrollAtOpen = useRef(0);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const lastY = useRef(0);
 
   // Transparent over the top of the page, then a shorter solid dark blue bar once it
-  // scrolls. Scrolling down hides the bar; any scroll up brings it back.
+  // scrolls. The bar stays in view the whole time.
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      const dy = y - lastY.current;
-      setScrolled(y > 80);
-      if (y < 160) setHidden(false);
-      else if (dy > 6) setHidden(true);
-      else if (dy < -4) setHidden(false);
-      lastY.current = y;
-    };
+    const onScroll = () => setScrolled(window.scrollY > 80);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -155,9 +145,8 @@ export default function SiteHeader() {
       </a>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           solid ? "border-white/[0.08] bg-[#12151c]" : "border-transparent bg-transparent",
-          hidden && !open && !mobileOpen && "-translate-y-full",
         )}
         onPointerLeave={hoverLeave}
         onPointerEnter={hoverStay}
