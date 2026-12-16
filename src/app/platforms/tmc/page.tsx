@@ -35,7 +35,7 @@ export default function TmcPage() {
     <>
       {/* HERO */}
       <PhotoHero
-        photo={{ src: "/hero/road-4.webp", alt: "A highway interchange at night, its ramps traced in headlights", position: "50% 50%" }}
+        photo={{ src: "/media/hero/tmc.webp", alt: "A traffic camera on its arm against a clear sky", position: "50% 45%" }}
         section="Platforms"
         sectionHref="/platforms"
         crumb="TMC"

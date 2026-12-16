@@ -59,7 +59,7 @@ export default function TrafficManagementPage() {
     <>
       {/* HERO */}
       <PhotoHero
-        photo={{ src: "/media/hero/tmc.webp", alt: "A traffic camera on its arm against a clear sky", position: "50% 45%" }}
+        photo={{ src: "/media/site/markings.webp", alt: "Fresh white lane markings on dark asphalt in daylight", position: "50% 50%" }}
         section="Services"
         sectionHref="/services"
         crumb="Traffic management"

@@ -25,7 +25,7 @@ export default function AboutPage() {
   return (
     <>
       <PhotoHero
-        photo={{ src: "/media/hero/company.webp", alt: "A city interchange at night, seen from the air with its roads lit", position: "50% 50%" }}
+        photo={{ src: "/media/site/meeting.webp", alt: "A team meeting around a long table in a bright office", position: "50% 45%" }}
         section="About"
         title="A smart infrastructure company from Fargo"
         lead="Automated data collection, AI-driven analysis and engineering consulting for transportation agencies and municipalities."

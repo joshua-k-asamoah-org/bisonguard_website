@@ -24,7 +24,7 @@ export default function FaqPage() {
       <FaqJsonLd items={groups.flatMap((g) => g.items)} />
       <PhotoHero
         short
-        photo={{ src: "/media/site/paving.webp", alt: "A paving machine laying fresh asphalt on a residential street", position: "50% 55%" }}
+        photo={{ src: "/media/site/hardhat.webp", alt: "A road worker in a hard hat, seen from behind", position: "50% 35%" }}
         section="FAQ"
         title="Questions and answers"
         lead="Equipment, accuracy, exports, the platforms and how we work with agencies. If yours is not here, a person on the team will reply."
