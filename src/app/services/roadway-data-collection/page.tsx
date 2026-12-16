@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion";
 import { PciScale, asphaltDistresses, pciBands } from "@/components/site/figures";
+import { DeskAndPhone, Desktop, real } from "@/components/site/devices";
 import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, Section, Shot, TextLink, Ticks } from "@/components/site/ui";
 import { getService } from "@/content/catalog";
 
@@ -166,20 +167,12 @@ export default function RoadwayPage() {
         <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="flex items-end justify-center gap-5 lg:order-2 lg:col-span-5">
             <Image
-              src="/images/real/roadlogger-phone-giffard.webp"
-              alt="RoadLogger on a phone: recording 1 of 6 on the Giffard to Downtown route, with the road frame and a GPS trace"
-              width={322}
-              height={700}
-              className="h-auto w-[44%] max-w-[15rem]"
-              sizes="(min-width: 1024px) 15rem, 44vw"
-            />
-            <Image
               src="/media/products/roadlogger/visit-1.webp"
               alt="A RoadLogger field photo of cracked concrete beside a painted curb"
               width={720}
               height={1280}
-              className="h-auto w-[40%] max-w-[13rem] border border-rule"
-              sizes="(min-width: 1024px) 13rem, 40vw"
+              className="h-auto w-[70%] max-w-[20rem] border border-rule"
+              sizes="(min-width: 1024px) 20rem, 70vw"
             />
           </div>
           <div className="lg:col-span-7">
@@ -204,15 +197,9 @@ export default function RoadwayPage() {
             </TextLink>
           </div>
         </div>
-        <BrowserFrame
-          className="mt-20"
-          src="/images/real/road-operation-center.webp"
-          alt="The Road Operation Center dashboard: a map of active defect cases, the action queue and a severity breakdown"
-          width={1293}
-          height={727}
-          title="Road Operation Center · Dashboard"
-          sizes="(min-width: 1024px) 80vw, 100vw"
-        />
+        <div className="mt-20 rounded-2xl bg-navy px-5 pt-8 pb-6 sm:px-10 sm:pt-12 lg:px-14 lg:pt-16 lg:pb-10">
+          <DeskAndPhone shot={real.roc} phoneAt="right" />
+        </div>
       </Section>
 
       {/* Assets */}
@@ -247,7 +234,9 @@ export default function RoadwayPage() {
           </div>
         </div>
 
-        <div className="mt-20 grid gap-8 lg:grid-cols-12 lg:items-end">
+        <Desktop shot={real.annotate} light className="mt-20" />
+
+        <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-8">
             <Shot
               src="/media/products/adams/sign-detect.webp"
