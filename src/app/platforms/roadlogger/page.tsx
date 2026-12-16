@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Accordion } from "@/components/site/motion-bits";
 import { productFaqs } from "@/content/faqs";
 import { BeforeAfter } from "@/components/site/before-after";
 import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
+import { ScrollZoom } from "@/components/site/patterns";
 import { getPlatform } from "@/content/catalog";
-import { DeskAndPhone, Desktop, real } from "@/components/site/devices";
+import { DeskAndPhone, real } from "@/components/site/devices";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 const p = getPlatform("roadlogger");
@@ -60,25 +62,30 @@ export default function RoadLoggerPage() {
         </div>
       </section>
 
-      <Section labelledBy="sensors-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <H2 id="sensors-title">No survey vehicle needed</H2>
-            <Lead className="mt-5">
+      {/* Sensors: four tiles, one after another */}
+      <section aria-labelledby="sensors-title" className="bg-navy py-20 text-white lg:py-28">
+        <div className="wrap">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <H2 id="sensors-title" className="lg:col-span-6">
+              No survey vehicle needed
+            </H2>
+            <Lead tone="navy" className="lg:col-span-6">
               Inspectors and maintenance crews record on the drives they already make. With no signal, reports wait on the phone and send when it reconnects.
               Recordings sync to the cloud and land in a shared project library.
             </Lead>
           </div>
-          <dl className="grid grid-cols-2 border-t border-rule lg:col-span-7">
+          <dl data-reveal="stagger" suppressHydrationWarning className="mt-14 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {sensors.map((s, i) => (
-              <div key={s.name} className={`border-b border-rule py-6 ${i % 2 === 0 ? "pr-6" : "border-l pl-6"}`}>
-                <dt className="font-serif text-2xl font-bold text-ink">{s.name}</dt>
-                <dd className="mt-2 text-ink-2">{s.text}</dd>
+              <div key={s.name} style={{ ["--i" as string]: i }} className="group relative overflow-hidden bg-navy p-7 lg:min-h-[15rem]">
+                <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-orange transition-transform duration-500 group-hover:scale-x-100" />
+                <p className="font-serif text-lg font-bold text-orange">{String(i + 1).padStart(2, "0")}</p>
+                <dt className="mt-6 font-serif text-[2rem] leading-none font-bold">{s.name}</dt>
+                <dd className="mt-3 text-white/70">{s.text}</dd>
               </div>
             ))}
           </dl>
         </div>
-      </Section>
+      </section>
 
       <Section tone="mist" labelledBy="case-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -110,47 +117,63 @@ export default function RoadLoggerPage() {
         />
       </Section>
 
+      {/* Case lifecycle: a track that fills from Open to Resolved */}
       <Section labelledBy="life-title">
         <H2 id="life-title">Every case has a status and an owner</H2>
         <Lead className="mt-5">Reports from the field become cases in the Road Operation Center. Each one moves through five stages.</Lead>
-        <ol className="mt-12 grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-5">
-          {stages.map((s, i) => (
-            <li key={s.name} className="bg-white p-6">
-              <span className="font-mono text-sm text-orange-btn">{i + 1}</span>
-              <p className="mt-2 text-lg font-semibold text-ink">{s.name}</p>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">{s.text}</p>
-            </li>
-          ))}
-        </ol>
+        <div data-reveal="draw" suppressHydrationWarning className="relative mt-14">
+          <svg aria-hidden viewBox="0 0 1000 4" preserveAspectRatio="none" className="absolute top-[1.125rem] left-0 hidden h-1 w-full lg:block">
+            <path d="M0 2 H1000" stroke="#dde1e7" strokeWidth="4" />
+            <path className="draw" pathLength={1} style={{ ["--i" as string]: 0, transitionDuration: "2200ms" }} d="M0 2 H1000" stroke="#ff5f1f" strokeWidth="4" />
+          </svg>
+          <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+            {stages.map((st, i) => (
+              <li key={st.name}>
+                <svg aria-hidden viewBox="0 0 40 40" className="h-10 w-10">
+                  <circle className="pop" style={{ ["--i" as string]: 6 + i * 12 }} cx="20" cy="20" r="18" fill={i === stages.length - 1 ? "#12151c" : "#ff5f1f"} />
+                  <text className="pop" style={{ ["--i" as string]: 6 + i * 12 }} x="20" y="26" textAnchor="middle" fontSize="16" fontWeight="700" fill="#fff" fontFamily="var(--font-arvo)">
+                    {i + 1}
+                  </text>
+                </svg>
+                <p className="mt-4 font-serif text-xl font-bold text-ink">{st.name}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">{st.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Section>
 
-      <Section tone="navy" labelledBy="roc-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-4">
-            <H2 id="roc-title">The Road Operation Center</H2>
-            <Lead tone="navy" className="mt-5">
-              Supervisors see every open case on a map, ranked by severity, with an action queue for what needs a decision today.
-            </Lead>
-            <TextLink href="/services/roadway-data-collection#roadlogger" tone="navy" className="mt-6">
+      {/* Road Operation Center: the recordings screen grows to full width */}
+      <section aria-labelledby="roc-title" className="bg-navy py-20 text-white lg:py-28">
+        <div className="wrap grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="roc-title" className="lg:col-span-5">
+            The Road Operation Center
+          </H2>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="text-[1.0625rem] leading-relaxed text-white/80">
+              Supervisors see every open case on a map, ranked by severity, with an action queue. Every case links back to the drive it came from: the video, the route on
+              the map and the phone&apos;s motion readings.
+            </p>
+            <TextLink href="/services/roadway-data-collection#roadlogger" tone="navy" className="mt-5">
               RoadLogger as a service
             </TextLink>
           </div>
-          <p className="text-[1.0625rem] leading-relaxed text-white/80 lg:col-span-7 lg:col-start-6">
-            Every case links back to the drive it came from: the video, the route on the map and the phone&apos;s motion readings for the whole recording.
-          </p>
         </div>
-        <Desktop shot={real.recordings} className="mt-14" />
-        <BrowserFrame
-          className="mt-10"
-          tone="navy"
-          src="/media/products/roadlogger/ops-map.webp"
-          alt="A wide map strip of the Road Operation Center with case pins and the case list beside it"
-          width={1706}
-          height={344}
-          title="Road Operation Center · Map"
-          sizes="(min-width: 1280px) 1200px, 100vw"
-        />
-      </Section>
+        <ScrollZoom className="mx-auto mt-14 max-w-[81rem]">
+          <Image src={real.recordings.src} alt={real.recordings.alt} width={real.recordings.width} height={real.recordings.height} sizes="(min-width: 1296px) 1296px, 100vw" className="block h-auto w-full" />
+        </ScrollZoom>
+        <div className="wrap mt-10">
+          <BrowserFrame
+            tone="navy"
+            src="/media/products/roadlogger/ops-map.webp"
+            alt="A wide map strip of the Road Operation Center with case pins and the case list beside it"
+            width={1706}
+            height={344}
+            title="Road Operation Center · Map"
+            sizes="(min-width: 1280px) 1200px, 100vw"
+          />
+        </div>
+      </section>
 
       <Section tone="mist" labelledBy="pfaq-title">
         <div className="grid gap-12 lg:grid-cols-12">

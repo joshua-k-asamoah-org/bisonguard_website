@@ -736,3 +736,17 @@ button:hover .nudge,
     transition: none !important;
   }
 }
+/* Severity bars grow from the left */
+.sev-bar {
+  transform-origin: left;
+  transition: transform 900ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 110ms + 150ms);
+}
+[data-js] [data-reveal="stagger"]:not([data-in]) .sev-bar {
+  transform: scaleX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sev-bar {
+    transform: none !important;
+  }
+}

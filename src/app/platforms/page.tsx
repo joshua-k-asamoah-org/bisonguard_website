@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/motion";
-import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
+import { BrowserFrame, ClosingCta, H2, Section, TextLink, Ticks } from "@/components/site/ui";
+import { Fan, StackCards } from "@/components/site/patterns";
+import { Phone } from "@/components/site/devices";
 import { platforms } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
@@ -40,41 +41,49 @@ export default function PlatformsPage() {
           </p>
         </div>
         <div className="mx-auto mt-12 max-w-[88rem] px-4 sm:px-8 lg:mt-14">
-          <div className="relative aspect-[16/9] sm:aspect-[16/8]">
-            <Image
-              src="/media/products/tmc/card-analysis.webp"
-              alt="TMC analysis summary for a highway camera"
-              width={1456}
-              height={908}
-              sizes="45vw"
-              className="absolute top-[14%] left-0 z-10 h-auto w-[44%] border border-rule shadow-frame"
-            />
-            <Image
-              src="/media/products/turnflow/camera9-annotated.webp"
-              alt="Turnflow annotated output for an intersection count"
-              width={1920}
-              height={1080}
-              sizes="45vw"
-              className="absolute top-[18%] right-0 z-10 h-auto w-[44%] border border-rule shadow-frame"
-            />
-            <Image
-              src="/images/real/adams-assets-map-fargo.webp"
-              alt="The AdAMS assets map of Fargo with a sign record open"
-              width={1293}
-              height={714}
-             
-              sizes="60vw"
-              className="absolute top-0 left-[19%] z-20 h-auto w-[56%] border border-rule shadow-frame"
-            />
-            <Image
-              src="/images/real/roadlogger-phone-giffard.webp"
-              alt="RoadLogger on a phone during a recorded drive"
-              width={322}
-              height={700}
-              sizes="15vw"
-              className="absolute top-[28%] right-[13%] z-30 h-auto w-[15%] drop-shadow-xl"
-            />
-          </div>
+          <Fan
+            className="relative aspect-[16/9] sm:aspect-[16/8]"
+            items={[
+              {
+                cls: "absolute top-[14%] left-0 z-10 w-[44%]",
+                to: { x: "45%", y: "10%", r: -6 },
+                node: <Image src="/media/products/tmc/card-analysis.webp" alt="TMC analysis summary for a highway camera" width={1456} height={908} sizes="45vw" className="h-auto w-full border border-rule shadow-frame" />,
+              },
+              {
+                cls: "absolute top-[18%] right-0 z-10 w-[44%]",
+                to: { x: "-45%", y: "8%", r: 6 },
+                node: (
+                  <Image
+                    src="/media/products/turnflow/camera9-annotated.webp"
+                    alt="Turnflow annotated output for an intersection count"
+                    width={1920}
+                    height={1080}
+                    sizes="45vw"
+                    className="h-auto w-full border border-rule shadow-frame"
+                  />
+                ),
+              },
+              {
+                cls: "absolute top-0 left-[19%] z-20 w-[56%]",
+                to: { x: "0%", y: "14%", r: 0 },
+                node: (
+                  <Image
+                    src="/images/real/adams-assets-map-fargo.webp"
+                    alt="The AdAMS assets map of Fargo with a sign record open"
+                    width={1293}
+                    height={714}
+                    sizes="60vw"
+                    className="h-auto w-full border border-rule shadow-frame"
+                  />
+                ),
+              },
+              {
+                cls: "absolute top-[28%] right-[13%] z-30 w-[15%]",
+                to: { x: "-120%", y: "20%", r: 10 },
+                node: <Phone className="w-full" />,
+              },
+            ]}
+          />
         </div>
       </section>
 
@@ -126,13 +135,13 @@ export default function PlatformsPage() {
                 </th>
               </tr>
             </thead>
-            <tbody>
-              {compare.map((c) => {
+            <tbody data-reveal="stagger" suppressHydrationWarning>
+              {compare.map((c, i) => {
                 const p = platforms.find((x) => x.slug === c.slug)!;
                 return (
-                  <tr key={c.slug} className="border-b border-rule align-top">
-                    <th scope="row" className="py-5 pr-6">
-                      <Link href={p.href} className="font-serif text-xl font-bold underline decoration-orange decoration-2 underline-offset-4">
+                  <tr key={c.slug} style={{ ["--i" as string]: i }} className="border-b border-rule align-top transition-colors duration-300 hover:bg-mist">
+                    <th scope="row" className="py-5 pr-6 pl-3">
+                      <Link href={p.href} className="ulink font-serif text-xl font-bold">
                         {p.name}
                       </Link>
                     </th>
@@ -147,60 +156,71 @@ export default function PlatformsPage() {
         </div>
       </Section>
 
-      {platforms.map((p, i) => (
-        <Section key={p.slug} tone={i % 2 === 0 ? "mist" : "white"} labelledBy={`${p.slug}-title`}>
-          <Reveal>
-            <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-              <div className={i % 2 === 1 ? "lg:order-2 lg:col-span-5" : "lg:col-span-5"}>
-                <h2 id={`${p.slug}-title`} className="t-h2">
-                  {p.name}
-                </h2>
-                {p.fullName && <p className="mt-2 text-ink-3">{p.fullName}</p>}
-                <Lead className="mt-5">{p.summary}</Lead>
-                <Ticks items={p.capabilities} className="mt-6" />
-                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-                  <TextLink href={p.href}>Read about {p.name}</TextLink>
-                  {p.signIn && (
-                    <a href={p.signIn} className="inline-flex min-h-11 items-center text-[0.9375rem] text-ink-2 underline-offset-4 hover:text-ink hover:underline">
-                      Sign in to {p.name}
-                    </a>
-                  )}
-                </div>
-              </div>
-              <div className="lg:col-span-7">
-                {p.image.frame === "phone" ? (
-                  <div className="flex justify-center bg-white py-10">
-                    <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} className="h-auto w-[52%] max-w-[17rem]" sizes="17rem" />
+      {/* The four platforms, as cards that stack while you scroll */}
+      <section aria-labelledby="four-title" className="bg-mist py-20 text-ink [color-scheme:light] lg:py-28">
+        <div className="wrap">
+          <H2 id="four-title">One card per platform</H2>
+          <StackCards
+            className="mt-12"
+            cards={platforms.map((p, i) => ({
+              key: p.slug,
+              tone: i % 2 === 0 ? "white" : "navy",
+              node: (
+                <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+                  <div className="lg:col-span-5">
+                    <h3 id={`${p.slug}-title`} className="font-serif text-[2.25rem] leading-none font-bold sm:text-[2.75rem]">
+                      {p.name}
+                    </h3>
+                    {p.fullName && <p className={i % 2 ? "mt-2 text-white/60" : "mt-2 text-ink-3"}>{p.fullName}</p>}
+                    <p className={i % 2 ? "mt-5 text-[1.0625rem] leading-relaxed text-white/80" : "mt-5 text-[1.0625rem] leading-relaxed text-ink-2"}>{p.summary}</p>
+                    <Ticks items={p.capabilities} tone={i % 2 ? "navy" : "white"} className="mt-6" />
+                    <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+                      <TextLink href={p.href} tone={i % 2 ? "navy" : "white"}>
+                        Read about {p.name}
+                      </TextLink>
+                    </div>
                   </div>
-                ) : (
-                  <BrowserFrame {...p.image} sizes="(min-width: 1024px) 55vw, 100vw" />
-                )}
-              </div>
-            </div>
-          </Reveal>
-        </Section>
-      ))}
-
-      <Section tone="navy" labelledBy="together-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <H2 id="together-title">How they fit together</H2>
-          </div>
-          <ol className="space-y-8 lg:col-span-7">
-            <li>
-              <p className="font-semibold">RoadLogger feeds AdAMS</p>
-              <p className="mt-1 text-white/70">Recordings from crews' phones go into AdAMS alongside survey vehicle video, and the defects they report become cases in the Road Operation Center.</p>
-            </li>
-            <li>
-              <p className="font-semibold">TMC and Turnflow share the counting</p>
-              <p className="mt-1 text-white/70">TMC runs on your camera network day to day. Turnflow is for a single study at an intersection, from any recording or public camera.</p>
-            </li>
-            <li>
-              <p className="font-semibold">Where to sign in</p>
-              <p className="mt-1 text-white/70">AdAMS, TMC and RoadLogger open from app.infinicitylabs.org. Turnflow has its own sign-in at turnflow.infinicitylabs.org.</p>
-            </li>
-          </ol>
+                  <div className="lg:col-span-7">
+                    {p.image.frame === "phone" ? (
+                      <div className="flex justify-center py-4">
+                        <Phone className="w-[13rem] sm:w-[15rem]" />
+                      </div>
+                    ) : (
+                      <BrowserFrame {...p.image} tone={i % 2 ? "navy" : "white"} sizes="(min-width: 1024px) 50vw, 100vw" />
+                    )}
+                  </div>
+                </div>
+              ),
+            }))}
+          />
         </div>
+      </section>
+
+      {/* How they connect: lines draw between the platforms */}
+      <Section tone="navy" labelledBy="together-title">
+        <H2 id="together-title">How they fit together</H2>
+        <div className="mt-14 grid gap-12 lg:grid-cols-2">
+          {[
+            { a: "RoadLogger", b: "AdAMS", t: "RoadLogger feeds AdAMS", d: "Recordings from crews' phones go into AdAMS alongside survey vehicle video, and the defects they report become cases in the Road Operation Center." },
+            { a: "TMC", b: "Turnflow", t: "TMC and Turnflow share the counting", d: "TMC runs on your camera network day to day. Turnflow is for a single study at an intersection, from any recording or public camera." },
+          ].map((l, i) => (
+            <div key={l.t} data-reveal="draw" suppressHydrationWarning>
+              <div className="flex items-center">
+                <span className="border border-white/25 px-4 py-3 font-serif text-xl font-bold">{l.a}</span>
+                <svg aria-hidden viewBox="0 0 200 12" preserveAspectRatio="none" className="h-3 flex-1">
+                  <path className="draw" pathLength={1} style={{ ["--i" as string]: i * 2 }} d="M0 6 H192" stroke="#ff5f1f" strokeWidth="2" fill="none" />
+                  <path className="pop" style={{ ["--i" as string]: 20 + i * 2 }} d="M186 1 L198 6 L186 11 Z" fill="#ff5f1f" />
+                </svg>
+                <span className="bg-white px-4 py-3 font-serif text-xl font-bold text-ink">{l.b}</span>
+              </div>
+              <p className="mt-6 text-lg font-semibold">{l.t}</p>
+              <p className="mt-2 leading-relaxed text-white/70">{l.d}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-14 max-w-[44rem] border-t border-white/15 pt-8 text-white/70">
+          AdAMS, TMC and RoadLogger open from app.infinicitylabs.org. Turnflow has its own sign-in at turnflow.infinicitylabs.org.
+        </p>
       </Section>
 
       <ClosingCta title="See a platform with your own data" lead="In a demo we walk through the platform that fits your work, and talk through what it takes to load your network or cameras." />

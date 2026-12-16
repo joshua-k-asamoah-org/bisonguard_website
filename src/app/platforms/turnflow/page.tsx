@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import { productFaqs } from "@/content/faqs";
-import { Reveal } from "@/components/motion";
 import { BeforeAfter } from "@/components/site/before-after";
 import { TurningMovements } from "@/components/site/figures";
 import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
+import { HRail, StatBand } from "@/components/site/patterns";
+import Image from "next/image";
 import { getPlatform } from "@/content/catalog";
 import { Desktop, real } from "@/components/site/devices";
 import { PhotoHero } from "@/components/site/photo-hero";
@@ -100,6 +101,25 @@ export default function TurnflowPage() {
         </div>
       </Section>
 
+      {/* Figures from one real Turnflow project */}
+      <section aria-labelledby="figs-title" className="bg-mist py-20 text-ink [color-scheme:light] lg:py-24">
+        <div className="wrap">
+          <h2 id="figs-title" className="text-lg font-semibold text-ink-2">
+            From the dashboard of one vehicle counting research project
+          </h2>
+          <StatBand
+            tone="white"
+            className="mt-10 md:!grid-cols-4"
+            stats={[
+              { value: "1,529", label: "Vehicles counted in the latest run" },
+              { value: "46", label: "Saved runs in the project" },
+              { value: "27,361", label: "Public traffic cameras in the built-in directory" },
+              { value: "28", label: "States the camera directory covers" },
+            ]}
+          />
+        </div>
+      </section>
+
       <Section tone="navy" labelledBy="dash-title">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <H2 id="dash-title" className="lg:col-span-6">
@@ -112,33 +132,33 @@ export default function TurnflowPage() {
         <Desktop shot={real.turnflow} className="mt-12 lg:mt-14" />
       </Section>
 
-      <Section tone="mist" labelledBy="steps-title">
-        <H2 id="steps-title">A count, start to finish</H2>
-        <ol className="relative mt-14 space-y-16 border-l-2 border-ink/15 pl-8 sm:pl-12 lg:space-y-24">
-          {steps.map((s, i) => (
-            <Reveal as="li" key={s.title} className="relative">
-              <span className="absolute top-0 -left-[calc(2rem+1px)] flex h-9 w-9 -translate-x-1/2 items-center justify-center bg-navy font-mono text-sm text-white sm:-left-[calc(3rem+1px)]">
-                {i + 1}
-              </span>
-              <div className="grid gap-8 lg:grid-cols-12">
-                <div className="lg:col-span-4">
-                  <h3 className="text-[1.375rem] leading-snug font-semibold">{s.title}</h3>
-                  <p className="mt-3 leading-relaxed text-ink-2">{s.text}</p>
-                </div>
-                <BrowserFrame
-                  className="lg:col-span-8"
-                  src={s.img.src}
-                  alt={s.img.alt}
-                  width={s.img.w}
-                  height={s.img.h}
-                  title={s.img.title}
-                  sizes="(min-width: 1024px) 55vw, 100vw"
-                />
+      {/* A count, start to finish: the steps move sideways as you scroll */}
+      <HRail
+        tone="white"
+        head={
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <H2 id="steps-title" className="lg:col-span-6">
+              A count, start to finish
+            </H2>
+            <Lead className="lg:col-span-6">Five steps in Turnflow, from choosing the footage to exporting the report.</Lead>
+          </div>
+        }
+      >
+        {steps.map((st, i) => (
+          <article key={st.title} className="flex w-[84vw] shrink-0 snap-start flex-col sm:w-[32rem] lg:w-[38rem]">
+            <div className="zoom overflow-hidden border border-rule bg-mist shadow-frame">
+              <Image src={st.img.src} alt={st.img.alt} width={st.img.w} height={st.img.h} sizes="(min-width: 1024px) 38rem, 84vw" className="block aspect-[16/10] h-auto w-full object-cover object-top" />
+            </div>
+            <div className="mt-6 flex gap-5">
+              <span className="font-serif text-[2.75rem] leading-none font-bold text-orange">{i + 1}</span>
+              <div>
+                <h3 className="font-serif text-[1.5rem] leading-tight font-bold">{st.title}</h3>
+                <p className="mt-2 leading-relaxed text-ink-2">{st.text}</p>
               </div>
-            </Reveal>
-          ))}
-        </ol>
-      </Section>
+            </div>
+          </article>
+        ))}
+      </HRail>
 
       <Section labelledBy="who-title">
         <div className="grid gap-10 lg:grid-cols-12">

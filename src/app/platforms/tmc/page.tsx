@@ -3,6 +3,7 @@ import { Accordion } from "@/components/site/motion-bits";
 import { productFaqs } from "@/content/faqs";
 import Image from "next/image";
 import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
+import { ScreenTabs, Statement } from "@/components/site/patterns";
 import { getPlatform } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
@@ -68,9 +69,9 @@ export default function TmcPage() {
               The live wall
             </h2>
           </div>
-          <ul className="mt-8 grid max-w-[68rem] grid-cols-2 gap-1.5 md:grid-cols-3">
-            {wall.map((c) => (
-              <li key={c.src} className="relative aspect-video overflow-hidden bg-black">
+          <ul data-reveal="stagger" suppressHydrationWarning className="mt-8 grid max-w-[68rem] grid-cols-2 gap-1.5 md:grid-cols-3">
+            {wall.map((c, i) => (
+              <li key={c.src} style={{ ["--i" as string]: i }} className="zoom relative aspect-video overflow-hidden bg-black">
                 <Image src={c.src} alt={c.alt} fill className="object-cover" sizes="(min-width: 1024px) 360px, (min-width: 768px) 33vw, 50vw" />
               </li>
             ))}
@@ -78,75 +79,41 @@ export default function TmcPage() {
         </div>
       </section>
 
+      {/* Inside the workspace: pick a feature, the screen changes */}
       <Section labelledBy="features-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <H2 id="features-title">What TMC does</H2>
-            <Lead className="mt-5">Designed for the people who watch the network every day, and for the engineers who need numbers from the same cameras.</Lead>
-          </div>
-          <dl className="grid border-t border-rule sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
-            {features.map((f) => (
-              <div key={f.title} className="border-b border-rule py-6">
-                <dt className="text-lg font-semibold text-ink">{f.title}</dt>
-                <dd className="mt-2 leading-relaxed text-ink-2">{f.text}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="features-title" className="lg:col-span-6">
+            What TMC does
+          </H2>
+          <Lead className="lg:col-span-6">Designed for the people who watch the network every day, and for the engineers who need numbers from the same cameras.</Lead>
         </div>
-      </Section>
-
-      <Section tone="mist" labelledBy="screens-title">
-        <H2 id="screens-title">Inside the workspace</H2>
-        <div className="mt-12 grid gap-10 lg:grid-cols-2">
-          <BrowserFrame
-            src="/media/products/tmc/camera-map.webp"
-            alt="The TMC camera map with connected cameras pinned across a metro area"
-            width={1456}
-            height={345}
-            title="TMC · Camera map"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-          />
-          <BrowserFrame
-            src="/media/products/tmc/record-manager.webp"
-            alt="The TMC recording manager with live camera previews and the list of recordings"
-            width={1740}
-            height={865}
-            title="TMC · Recordings"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-          />
-          <BrowserFrame
-            src="/media/products/tmc/analyses.webp"
-            alt="The TMC analyses list with each job, its camera and status"
-            width={1719}
-            height={865}
-            title="TMC · Analyses"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-          />
-          <BrowserFrame
-            src="/media/products/tmc/results.webp"
-            alt="A TMC analysis result with a truck detected on a highway camera and volume, speed and occupancy beside it"
-            width={1719}
-            height={865}
-            title="TMC · Analysis result"
-            sizes="(min-width: 1024px) 45vw, 100vw"
+        <div className="mt-12">
+          <ScreenTabs
+            items={[
+              { title: "Live monitoring", text: features[0].text, img: { src: "/media/products/tmc/camera-map.webp", alt: "The TMC camera map with connected cameras pinned across a metro area", w: 1456, h: 345 } },
+              { title: "Scheduled recording", text: features[1].text, img: { src: "/media/products/tmc/record-manager.webp", alt: "The TMC recording manager with live camera previews and the list of recordings", w: 1740, h: 865 } },
+              { title: "Volume, speed, occupancy", text: `${features[2].text} ${features[3].text} ${features[4].text}`, img: { src: "/media/products/tmc/results.webp", alt: "A TMC analysis result with a truck detected on a highway camera and volume, speed and occupancy beside it", w: 1719, h: 865 } },
+              { title: "Alerts and reports", text: features[5].text, img: { src: "/media/products/tmc/analyses.webp", alt: "The TMC analyses list with each job, its camera and status", w: 1719, h: 865 } },
+            ]}
           />
         </div>
       </Section>
 
-      <Section labelledBy="who-title">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <H2 id="who-title">Who uses TMC</H2>
-            <p className="mt-6 text-[1.0625rem] leading-relaxed text-ink-2">
-              Traffic management centers, city transportation departments, and corridor and signal engineers. If you would rather we set it up and run it on your
-              cameras, that is our traffic management service.
-            </p>
-          </div>
-          <div className="lg:col-span-5 lg:text-right">
-            <TextLink href="/services/traffic-management">Traffic management service</TextLink>
-          </div>
+      {/* Who uses it: a sentence that fills in as you read */}
+      <section aria-labelledby="who-title" className="bg-mist py-20 text-ink [color-scheme:light] lg:py-32">
+        <div className="wrap">
+          <h2 id="who-title" className="text-lg font-semibold text-ink-2">
+            Who uses TMC
+          </h2>
+          <Statement
+            className="mt-6 max-w-[32ch] text-[2rem] leading-[1.2] sm:text-[2.75rem] lg:text-[3.25rem]"
+            text="Traffic management centers, city transportation departments, and corridor and signal engineers. If you would rather we set it up and run it on your cameras, that is our traffic management service."
+          />
+          <TextLink href="/services/traffic-management" className="mt-10">
+            Traffic management service
+          </TextLink>
         </div>
-      </Section>
+      </section>
 
       <Section tone="mist" labelledBy="pfaq-title">
         <div className="grid gap-12 lg:grid-cols-12">

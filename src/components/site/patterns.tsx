@@ -670,3 +670,50 @@ export function NeedPicker({
     </div>
   );
 }
+
+/* ───────────────────────── Screen tabs ─────────────────────────
+   A vertical list of features; the screen beside it swaps with a wipe. */
+export function ScreenTabs({ items }: { items: { title: string; text: string; img: { src: string; alt: string; w: number; h: number } }[] }) {
+  const [sel, setSel] = useState(0);
+  return (
+    <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div role="tablist" aria-orientation="vertical" aria-label="Screens" className="flex flex-col border-l border-ink/15 lg:col-span-4">
+        {items.map((it, i) => (
+          <button
+            key={it.title}
+            role="tab"
+            aria-selected={i === sel}
+            onClick={() => setSel(i)}
+            onMouseEnter={() => setSel(i)}
+            className="relative cursor-pointer py-4 pl-6 text-left outline-none focus-visible:outline-2 focus-visible:outline-orange"
+          >
+            <span aria-hidden className={cn("absolute top-0 -left-px h-full w-[3px] origin-top bg-orange transition-transform duration-500", i === sel ? "scale-y-100" : "scale-y-0")} />
+            <span className={cn("block font-serif text-[1.375rem] font-bold transition-colors duration-300", i === sel ? "text-ink" : "text-ink-3")}>{it.title}</span>
+            <span
+              className={cn(
+                "grid text-[0.9375rem] leading-relaxed text-ink-2 transition-[grid-template-rows,opacity] duration-500",
+                i === sel ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+              )}
+            >
+              <span className="overflow-hidden">
+                <span className="block pt-2">{it.text}</span>
+              </span>
+            </span>
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" className="relative lg:col-span-8">
+        <div key={sel} className="animate-[pick-in_600ms_cubic-bezier(0.22,1,0.36,1)] overflow-hidden border border-rule bg-white shadow-frame">
+          <Image
+            src={items[sel].img.src}
+            alt={items[sel].img.alt}
+            width={items[sel].img.w}
+            height={items[sel].img.h}
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            className="block h-auto w-full animate-[pick-zoom_1200ms_cubic-bezier(0.22,1,0.36,1)]"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
