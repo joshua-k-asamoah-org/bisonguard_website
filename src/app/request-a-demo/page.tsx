@@ -6,6 +6,7 @@ import { platforms } from "@/content/catalog";
 import { DeskAndPhone, Desktop, real } from "@/components/site/devices";
 import { faqGroups } from "@/content/faqs";
 import { site } from "@/content/site";
+import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
   title: "Request a demo",
@@ -32,12 +33,21 @@ export default function RequestDemoPage() {
   ];
   return (
     <>
-      <section className="overflow-clip bg-mist pt-12 pb-20 text-ink [color-scheme:light] lg:pt-14 lg:pb-24">
+      <PhotoHero
+        short
+        photo={{ src: "/media/site/interchange.webp", alt: "A highway crossing over another on an interchange, seen from the air", position: "50% 50%" }}
+        section="Request a demo"
+        title="See the platforms on data like yours"
+        lead="Tell us which platform and what you manage, and we will set up a live session around it."
+        cta={{ label: "Book the session", href: "#book" }}
+      />
+
+      <section id="book" className="scroll-mt-16 overflow-clip bg-mist pt-14 pb-20 text-ink [color-scheme:light] lg:pt-16 lg:pb-24">
         <div className="wrap grid gap-14 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <h1 className="t-h1 max-w-[14ch]">See the platforms on data like yours</h1>
+            <h2 className="t-h2">Book a session</h2>
             <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">
-              Tell us which platform and what you manage, and we will set up a live session around it.
+              A live session with our team, on the platform you pick.
             </p>
             <div className="theme-light form-light mt-8 bg-white p-6 sm:p-8">
               <ContactForm />
@@ -49,8 +59,8 @@ export default function RequestDemoPage() {
               </a>
             </p>
           </div>
-          <div className="lg:col-span-7 lg:pt-28">
-            <DeskAndPhone shot={real.assetsMap} phoneAt="left" priority className="lg:w-[64vw] lg:max-w-none" />
+          <div className="lg:col-span-7 lg:pt-16">
+            <DeskAndPhone shot={real.assetsMap} phoneAt="left" />
             <ul className="mt-12 grid gap-x-8 gap-y-5 border-t border-rule pt-8 sm:grid-cols-2">
               {platforms.map((p) => (
                 <li key={p.slug}>
