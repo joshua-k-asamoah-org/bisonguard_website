@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BrowserFrame, ClosingCta, H2, Lead, PageOpening, Section, TextLink } from "@/components/site/ui";
+import { ClosingCta, H2, Section, TextLink } from "@/components/site/ui";
 import { platforms, services } from "@/content/catalog";
 import { office } from "@/content/company";
 import { team } from "@/content/team";
@@ -23,10 +23,23 @@ const facts = [
 export default function AboutPage() {
   return (
     <>
-      <PageOpening
-        title="A smart infrastructure company from Fargo"
-        lead="InfiniCity Labs provides automated data collection, AI-driven analysis and engineering consulting to transportation agencies and municipalities. We spun out of the SMART Lab at North Dakota State University."
-      />
+      <section className="relative isolate flex min-h-[30rem] items-end overflow-clip bg-paper text-ink [color-scheme:light] md:min-h-[66svh]">
+        <Image
+          src="/images/real/adams-assets-map-fargo.webp"
+          alt="The AdAMS assets map of Fargo, around North Dakota State University, with the signs found on our survey routes"
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover object-[70%_center] grayscale"
+        />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-paper via-paper/85 to-paper/10 max-md:bg-paper/80" />
+        <div className="wrap py-16 lg:py-24">
+          <h1 className="t-display max-w-[13ch]">A smart infrastructure company from Fargo</h1>
+          <p className="mt-6 max-w-[34rem] text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg">
+            Automated data collection, AI-driven analysis and engineering consulting for transportation agencies and municipalities. These are the streets we tested it on.
+          </p>
+        </div>
+      </section>
 
       <Section labelledBy="what-title">
         <div className="grid gap-14 lg:grid-cols-12">
@@ -64,27 +77,20 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="mist" labelledBy="origin-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <H2 id="origin-title">Started in a university lab</H2>
-            <Lead className="mt-5">
+      <Section tone="navy" labelledBy="origin-title">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <H2 id="origin-title" className="lg:col-span-5">
+            Started in a university lab
+          </H2>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="text-xl leading-relaxed text-white/85">
               The company grew out of applied research at the SMART Lab at North Dakota State University, in computer vision and transportation engineering. The research
               continues, and it is where new capabilities in our platforms start.
-            </Lead>
-            <TextLink href="/research" className="mt-6">
+            </p>
+            <TextLink href="/research" tone="navy" className="mt-8">
               Our research areas
             </TextLink>
           </div>
-          <BrowserFrame
-            className="lg:col-span-7"
-            src="/images/real/adams-assets-map-fargo.webp"
-            alt="The AdAMS assets map of Fargo, around North Dakota State University, with signs found on survey routes"
-            width={1293}
-            height={714}
-            title="AdAMS · Assets map, Fargo"
-            sizes="(min-width: 1024px) 55vw, 100vw"
-          />
         </div>
       </Section>
 

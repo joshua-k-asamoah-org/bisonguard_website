@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/motion";
-import { ClosingCta, H2, Lead, PageOpening, Section } from "@/components/site/ui";
+import { ClosingCta, H2, Section } from "@/components/site/ui";
 import { getPlatform, getService } from "@/content/catalog";
 import { clients } from "@/content/company";
 import { Partners, Testimonial } from "@/components/site/proof";
@@ -18,101 +17,101 @@ const fit: Record<string, { needs: string[]; services: string[]; platforms: stri
     needs: ["Condition data across a large network, on a repeat cycle", "Asset inventories that feed existing management systems", "Corridor studies and safety assessments"],
     services: ["roadway-data-collection", "traffic-intelligence"],
     platforms: ["adams", "tmc"],
-    img: { src: "/media/products/adams/iri-map.webp", w: 1719, h: 864, alt: "Surveyed road segments coloured by condition on the AdAMS map" },
+    img: { src: "/media/products/adams/crack-detect.webp", w: 1320, h: 760, alt: "A rural two-lane road from a survey vehicle, with cracks boxed by the detection model" },
   },
   "local-agencies": {
     needs: ["A pavement management plan the council can follow", "A sign inventory with MUTCD codes", "Safer intersections and a way to run daily road operations"],
     services: ["roadway-data-collection", "traffic-intelligence", "traffic-management"],
     platforms: ["adams", "roadlogger", "tmc"],
-    img: { src: "/images/real/adams-assets-map-fargo.webp", w: 1293, h: 714, alt: "The AdAMS assets map of Fargo with sign markers and a sign record open" },
+    img: { src: "/media/products/adams/drive-frame.webp", w: 821, h: 460, alt: "A city street seen from a survey vehicle" },
   },
   mpos: {
     needs: ["Counts for regional models and plans", "Evidence for safety action plans", "Data that supports grant applications"],
     services: ["traffic-data-collection", "traffic-intelligence"],
     platforms: ["turnflow"],
-    img: { src: "/media/products/turnflow/analysis.webp", w: 1235, h: 867, alt: "Movement volumes and a path diagram for an intersection in Turnflow" },
+    img: { src: "/media/products/turnflow/camera9-source.webp", w: 1920, h: 1080, alt: "An intersection seen from a high traffic camera" },
   },
   "engineering-firms": {
     needs: ["Turning movement counts for traffic impact studies", "Asset extraction from imagery for design projects", "Field data on a tight schedule"],
     services: ["traffic-data-collection", "roadway-data-collection"],
     platforms: ["turnflow", "adams"],
-    img: { src: "/media/products/turnflow/zones.webp", w: 1686, h: 948, alt: "Zones drawn on the approaches of an intersection camera for a count" },
+    img: { src: "/media/products/tmc/cam-shrewsbury.webp", w: 661, h: 326, alt: "A highway camera with a truck boxed by the detection model" },
   },
 };
 
 export default function WhoWeServePage() {
   return (
     <>
-      <PageOpening
-        title="Public agencies and the firms that support them"
-        lead="Our clients look after roads, intersections and the money that maintains them. Here is what each of them usually comes to us for."
-        aside={
-          <ul className="border-t border-white/15">
-            {clients.map((c) => (
-              <li key={c.slug} className="border-b border-white/15">
-                <a href={`#${c.slug}`} className="flex min-h-14 items-center justify-between gap-4 text-[1.0625rem] font-semibold hover:text-white/80">
-                  {c.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        }
-      />
+      <section className="bg-white pt-12 text-ink [color-scheme:light] lg:pt-16">
+        <div className="wrap">
+          <h1 className="t-h1 max-w-[22ch]">Public agencies and the firms that support them</h1>
+          <p className="mt-6 max-w-[42rem] text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg">
+            Our clients look after roads, intersections and the money that maintains them. Here is what each of them usually comes to us for.
+          </p>
+        </div>
+        <ul className="mt-12 grid grid-cols-2 gap-1 bg-white lg:mt-14 lg:grid-cols-4">
+          {clients.map((c, i) => (
+            <li key={c.slug}>
+              <a href={`#${c.slug}`} className="group relative isolate flex h-[22rem] items-end overflow-hidden bg-navy sm:h-[30rem] lg:h-[min(36rem,62svh)]">
+                <Image
+                  src={fit[c.slug].img.src}
+                  alt={fit[c.slug].img.alt}
+                  fill
+                  priority={i < 2}
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  className="-z-20 object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
+                />
+                <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent" />
+                <span className="p-5 font-serif text-xl leading-tight font-bold text-white sm:p-7 sm:text-2xl">{c.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      {clients.map((c, i) => {
-        const f = fit[c.slug];
-        return (
-          <Section key={c.slug} id={c.slug} tone={i % 2 === 0 ? "white" : "mist"} labelledBy={`${c.slug}-title`} className="scroll-mt-20">
-            <Reveal>
-              <div className="grid gap-10 lg:grid-cols-12">
-                <div className="lg:col-span-5">
-                  <H2 id={`${c.slug}-title`}>{c.name}</H2>
-                  <Lead className="mt-5">{c.line}</Lead>
-                  <h3 className="mt-10 text-sm font-semibold text-ink">What they usually need</h3>
-                  <ul className="mt-3 space-y-2 text-ink-2">
-                    {f.needs.map((n) => (
-                      <li key={n} className="border-b border-rule pb-2">
-                        {n}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="lg:col-span-7">
-                  <Image src={f.img.src} alt={f.img.alt} width={f.img.w} height={f.img.h} className="h-auto w-full border border-rule" sizes="(min-width: 1024px) 55vw, 100vw" />
-                  <dl className="mt-8 grid gap-6 sm:grid-cols-2">
-                    <div>
-                      <dt className="text-sm font-semibold text-ink">Services</dt>
-                      <dd className="mt-2 space-y-1">
-                        {f.services.map((s) => {
-                          const sv = getService(s);
-                          return (
-                            <Link key={s} href={sv.href} className="block py-1 text-ink-2 underline decoration-orange decoration-2 underline-offset-4 hover:text-ink">
-                              {sv.short}
-                            </Link>
-                          );
-                        })}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-sm font-semibold text-ink">Platforms</dt>
-                      <dd className="mt-2 space-y-1">
-                        {f.platforms.map((s) => {
-                          const pl = getPlatform(s);
-                          return (
-                            <Link key={s} href={pl.href} className="block py-1 text-ink-2 underline decoration-orange decoration-2 underline-offset-4 hover:text-ink">
-                              {pl.name}
-                            </Link>
-                          );
-                        })}
-                      </dd>
-                    </div>
-                  </dl>
-                </div>
-              </div>
-            </Reveal>
-          </Section>
-        );
-      })}
+      <Section tone="mist" labelledBy="fit-title">
+        <H2 id="fit-title" className="max-w-[22ch]">
+          What each of them comes to us for
+        </H2>
+        <div className="mt-12 grid gap-px bg-rule md:grid-cols-2">
+          {clients.map((c) => {
+            const f = fit[c.slug];
+            return (
+              <article key={c.slug} id={c.slug} aria-labelledby={`${c.slug}-title`} className="scroll-mt-24 bg-mist py-10 md:px-10 md:first:pl-0 md:[&:nth-child(3)]:pl-0">
+                <h3 id={`${c.slug}-title`} className="font-serif text-2xl font-bold">
+                  {c.name}
+                </h3>
+                <p className="mt-3 leading-relaxed text-ink-2">{c.line}</p>
+                <ul className="mt-6 space-y-2 text-ink">
+                  {f.needs.map((n) => (
+                    <li key={n} className="border-l-2 border-orange pl-4">
+                      {n}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
+                  {f.services.map((sl) => {
+                    const sv = getService(sl);
+                    return (
+                      <Link key={sl} href={sv.href} className="text-ink-2 underline decoration-orange decoration-2 underline-offset-4 hover:text-ink">
+                        {sv.short}
+                      </Link>
+                    );
+                  })}
+                  {f.platforms.map((sl) => {
+                    const pl = getPlatform(sl);
+                    return (
+                      <Link key={sl} href={pl.href} className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">
+                        {pl.name}
+                      </Link>
+                    );
+                  })}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </Section>
 
       <Section labelledBy="proof-title">
         <h2 id="proof-title" className="sr-only">
