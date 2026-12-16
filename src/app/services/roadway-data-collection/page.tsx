@@ -3,8 +3,8 @@ import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion";
-import { PciScale, asphaltDistresses } from "@/components/site/figures";
-import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, PageOpening, Section, Shot, TextLink, Ticks } from "@/components/site/ui";
+import { PciScale, asphaltDistresses, pciBands } from "@/components/site/figures";
+import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, Section, Shot, TextLink, Ticks } from "@/components/site/ui";
 import { getService } from "@/content/catalog";
 
 const s = getService("roadway-data-collection");
@@ -49,22 +49,47 @@ const faqs = [
 export default function RoadwayPage() {
   return (
     <>
-      <PageOpening
-        crumbs={[{ label: "Services", href: "/services" }]}
-        title="Roadway data collection and engineering services"
-        lead="Three ways to find out what is on your roads and what condition it is in: a pavement survey rated to ASTM D6433, a smartphone your crews drive with, and an inventory of every sign and roadside asset."
-        actions={
-          <>
+      {/* HERO */}
+      <section className="bg-paper pt-12 text-ink [color-scheme:light] lg:pt-16">
+        <div className="wrap text-center">
+          <p className="text-ink-2">
+            <Link href="/services" className="underline decoration-orange decoration-2 underline-offset-4">
+              Services
+            </Link>
+          </p>
+          <h1 className="t-h1 mx-auto mt-5 max-w-[20ch]">Roadway data collection and engineering services</h1>
+          <p className="mx-auto mt-6 max-w-[42rem] text-[1.0625rem] leading-relaxed text-ink-2 sm:text-lg">
+            Pavement rated to ASTM D6433, every sign and roadside asset on a map, and a phone your crews can drive with.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button href="/contact">Ask for a survey quote</Button>
-            <Button href="/platforms/adams" kind="outline-light">
+            <Button href="/platforms/adams" kind="outline-dark">
               See AdAMS
             </Button>
-          </>
-        }
-        aside={<BrowserFrame {...s.image} tone="navy" title="AdAMS · Recordings" priority sizes="(min-width: 1024px) 45vw, 100vw" />}
-      />
+          </div>
+        </div>
+        <div className="wrap mt-10 lg:mt-14">
+          <div className="relative overflow-hidden">
+            <Image
+              src="/media/products/adams/crack-detect.webp"
+              alt="A rural two-lane road from the survey vehicle, with cracks in the lane boxed by the detection model"
+              width={1320}
+              height={760}
+              priority
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              className="block aspect-[16/7] h-auto w-full object-cover"
+            />
+            <div className="absolute inset-x-0 bottom-0 flex h-2.5" aria-hidden>
+              {[...pciBands].reverse().map((b) => (
+                <span key={b.name} style={{ background: b.color, width: `${b.to - b.from + 1}%` }} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* /HERO */}
 
-      <nav aria-label="On this page" className="sticky top-[4.5rem] z-20 border-b border-rule bg-white/95 backdrop-blur [color-scheme:light]">
+      <nav aria-label="On this page" className="sticky top-16 z-20 border-b border-rule bg-white/95 backdrop-blur [color-scheme:light]">
         <ul className="wrap flex gap-6 overflow-x-auto text-sm font-semibold whitespace-nowrap text-ink-2 sm:gap-10">
           {parts.map((p) => (
             <li key={p.id}>
@@ -102,12 +127,12 @@ export default function RoadwayPage() {
         </div>
 
         <div className="mt-20 grid gap-10 lg:grid-cols-12 lg:items-start">
-          <Shot
+          <BrowserFrame
             className="lg:col-span-8"
-            src="/media/products/adams/crack-detect.webp"
-            alt="A rural two-lane road seen from the survey vehicle, with boxes drawn around cracks detected in the lane"
-            width={1320}
-            height={760}
+            src="/media/products/roadlogger/card.webp"
+            alt="A defect case for a block crack: severity Level 4 after three inspection visits, with the progression analysis"
+            width={1396}
+            height={873}
             sizes="(min-width: 1024px) 60vw, 100vw"
           />
           <div className="lg:col-span-4">
