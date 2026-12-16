@@ -1,13 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
 import Hero from "@/components/home/hero";
-import { Reveal } from "@/components/motion";
 import { PlatformTabs } from "@/components/site/platform-tabs";
-import { DeskAndPhone, real } from "@/components/site/devices";
+import { DeskAndPhone, Phone, real } from "@/components/site/devices";
 import { PciScale, asphaltDistresses } from "@/components/site/figures";
 import { Accordion } from "@/components/site/motion-bits";
-import { Partners, Testimonial } from "@/components/site/proof";
-import { ClosingCta, H2, Lead, Section, Shot, TextLink, Ticks } from "@/components/site/ui";
+import { ExpandPanels, HoverList, QuoteSpotlight, ScrollZoom, StatBand, Statement, StickyStory, Ticker } from "@/components/site/patterns";
+import { ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
 import { services } from "@/content/catalog";
 import { clients } from "@/content/company";
 
@@ -92,75 +90,109 @@ const steps = [
   },
 ];
 
+const ticker = [
+  "Pavement Condition Index",
+  "ASTM D6433",
+  "MUTCD sign codes",
+  "FHWA 13-category classification",
+  "Turning movement counts",
+  "Guardrails",
+  "Curb ramps",
+  "Streetlights",
+  "Storm drains",
+  "AdAMS",
+  "TMC",
+  "RoadLogger",
+  "Turnflow",
+];
+
+const clientPanels = [
+  { slug: "state-dots", img: { src: "/media/products/adams/crack-detect.webp", alt: "A rural two-lane road from a survey vehicle, with cracks boxed by the detection model" } },
+  { slug: "local-agencies", img: { src: "/media/products/adams/hero-stop.webp", alt: "A downtown street from a survey vehicle, with a stop sign detected ahead" } },
+  { slug: "mpos", img: { src: "/media/products/turnflow/camera9-source.webp", alt: "An intersection seen from a high traffic camera" } },
+  { slug: "engineering-firms", img: { src: "/media/products/turnflow/zones.webp", alt: "Zones drawn on the approaches of an intersection camera for a count" } },
+];
+
+function StepShot({ i }: { i: number }) {
+  const st = steps[i];
+  if (st.phone) {
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-navy-2 py-8">
+        <Phone className="w-[12rem] lg:w-[13.5rem]" />
+      </div>
+    );
+  }
+  return (
+    <div className="w-full overflow-hidden border border-white/10 bg-navy-2 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)]">
+      <Image src={st.image.src} alt={st.image.alt} width={st.image.width} height={st.image.height} sizes="(min-width: 1024px) 55vw, 100vw" className="block h-auto w-full" />
+    </div>
+  );
+}
+
 export default function HomePage() {
   return (
     <>
       <Hero />
 
-      {/* Services */}
-      <Section tone="mist" labelledBy="services-title">
+      <Ticker items={ticker} tone="orange" seconds={70} />
+
+      {/* Services: large rows, the screenshot follows the pointer */}
+      <Section labelledBy="services-title">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <H2 id="services-title">Four services, from the field to the engineering report</H2>
           <TextLink href="/services">All services</TextLink>
         </div>
-        <div className="mt-14 grid gap-x-10 gap-y-16 md:grid-cols-2">
-          {services.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 2) * 0.08}>
-              <article className="group">
-                <Link href={s.href} className="block overflow-hidden border border-rule bg-white" tabIndex={-1} aria-hidden>
-                  <Image
-                    src={s.image.src}
-                    alt=""
-                    width={s.image.width}
-                    height={s.image.height}
-                    sizes="(min-width: 768px) 45vw, 100vw"
-                    className="aspect-[16/10] w-full object-cover object-top"
-                  />
-                </Link>
-                <h3 className="mt-6 text-[1.375rem] leading-snug font-semibold tracking-[-0.01em] text-ink">
-                  <Link href={s.href} className="underline-offset-4 hover:underline">
-                    {s.name}
-                  </Link>
-                </h3>
-                <p className="mt-3 max-w-[36rem] text-[0.9375rem] leading-relaxed text-ink-2 sm:text-base">{s.summary}</p>
-                <Ticks items={s.covers} className="mt-5" />
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        <HoverList
+          className="mt-14"
+          rows={services.map((s) => ({
+            title: s.name,
+            text: s.summary,
+            href: s.href,
+            meta: s.covers.join(" · "),
+            img: { src: s.image.src, alt: s.image.alt, w: s.image.width, h: s.image.height },
+          }))}
+        />
       </Section>
 
-      {/* How a project runs */}
-      <Section tone="navy" labelledBy="steps-title">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <H2 id="steps-title">How a project runs, in four steps</H2>
-          <TextLink href="/approach" tone="navy">
-            Our approach
-          </TextLink>
+      {/* How a project runs: the picture stays put while the steps go by */}
+      <section aria-labelledby="steps-title" className="bg-navy py-20 text-white lg:py-28">
+        <div className="wrap">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <H2 id="steps-title">How a project runs, in four steps</H2>
+            <TextLink href="/approach" tone="navy">
+              Our approach
+            </TextLink>
+          </div>
+          <StickyStory
+            tone="navy"
+            className="mt-10 lg:mt-4"
+            steps={steps.map((st, i) => ({ title: st.title, text: st.text, media: <StepShot i={i} /> }))}
+          />
         </div>
-        <ol className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 0.06}>
-              <div className="flex aspect-[4/3] items-center justify-center overflow-hidden border border-white/10 bg-navy-2">
-                <Image
-                  src={s.image.src}
-                  alt={s.image.alt}
-                  width={s.image.width}
-                  height={s.image.height}
-                  sizes="(min-width: 1024px) 22vw, (min-width: 768px) 45vw, 100vw"
-                  className={s.phone ? "h-[92%] w-auto translate-y-[18%] object-contain" : "h-full w-full object-cover object-left-top"}
-                />
-              </div>
-              <p className="mt-5 font-mono text-sm text-orange">0{i + 1}</p>
-              <h3 className="mt-1 text-[1.1875rem] font-semibold">{s.title}</h3>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/70">{s.text}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </Section>
+      </section>
+
+      {/* Figures from the standards we work to */}
+      <section aria-labelledby="figures-title" className="bg-white py-20 text-ink [color-scheme:light] lg:py-28">
+        <div className="wrap">
+          <H2 id="figures-title" className="max-w-[26ch]">
+            The standards behind every number we deliver
+          </H2>
+          <StatBand
+            tone="white"
+            className="mt-14"
+            stats={[
+              { value: "12", label: "Movements counted at a four-leg intersection" },
+              { value: "15", label: "Minutes in each count interval" },
+              { value: "13", label: "FHWA vehicle classes" },
+              { value: "32", label: "Conflict points where vehicle paths meet" },
+              { value: "7", label: "Pavement condition bands under ASTM D6433" },
+            ]}
+          />
+        </div>
+      </section>
 
       {/* Platforms */}
-      <Section tone="white" labelledBy="platforms-title">
+      <Section tone="mist" labelledBy="platforms-title">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <H2 id="platforms-title" className="lg:col-span-7">
             The platforms behind the work, available to your agency
@@ -174,93 +206,87 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* Pavement condition, with the standard */}
-      <Section tone="mist" labelledBy="pci-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <H2 id="pci-title">Pavement condition, rated the way your engineers rate it</H2>
-            <Lead className="mt-6">
-              Our models find and measure surface distress in roadway video. Type, severity and extent are rated in line with ASTM D6433, and every
-              segment gets a Pavement Condition Index that an engineer reviews before delivery.
-            </Lead>
-            <PciScale className="mt-10" />
-          </div>
-          <div className="lg:col-span-7">
-            <Shot
-              src="/media/products/adams/crack-detect.webp"
-              alt="A rural two-lane road seen from the survey vehicle, with cracking in the travel lane outlined by the detection model"
-              width={1320}
-              height={760}
-              className="border border-rule bg-white"
-              sizes="(min-width: 1024px) 55vw, 100vw"
-            />
-            <div className="mt-10 grid gap-8 sm:grid-cols-2">
-              <div>
-                <h3 className="text-base font-semibold text-ink">Distresses we rate</h3>
-                <Ticks items={asphaltDistresses} className="mt-4" />
-              </div>
-              <div>
-                <h3 className="text-base font-semibold text-ink">What you receive</h3>
-                <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-                  PCI by segment, GIS-ready condition maps, distress imagery and a network condition report. Repeat surveys show how each segment
-                  changes over time.
-                </p>
-                <TextLink href="/services/roadway-data-collection" className="mt-4">
-                  Pavement condition surveys
-                </TextLink>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* Who we serve */}
-      <Section tone="white" labelledBy="clients-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <H2 id="clients-title">Serving public agencies and the firms that support them</H2>
-            <TextLink href="/who-we-serve" className="mt-8">
-              Who we serve
-            </TextLink>
-          </div>
-          <ul className="border-t border-rule lg:col-span-8">
-            {clients.map((c) => (
-              <li key={c.name} className="grid gap-2 border-b border-rule py-6 sm:grid-cols-[16rem_1fr] sm:gap-8">
-                <h3 className="text-[1.125rem] font-semibold text-ink">{c.name}</h3>
-                <p className="text-[0.9375rem] leading-relaxed text-ink-2 sm:text-base">{c.line}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
-      {/* What people say, and who we work with */}
-      <Section tone="mist" labelledBy="voice-title">
-        <h2 id="voice-title" className="sr-only">
-          What our partners say
-        </h2>
-        <Testimonial />
-        <Partners className="mt-24" />
-      </Section>
-
-      {/* Who we are, with a real screen of the work */}
-      <Section tone="navy" labelledBy="intro-title">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <H2 id="intro-title" className="lg:col-span-7">
-            We turn field data into maintenance and operations decisions you can defend
+      {/* Pavement condition: the survey frame grows to the page width */}
+      <section aria-labelledby="pci-title" className="bg-white pt-20 pb-20 text-ink [color-scheme:light] lg:pt-28 lg:pb-28">
+        <div className="wrap grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="pci-title" className="lg:col-span-7">
+            Pavement condition, rated the way your engineers rate it
           </H2>
-          <div className="lg:col-span-5">
-            <p className="text-[1.0625rem] leading-relaxed text-white/80">
-              Pavement surveys, asset inventories, traffic studies and safety assessments arrive with the imagery and the method behind every number. A crew&apos;s phone
-              reports a defect, and it lands on the Road Operation Center map as a case.
+          <Lead className="lg:col-span-5">
+            Our models find and measure surface distress in roadway video. Type, severity and extent are rated in line with ASTM D6433, and every segment gets a Pavement
+            Condition Index that an engineer reviews before delivery.
+          </Lead>
+        </div>
+        <ScrollZoom className="mx-auto mt-14 max-w-[82.5rem]">
+          <Image
+            src="/media/products/adams/crack-detect.webp"
+            alt="A rural two-lane road seen from the survey vehicle, with cracking in the travel lane outlined by the detection model"
+            width={1320}
+            height={760}
+            sizes="(min-width: 1320px) 1320px, 100vw"
+            className="block h-auto w-full"
+          />
+        </ScrollZoom>
+        <div className="wrap mt-16 grid gap-12 lg:grid-cols-12">
+          <PciScale className="lg:col-span-5" />
+          <div className="lg:col-span-3 lg:col-start-7">
+            <h3 className="text-base font-semibold text-ink">Distresses we rate</h3>
+            <Ticks items={asphaltDistresses} className="mt-4" />
+          </div>
+          <div className="lg:col-span-3">
+            <h3 className="text-base font-semibold text-ink">What you receive</h3>
+            <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
+              PCI by segment, GIS-ready condition maps, distress imagery and a network condition report. Repeat surveys show how each segment changes over time.
             </p>
-            <TextLink href="/about" tone="navy" className="mt-6">
-              About InfiniCity Labs
+            <TextLink href="/services/roadway-data-collection" className="mt-4">
+              Pavement condition surveys
             </TextLink>
           </div>
         </div>
-        <DeskAndPhone shot={real.roc} phoneAt="right" className="mt-14 lg:mt-16" />
+      </section>
+
+      {/* Who we serve: panels that open under the pointer */}
+      <Section tone="mist" labelledBy="clients-title">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <H2 id="clients-title">Serving public agencies and the firms that support them</H2>
+          <TextLink href="/who-we-serve">Who we serve</TextLink>
+        </div>
+        <ExpandPanels
+          className="mt-12"
+          panels={clients.map((c) => ({
+            title: c.name,
+            text: c.line,
+            href: `/who-we-serve#${c.slug}`,
+            img: clientPanels.find((p) => p.slug === c.slug)!.img,
+          }))}
+        />
       </Section>
+
+      <QuoteSpotlight
+        quote="The quality of research and technological innovation from InfiniCity Labs consistently exceeds expectations. Their asset management solutions have set new standards for infrastructure monitoring and maintenance optimization."
+        name="Elijah Kofi Osei"
+        org="The Greyspaces Ltd."
+        photo={{ src: "/media/site/elijah.webp", alt: "Elijah Kofi Osei" }}
+      />
+
+      {/* Who we are: a statement that fills in as it is read, then the real screen */}
+      <section aria-labelledby="intro-title" className="bg-white py-20 text-ink [color-scheme:light] lg:py-32">
+        <div className="wrap">
+          <h2 id="intro-title" className="sr-only">
+            Who we are
+          </h2>
+          <Statement
+            className="max-w-[30ch] text-[2rem] leading-[1.2] sm:text-[2.75rem] lg:text-[3.5rem]"
+            text="We turn field data into maintenance and operations decisions you can defend. A crew's phone reports a defect, and it lands on the Road Operation Center map as a case."
+          />
+          <TextLink href="/about" className="mt-10">
+            About InfiniCity Labs
+          </TextLink>
+          <div className="mt-16 bg-navy px-5 pt-8 pb-6 sm:px-10 sm:pt-12 lg:px-14 lg:pt-14 lg:pb-10">
+            <DeskAndPhone shot={real.roc} phoneAt="right" className="mx-auto max-w-[66rem]" />
+          </div>
+        </div>
+      </section>
 
       {/* Questions */}
       <Section tone="mist" labelledBy="faq-title">
