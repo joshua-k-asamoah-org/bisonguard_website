@@ -80,7 +80,7 @@ export default function ResearchPage() {
           {areas.map((a, i) => (
             <li key={a.id} id={a.id} style={{ ["--i" as string]: i }} className="scroll-mt-28 bg-mist p-8 lg:p-10">
               <p className="font-serif text-lg font-bold text-orange">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-3 font-serif text-[1.625rem] leading-tight font-bold text-ink">{a.title}</h3>
+              <h3 className="mt-3 font-serif text-[1.625rem] leading-tight font-normal text-ink">{a.title}</h3>
               <ul className="mt-4 space-y-2 text-ink-2">
                 {a.topics.map((t) => (
                   <li key={t} className="border-l-2 border-ink/15 pl-3">
@@ -92,7 +92,7 @@ export default function ResearchPage() {
                 Goes into{" "}
                 {a.feeds.map((f, j) => (
                   <span key={f.name}>
-                    <Link href={f.href} className="ulink font-semibold text-ink">
+                    <Link href={f.href} className="ulink font-medium text-ink">
                       {f.name}
                     </Link>
                     {j < a.feeds.length - 1 ? " and " : ""}
@@ -116,11 +116,11 @@ export default function ResearchPage() {
           <dl className="grid gap-6 border-t border-ink/20 pt-6 sm:grid-cols-2 lg:col-span-6">
             <div>
               <dt className="text-sm text-ink-3">Origin</dt>
-              <dd className="mt-1 font-semibold text-ink">SMART Lab, North Dakota State University</dd>
+              <dd className="mt-1 font-medium text-ink">SMART Lab, North Dakota State University</dd>
             </div>
             <div>
               <dt className="text-sm text-ink-3">Fields</dt>
-              <dd className="mt-1 font-semibold text-ink">Computer vision and transportation engineering</dd>
+              <dd className="mt-1 font-medium text-ink">Computer vision and transportation engineering</dd>
             </div>
           </dl>
         </div>

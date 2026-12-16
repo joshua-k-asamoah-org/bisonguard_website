@@ -66,13 +66,13 @@ export function H2({ id, children, className }: { id?: string; children: React.R
 
 /** Small heading for items inside a section, in Plex Sans. */
 export function H3({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <h3 className={cn("text-[1.25rem] leading-snug font-semibold tracking-[-0.01em]", className)}>{children}</h3>;
+  return <h3 className={cn("text-[1.25rem] leading-snug font-medium tracking-[-0.01em]", className)}>{children}</h3>;
 }
 
 /** Intro paragraph under a heading. Muted for its ground. */
 export function Lead({ children, className, tone = "white" }: { children: React.ReactNode; className?: string; tone?: Tone }) {
   return (
-    <p className={cn("max-w-[44rem] text-[1.0625rem] leading-relaxed sm:text-lg", tone === "navy" ? "text-white/75" : "text-ink-2", className)}>
+    <p className={cn("max-w-[44rem] text-[1.0625rem] leading-relaxed", tone === "navy" ? "text-white/75" : "text-ink-2", className)}>
       {children}
     </p>
   );
@@ -105,7 +105,7 @@ export function Button({
 }) {
   const external = href.startsWith("http");
   const cls = cn(
-    "group inline-flex min-h-11 items-center justify-center gap-2.5 px-5 text-[0.9375rem] font-semibold whitespace-nowrap transition-[background-color,border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgb(18_21_28/0.5)] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none",
+    "group inline-flex min-h-11 items-center justify-center gap-2.5 px-5 text-[0.9375rem] font-medium whitespace-nowrap transition-[background-color,border-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-12px_rgb(18_21_28/0.5)] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none",
     buttonKind[kind],
     className,
   );
@@ -144,7 +144,7 @@ export function TextLink({
     <Link
       href={href}
       className={cn(
-        "group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold transition-colors",
+        "group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium transition-colors",
         tone === "navy" ? "text-white" : "text-ink",
         className,
       )}
@@ -175,7 +175,7 @@ export function Ticks({ items, tone = "white", className }: { items: React.React
 export function Deliverables({ children, tone = "white", className }: { children: React.ReactNode; tone?: Tone; className?: string }) {
   return (
     <div className={cn("border-l-2 border-orange py-1 pl-5", className)}>
-      <p className={cn("text-sm font-semibold", tone === "navy" ? "text-white" : "text-ink")}>What you receive</p>
+      <p className={cn("text-sm font-medium", tone === "navy" ? "text-white" : "text-ink")}>What you receive</p>
       <p className={cn("mt-1 text-[0.9375rem] leading-relaxed", tone === "navy" ? "text-white/75" : "text-ink-2")}>{children}</p>
     </div>
   );

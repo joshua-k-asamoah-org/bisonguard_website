@@ -65,8 +65,8 @@ export default function ApproachPage() {
                   />
                 </div>
                 <p className="flex items-baseline gap-3 px-5 py-5 sm:px-6">
-                  <span className="font-serif text-2xl font-bold text-orange">{i + 1}</span>
-                  <span className="text-lg font-semibold group-hover:underline group-hover:decoration-orange group-hover:decoration-2 group-hover:underline-offset-4">
+                  <span className="font-serif text-2xl font-normal text-orange">{i + 1}</span>
+                  <span className="text-lg font-medium group-hover:underline group-hover:decoration-orange group-hover:decoration-2 group-hover:underline-offset-4">
                     {step.title}
                   </span>
                 </p>
@@ -89,7 +89,7 @@ export default function ApproachPage() {
             aside: (
               <div className="grid gap-px bg-rule sm:grid-cols-2">
                 <div className="bg-white p-6">
-                  <h4 className="font-semibold text-ink">From you</h4>
+                  <h4 className="font-medium text-ink">From you</h4>
                   <ul className="mt-3 space-y-2 leading-relaxed text-ink-2">
                     {detail[i].you.map((t) => (
                       <li key={t} className="border-l-2 border-ink/15 pl-3">
@@ -99,7 +99,7 @@ export default function ApproachPage() {
                   </ul>
                 </div>
                 <div className="bg-navy p-6 text-white">
-                  <h4 className="font-semibold">From us</h4>
+                  <h4 className="font-medium">From us</h4>
                   <ul className="mt-3 space-y-2 leading-relaxed text-white/75">
                     {detail[i].we.map((t) => (
                       <li key={t} className="border-l-2 border-orange pl-3">
@@ -120,13 +120,13 @@ export default function ApproachPage() {
           <H2 id="size-title">One survey or a whole program</H2>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             <div data-reveal="left" suppressHydrationWarning className="lift border-2 border-ink p-8 lg:p-12">
-              <h3 className=" font-serif text-[1.75rem] font-bold">A single job</h3>
+              <h3 className=" font-serif text-[1.75rem] font-normal">A single job</h3>
               <p className="mt-3 text-[1.0625rem] leading-relaxed text-ink-2">
                 One count, one corridor study, one sign inventory. Scoped, collected and delivered as a self-contained project.
               </p>
             </div>
             <div data-reveal="right" suppressHydrationWarning style={{ ["--d" as string]: "150ms" }} className="lift bg-orange-btn p-8 text-white lg:p-12">
-              <h3 className=" font-serif text-[1.75rem] font-bold">A network program</h3>
+              <h3 className=" font-serif text-[1.75rem] font-normal">A network program</h3>
               <p className="mt-3 text-[1.0625rem] leading-relaxed text-white/90">
                 Repeat surveys across the network, so each year&apos;s results sit beside the last and you can see how condition and safety are changing.
               </p>

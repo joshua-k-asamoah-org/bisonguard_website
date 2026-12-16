@@ -67,7 +67,7 @@ export default function WhoWeServePage() {
                   className="-z-20 object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07] motion-reduce:transition-none"
                 />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent" />
-                <span className="p-5 font-serif text-xl leading-tight font-bold text-white sm:p-7 sm:text-2xl">{c.name}</span>
+                <span className="p-5 font-serif text-xl leading-tight font-normal text-white sm:p-7 sm:text-2xl">{c.name}</span>
               </a>
             </li>
           ))}
@@ -90,7 +90,7 @@ export default function WhoWeServePage() {
                 node: (
                   <article id={c.slug} aria-labelledby={`${c.slug}-title`} className="grid scroll-mt-28 gap-8 lg:grid-cols-12 lg:items-center">
                     <div className="lg:col-span-6">
-                      <h3 id={`${c.slug}-title`} className="font-serif text-[2rem] leading-tight font-bold">
+                      <h3 id={`${c.slug}-title`} className="font-serif text-[2rem] leading-tight font-normal">
                         {c.name}
                       </h3>
                       <p className={i % 2 ? "mt-3 leading-relaxed text-white/75" : "mt-3 leading-relaxed text-ink-2"}>{c.line}</p>
@@ -101,7 +101,7 @@ export default function WhoWeServePage() {
                           </li>
                         ))}
                       </ul>
-                      <p className="mt-7 flex flex-wrap gap-x-5 gap-y-2 font-semibold">
+                      <p className="mt-7 flex flex-wrap gap-x-5 gap-y-2 font-medium">
                         {f.services.map((sl) => {
                           const sv = getService(sl);
                           return (

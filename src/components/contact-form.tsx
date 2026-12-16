@@ -113,10 +113,10 @@ export default function ContactForm({ defaultTopic, tone = "light" }: { defaultT
       <div ref={statusRef} tabIndex={-1} aria-live="polite" className="outline-none">
         {state.kind === "failed" && (
           <div role="alert" className="border-l-2 border-danger bg-bg py-3 pl-4">
-            <p className="font-semibold text-fg">{state.message}</p>
+            <p className="font-medium text-fg">{state.message}</p>
             <p className="mt-1 text-sm text-fg-2">
               Your message is still in the form. Try again, or email{" "}
-              <a href={`mailto:${site.email}`} className="font-semibold underline underline-offset-2">
+              <a href={`mailto:${site.email}`} className="font-medium underline underline-offset-2">
                 {site.email}
               </a>
               .
@@ -124,7 +124,7 @@ export default function ContactForm({ defaultTopic, tone = "light" }: { defaultT
           </div>
         )}
         {errorCount > 1 && state.kind !== "failed" && (
-          <p className="text-sm font-semibold text-danger">{errorCount} fields need attention.</p>
+          <p className="text-sm font-medium text-danger">{errorCount} fields need attention.</p>
         )}
       </div>
 
@@ -198,7 +198,7 @@ function F({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-[0.9375rem] font-semibold text-fg">
+      <label htmlFor={id} className="block text-[0.9375rem] font-medium text-fg">
         {label}
         {optional && <span className="ml-2 font-normal text-fg-3">optional</span>}
       </label>
@@ -209,7 +209,7 @@ function F({
       )}
       <div className="mt-2">{children}</div>
       {error && (
-        <p id={`${id}-err`} className="mt-2 flex gap-2 text-sm font-semibold text-danger">
+        <p id={`${id}-err`} className="mt-2 flex gap-2 text-sm font-medium text-danger">
           <span aria-hidden>!</span>
           {error}
         </p>

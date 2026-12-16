@@ -52,7 +52,7 @@ export function PlatformTabs() {
             onClick={() => pick(i)}
             onKeyDown={(e) => onKey(e, i)}
             className={cn(
-              "relative shrink-0 cursor-pointer pt-2 pb-4 text-left font-serif text-[1.25rem] font-bold transition-colors duration-300 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange sm:text-[1.5rem]",
+              "relative shrink-0 cursor-pointer pt-2 pb-4 text-left font-serif text-[1.25rem] font-normal transition-colors duration-300 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange sm:text-[1.5rem]",
               i === active ? "text-ink" : "text-ink-3 hover:text-ink",
             )}
           >
@@ -80,14 +80,14 @@ export function PlatformTabs() {
             className="grid gap-10 lg:grid-cols-12 lg:gap-14"
           >
             <div className="lg:col-span-4 lg:pt-4">
-              <h3 className="text-[1.5rem] font-semibold tracking-[-0.01em] text-ink">
+              <h3 className="text-[1.5rem] font-medium tracking-[-0.01em] text-ink">
                 {p.name}
                 {p.fullName && <span className="mt-1 block text-base font-normal text-ink-3">{p.fullName}</span>}
               </h3>
               <p className="mt-5 text-[1.0625rem] leading-relaxed text-ink-2">{p.summary}</p>
               <Ticks items={p.capabilities} className="mt-7" />
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-                <Link href={p.href} className="group inline-flex min-h-11 items-center gap-2 font-semibold text-ink">
+                <Link href={p.href} className="group inline-flex min-h-11 items-center gap-2 font-medium text-ink">
                   <span className="ulink">More about {p.name}</span>
                   <span aria-hidden className="nudge text-orange">
                     →

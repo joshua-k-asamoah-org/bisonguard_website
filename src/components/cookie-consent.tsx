@@ -110,7 +110,7 @@ export default function CookieConsent() {
               <p className="max-w-[70ch] text-[0.9375rem] leading-relaxed text-fg-2">
                 We use necessary cookies to run this site and, with your permission, analytics cookies to see which pages
                 are useful. Read the{" "}
-                <Link href="/cookies" className="font-semibold text-fg underline underline-offset-2">
+                <Link href="/cookies" className="font-medium text-fg underline underline-offset-2">
                   cookie policy
                 </Link>
                 .
@@ -178,7 +178,7 @@ function Toggle({
         className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-guide)]"
       />
       <span>
-        <span className="block font-semibold text-fg">{label}</span>
+        <span className="block font-medium text-fg">{label}</span>
         <span className="block text-sm leading-snug text-fg-2">{note}</span>
       </span>
     </label>

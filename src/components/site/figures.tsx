@@ -29,7 +29,7 @@ export const asphaltDistresses = [
 export function PciScale({ className, dark = false }: { className?: string; dark?: boolean }) {
   return (
     <figure className={className}>
-      <figcaption className={cn("flex items-baseline justify-between text-base font-semibold", dark ? "text-white" : "text-ink")}>
+      <figcaption className={cn("flex items-baseline justify-between text-base font-medium", dark ? "text-white" : "text-ink")}>
         <span>Pavement Condition Index</span>
         <span className={cn("font-normal", dark ? "text-white/60" : "text-ink-3")}>0 to 100, ASTM D6433</span>
       </figcaption>
@@ -208,10 +208,10 @@ const vehicles: Veh[] = [
   // 1 Motorcycle
   {
     len: 7.4,
-    top: 8.4,
-    body: "M1.2 12.9 L2.7 10.7 L4.9 10.7 L6.2 12.9 M2.7 10.7 L3.1 9.9 L4.6 9.9 L4.9 10.7 M4.9 10.7 L5.4 8.9 L6.3 8.7",
-    detail: "M0.4 10.9 L2.6 10.9",
-    wheels: [1.2, 6.2],
+    top: 8.6,
+    body: "M1.3 12.9 L3.3 12.2 H4.9 L6.1 12.9 M3.3 12.2 L3.7 10.4 M0.9 10.6 L3.7 10.4 Q4.3 9.6 5.3 9.9 M6.1 12.9 L5.3 9.3 L4.7 8.8 M0.3 11.4 Q1.3 10.4 2.4 11.2",
+    detail: "M3.5 11.1 H4.7 V12.1 M5.8 9.9 L6.4 10.2",
+    wheels: [1.3, 6.1],
     r: 1.1,
   },
   // 2 Passenger car
@@ -225,11 +225,11 @@ const vehicles: Veh[] = [
   },
   // 3 Pickup, van and other two-axle four-tire vehicles
   {
-    top: 6.4,
-    len: 18,
-    body: "M0.3 12.6 L0.3 9.2 L7.5 9.2 L7.5 6.6 L12 6.6 L14 9.2 L17.4 9.6 Q17.8 10 17.8 11 L17.8 12.6 Z",
-    detail: "M7.5 9.2 L7.5 12.6",
-    wheels: [3.2, 14.4],
+    len: 18.4,
+    top: 6.2,
+    body: "M0.4 12.6 V9.4 H8 V6.8 Q8 6.4 8.4 6.4 H12.2 L14.4 9.2 L17.2 9.6 Q18 9.8 18 10.8 V12.6 Z",
+    detail: "M8.9 7.2 H11.8 L13.3 9.1 H8.9 Z",
+    wheels: [3.4, 14.6],
     r: 1.3,
   },
   // 4 Bus
@@ -292,5 +292,88 @@ export function FhwaVehicle({ cls, scale = 4, className }: { cls: number; scale?
         </g>
       ))}
     </svg>
+  );
+}
+
+/* ───────────── FHWA classes, grouped into bands, for dark grounds ───────────── */
+export const fhwaBands = [
+  { label: "Light vehicles", classes: [1, 2, 3] },
+  { label: "Buses", classes: [4] },
+  { label: "Single-unit trucks", classes: [5, 6, 7] },
+  { label: "Single-trailer trucks", classes: [8, 9, 10] },
+  { label: "Multi-trailer trucks", classes: [11, 12, 13] },
+];
+
+/**
+ * One class drawn inside a box shared by its band: every drawing in a band has
+ * the same viewBox, so they stand on one ground line at one scale, and the
+ * longest vehicle of the band fills the width.
+ */
+function BandVehicle({ cls, boxLen, boxTop }: { cls: number; boxLen: number; boxTop: number }) {
+  const v = vehicles[cls - 1];
+  const r = v.r ?? 1.6;
+  const pad = 1.2;
+  const x0 = (boxLen - v.len) / 2;
+  return (
+    <svg
+      viewBox={`${-pad} ${boxTop - 0.6} ${boxLen + pad * 2} ${14.4 - boxTop + 1.2}`}
+      className="block h-auto w-full"
+      fill="none"
+      stroke="currentColor"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      aria-hidden
+    >
+      <path d={`M${-pad} 14.2 H${boxLen + pad}`} strokeWidth={1} vectorEffect="non-scaling-stroke" opacity={0.18} />
+      <g transform={`translate(${x0} 0)`}>
+        <path d={v.body} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+        {v.detail && <path d={v.detail} strokeWidth={1} vectorEffect="non-scaling-stroke" opacity={0.55} />}
+        {v.links && <path d={v.links} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />}
+        {v.wheels.map((x) => (
+          <g key={x} className="text-orange">
+            <circle cx={x} cy={14 - r} r={r} fill="var(--color-navy, #12151c)" stroke="currentColor" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+            <circle cx={x} cy={14 - r} r={r * 0.32} fill="currentColor" stroke="none" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/** The 13 FHWA classes in five bands, as cards on a navy ground. */
+export function FhwaBands({ className }: { className?: string }) {
+  return (
+    <div className={cn("divide-y divide-white/10 border-y border-white/10", className)}>
+      {fhwaBands.map((band) => {
+        const vs = band.classes.map((c) => vehicles[c - 1]);
+        const boxLen = Math.max(...vs.map((v) => v.len));
+        const boxTop = Math.min(...vs.map((v) => v.top));
+        return (
+          <div key={band.label} className="grid gap-5 py-8 lg:grid-cols-12 lg:gap-8 lg:py-10">
+            <p className="text-[0.9375rem] font-medium text-white/70 lg:col-span-3 lg:pt-5">
+              {band.label}
+              <span className="ml-2 font-mono text-white/40">
+                {band.classes.length > 1 ? `${band.classes[0]}–${band.classes[band.classes.length - 1]}` : band.classes[0]}
+              </span>
+            </p>
+            <ul data-reveal="stagger" suppressHydrationWarning className="grid gap-4 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-3">
+              {band.classes.map((c, i) => (
+                <li
+                  key={c}
+                  style={{ ["--i" as string]: i }}
+                  className="lift flex flex-col border border-white/10 bg-white/[0.03] p-4 text-white sm:p-5 transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.07]"
+                >
+                  <div className="flex min-h-[5rem] items-end sm:min-h-[6.5rem]">
+                    <BandVehicle cls={c} boxLen={boxLen} boxTop={boxTop} />
+                  </div>
+                  <p className="mt-5 font-serif text-[1.5rem] leading-none text-orange">{c}</p>
+                  <p className="mt-2 text-[0.9375rem] leading-snug font-medium text-white">{fhwaClasses[c - 1]}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
   );
 }

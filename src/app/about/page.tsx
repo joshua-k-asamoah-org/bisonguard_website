@@ -47,7 +47,7 @@ export default function AboutPage() {
               <p>
                 The same software we use is available to agencies that want to run studies themselves: {platforms.map((p, i) => (
                   <span key={p.slug}>
-                    <Link href={p.href} className="ulink font-semibold text-ink">
+                    <Link href={p.href} className="ulink font-medium text-ink">
                       {p.name}
                     </Link>
                     {i < platforms.length - 2 ? ", " : i === platforms.length - 2 ? " and " : "."}
@@ -60,7 +60,7 @@ export default function AboutPage() {
             {facts.map((f) => (
               <div key={f.k} className="border-b border-rule py-4">
                 <dt className="text-sm text-ink-3">{f.k}</dt>
-                <dd className="mt-1 font-semibold text-ink">{f.v}</dd>
+                <dd className="mt-1 font-medium text-ink">{f.v}</dd>
               </div>
             ))}
           </dl>
@@ -90,16 +90,16 @@ export default function AboutPage() {
         <H2 id="standard-title">What we hold ourselves to</H2>
         <div className="mt-12 grid gap-12 md:grid-cols-2">
           <div data-reveal="up" suppressHydrationWarning className="border-t-4 border-orange pt-6">
-            <p className="font-serif text-[3rem] leading-none font-bold text-ink/15">01</p>
-            <h3 className="mt-3 font-serif text-[1.75rem] font-bold">Accurate, verifiable data</h3>
+            <p className="font-serif text-[3rem] leading-none font-normal text-ink/15">01</p>
+            <h3 className="mt-3 font-serif text-[1.75rem] font-normal">Accurate, verifiable data</h3>
             <p className="mt-3 leading-relaxed text-ink-2">
               Every number we deliver can be traced to the frame or clip it came from. Ratings follow published standards such as ASTM D6433, signs carry their MUTCD code
               and a trained reviewer checks every detection.
             </p>
           </div>
           <div data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: "150ms" }} className="border-t-4 border-ink pt-6">
-            <p className="font-serif text-[3rem] leading-none font-bold text-ink/15">02</p>
-            <h3 className="mt-3 font-serif text-[1.75rem] font-bold">Recommendations you can stand behind</h3>
+            <p className="font-serif text-[3rem] leading-none font-normal text-ink/15">02</p>
+            <h3 className="mt-3 font-serif text-[1.75rem] font-normal">Recommendations you can stand behind</h3>
             <p className="mt-3 leading-relaxed text-ink-2">
               Our engineers write recommendations for the people who have to defend them to a council, a board or a funder. Better information leads to better roads.
             </p>
@@ -116,7 +116,7 @@ export default function AboutPage() {
                 {m.image && (
                   <Image src={m.image} alt={`Portrait of ${m.name}`} width={600} height={600} className="aspect-square h-auto w-full object-cover" sizes="(min-width: 1024px) 22vw, 50vw" />
                 )}
-                <p className="mt-4 font-semibold text-ink">{m.name}</p>
+                <p className="mt-4 font-medium text-ink">{m.name}</p>
                 <p className="text-sm text-ink-3">{m.role}</p>
                 <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">{m.bio}</p>
               </li>
@@ -133,15 +133,15 @@ export default function AboutPage() {
           <dl className="grid gap-8 sm:grid-cols-3 lg:col-span-7">
             <div>
               <dt className="text-sm text-ink-3">Office</dt>
-              <dd className="mt-1 font-semibold">{office.city}</dd>
+              <dd className="mt-1 font-medium">{office.city}</dd>
             </div>
             <div>
               <dt className="text-sm text-ink-3">Hours</dt>
-              <dd className="mt-1 font-semibold">{office.hours}</dd>
+              <dd className="mt-1 font-medium">{office.hours}</dd>
             </div>
             <div>
               <dt className="text-sm text-ink-3">Email</dt>
-              <dd className="mt-1 font-semibold">
+              <dd className="mt-1 font-medium">
                 <a href="mailto:info@infinicitylabs.org" className="ulink">
                   info@infinicitylabs.org
                 </a>

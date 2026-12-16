@@ -137,9 +137,9 @@ export default function TurnflowPage() {
               <Image src={st.img.src} alt={st.img.alt} width={st.img.w} height={st.img.h} sizes="(min-width: 1024px) 38rem, 84vw" className="block aspect-[16/10] h-auto w-full object-cover object-top" />
             </div>
             <div className="mt-6 flex gap-5">
-              <span className="font-serif text-[2.75rem] leading-none font-bold text-orange">{i + 1}</span>
+              <span className="font-serif text-[2.75rem] leading-none font-normal text-orange">{i + 1}</span>
               <div>
-                <h3 className="font-serif text-[1.5rem] leading-tight font-bold">{st.title}</h3>
+                <h3 className="font-serif text-[1.5rem] leading-tight font-normal">{st.title}</h3>
                 <p className="mt-2 leading-relaxed text-ink-2">{st.text}</p>
               </div>
             </div>

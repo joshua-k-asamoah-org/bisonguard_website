@@ -76,11 +76,11 @@ export default function TrafficIntelligencePage() {
                   </p>
                   <dl className="mt-6 space-y-4 text-[0.9375rem]">
                     <div className="border-l-2 border-orange pl-4">
-                      <dt className="font-semibold text-ink">TTC, time to collision</dt>
+                      <dt className="font-medium text-ink">TTC, time to collision</dt>
                       <dd className="mt-1">How long until two road users would collide if both kept their speed and path.</dd>
                     </div>
                     <div className="border-l-2 border-orange pl-4">
-                      <dt className="font-semibold text-ink">PET, post-encroachment time</dt>
+                      <dt className="font-medium text-ink">PET, post-encroachment time</dt>
                       <dd className="mt-1">The gap between one road user leaving a conflict area and the next one arriving in it.</dd>
                     </div>
                   </dl>
@@ -124,14 +124,14 @@ export default function TrafficIntelligencePage() {
                 <p className="font-serif text-xl font-bold">{r.kind}</p>
                 <p className="mt-2 text-ink-2">{r.what}</p>
                 <p className="mt-3 text-[0.9375rem] text-ink-2">
-                  <span className="font-semibold text-ink">From: </span>
+                  <span className="font-medium text-ink">From: </span>
                   {r.from}
                 </p>
               </div>
             ))}
           </div>
           <div data-reveal="scale" suppressHydrationWarning style={{ ["--d" as string]: "300ms" }} className="flex aspect-square flex-col items-center justify-center bg-navy p-6 text-center text-white">
-            <p className="font-serif text-[1.75rem] leading-tight font-bold">Your study</p>
+            <p className="font-serif text-[1.75rem] leading-tight font-normal">Your study</p>
             <p className="mt-3 text-[0.9375rem] leading-snug text-white/75">Technical reports, prioritized recommendations and performance dashboards</p>
           </div>
           <div className="grid gap-4">
@@ -140,7 +140,7 @@ export default function TrafficIntelligencePage() {
                 <p className="font-serif text-xl font-bold">{r.kind}</p>
                 <p className="mt-2 text-ink-2">{r.what}</p>
                 <p className="mt-3 text-[0.9375rem] text-ink-2">
-                  <span className="font-semibold text-ink">From: </span>
+                  <span className="font-medium text-ink">From: </span>
                   {r.from}
                 </p>
               </div>

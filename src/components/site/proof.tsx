@@ -22,7 +22,7 @@ export function Testimonial({ className }: { className?: string }) {
           set new standards for infrastructure monitoring and maintenance optimization.&rdquo;
         </blockquote>
         <figcaption className="mt-8 border-l-2 border-orange pl-4">
-          <span className="block text-lg font-semibold text-ink">Elijah Kofi Osei</span>
+          <span className="block text-lg font-medium text-ink">Elijah Kofi Osei</span>
           <span className="block text-base text-ink-2">The Greyspaces Ltd.</span>
         </figcaption>
       </div>
@@ -37,7 +37,7 @@ export function Partners({ className }: { className?: string }) {
   if (!SHOW_PARTNERS) return null;
   return (
     <div className={cn("border-t border-ink/15 pt-12", className)}>
-      <h3 className="max-w-[40rem] text-xl font-semibold text-ink">We work with universities, government agencies and research organizations</h3>
+      <h3 className="max-w-[40rem] text-xl font-medium text-ink">We work with universities, government agencies and research organizations</h3>
       <ul className="mt-10 grid grid-cols-2 gap-px bg-rule sm:grid-cols-3 lg:grid-cols-5">
         {partners.map((p) => (
           <li key={p.name} className="flex h-32 items-center justify-center bg-white px-6">

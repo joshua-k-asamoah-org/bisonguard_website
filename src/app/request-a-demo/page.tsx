@@ -54,20 +54,20 @@ export default function RequestDemoPage() {
             </div>
             <p className="mt-6 text-ink-2">
               Prefer email?{" "}
-              <a href={`mailto:${site.email}`} className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">
+              <a href={`mailto:${site.email}`} className="font-medium text-ink underline decoration-orange decoration-2 underline-offset-4">
                 {site.email}
               </a>
             </p>
           </div>
           <aside aria-labelledby="covers-title" className="bg-navy p-8 text-white sm:p-10 lg:col-span-6 lg:col-start-7 lg:mt-[4.5rem]">
-            <h2 id="covers-title" className="font-serif text-[1.75rem] leading-tight font-bold">
+            <h2 id="covers-title" className="font-serif text-[1.75rem] leading-tight font-normal">
               What the demo covers
             </h2>
             <p className="mt-4 leading-relaxed text-white/80">We spend the session on the platform you pick, with the screens you would use every day.</p>
             <dl className="mt-8 space-y-6">
               {platforms.map((p) => (
                 <div key={p.slug} className="border-t border-white/15 pt-5">
-                  <dt className="text-lg font-semibold">{p.name}</dt>
+                  <dt className="text-lg font-medium">{p.name}</dt>
                   <dd className="mt-1 leading-relaxed text-white/75">{shows[p.slug].map((t, i) => (i ? t.charAt(0).toLowerCase() + t.slice(1) : t)).join("; ")}.</dd>
                 </div>
               ))}
@@ -83,7 +83,7 @@ export default function RequestDemoPage() {
           {platforms.map((p) => (
             <article key={p.slug} className="grid gap-8 border-t border-rule pt-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-4">
-                <h3 className="font-serif text-[1.75rem] font-bold">{p.name}</h3>
+                <h3 className="font-serif text-[1.75rem] font-normal">{p.name}</h3>
                 {p.fullName && <p className="mt-1 text-ink-2">{p.fullName}</p>}
                 <ol className="mt-6 space-y-3">
                   {shows[p.slug].map((t, n) => (

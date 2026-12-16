@@ -130,7 +130,7 @@ export default function AdamsPage() {
             <ol data-reveal="stagger" suppressHydrationWarning className="mt-10 space-y-3">
               {severity.map((sv, i) => (
                 <li key={sv.level} style={{ ["--i" as string]: i }} className="flex items-center gap-4">
-                  <span className="w-16 shrink-0 font-semibold text-ink">{sv.level}</span>
+                  <span className="w-16 shrink-0 font-medium text-ink">{sv.level}</span>
                   <span className="relative h-7 flex-1">
                     <span aria-hidden className="sev-bar absolute inset-y-0 left-0" style={{ background: sv.tone, width: `${36 + i * 16}%`, ["--i" as string]: i }} />
                   </span>
@@ -194,15 +194,15 @@ export default function AdamsPage() {
             <H2 id="team-title">Built for a team, not one analyst</H2>
             <ul data-reveal="stagger" suppressHydrationWarning className="mt-8 space-y-5">
               <li style={{ ["--i" as string]: 0 }}>
-                <p className="font-semibold text-ink">Shared recordings</p>
+                <p className="font-medium text-ink">Shared recordings</p>
                 <p className="mt-1 text-ink-2">Every drive, with its video, GPS and motion data, in a project library the whole team can open.</p>
               </li>
               <li style={{ ["--i" as string]: 1 }}>
-                <p className="font-semibold text-ink">Work orders and alerts</p>
+                <p className="font-medium text-ink">Work orders and alerts</p>
                 <p className="mt-1 text-ink-2">Turn a defect into a work order, assign it and follow it to the repair.</p>
               </li>
               <li style={{ ["--i" as string]: 2 }}>
-                <p className="font-semibold text-ink">Roles, sharing and an API</p>
+                <p className="font-medium text-ink">Roles, sharing and an API</p>
                 <p className="mt-1 text-ink-2">User roles and permissions for your staff and partners, and an API to connect your existing systems.</p>
               </li>
             </ul>

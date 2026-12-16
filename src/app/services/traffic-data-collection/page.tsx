@@ -3,7 +3,7 @@ import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
 import { Desktop, app, real } from "@/components/site/devices";
 import { StudyIcon } from "@/components/site/asset-icons";
-import { FhwaVehicle, TurningMovements, fhwaClasses } from "@/components/site/figures";
+import { FhwaBands, TurningMovements } from "@/components/site/figures";
 import { ClosingCta, Deliverables, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { ScrollZoom } from "@/components/site/patterns";
 import { getService } from "@/content/catalog";
@@ -90,10 +90,10 @@ export default function TrafficDataPage() {
             <table className="mt-8 w-full border-collapse text-left text-[0.9375rem]">
               <thead>
                 <tr className="border-b border-ink/30 text-sm text-ink-3">
-                  <th scope="col" className="py-2 pr-4 font-semibold">
+                  <th scope="col" className="py-2 pr-4 font-medium">
                     Approach
                   </th>
-                  <th scope="col" className="py-2 font-semibold">
+                  <th scope="col" className="py-2 font-medium">
                     Movements counted
                   </th>
                 </tr>
@@ -102,7 +102,7 @@ export default function TrafficDataPage() {
                 {movements.map((m) => (
                   <tr key={m.code} className="border-b border-rule">
                     <td className="py-3 pr-4 text-ink">
-                      <span className="mr-3 font-mono font-semibold">{m.code}</span>
+                      <span className="mr-3 font-mono font-medium">{m.code}</span>
                       {m.name}
                     </td>
                     <td className="py-3 text-ink-2">{m.moves}</td>
@@ -129,30 +129,18 @@ export default function TrafficDataPage() {
         </ScrollZoom>
       </section>
 
-      {/* FHWA: the thirteen classes, each drawn to one scale */}
-      <Section tone="mist" labelledBy="fhwa-title">
+      {/* FHWA: the thirteen classes in five bands, drawn to one scale within each band */}
+      <Section tone="navy" labelledBy="fhwa-title">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <H2 id="fhwa-title" className="lg:col-span-6">
             Vehicle classification by FHWA class
           </H2>
-          <Lead className="lg:col-span-6">
+          <Lead tone="navy" className="lg:col-span-6">
             For corridor and pavement design work we classify each vehicle into the FHWA 13-category scheme, so trucks are reported by type and axle count rather than
             as one total.
           </Lead>
         </div>
-        <ol data-reveal="stagger" suppressHydrationWarning className="mt-12 border-t border-ink/20 [--veh-bg:var(--color-mist)]">
-          {fhwaClasses.map((c, i) => (
-            <li
-              key={c}
-              style={{ ["--i" as string]: i }}
-              className="grid grid-cols-[2.5rem_1fr] items-center justify-items-start gap-x-4 gap-y-3 border-b border-rule py-4 text-left sm:grid-cols-[3rem_17rem_minmax(0,1fr)] sm:gap-x-8 lg:grid-cols-[3rem_22rem_minmax(0,1fr)]"
-            >
-              <span className="font-serif text-[1.5rem] leading-none font-bold text-orange">{i + 1}</span>
-              <span className="font-semibold text-ink">{c}</span>
-              <FhwaVehicle cls={i + 1} scale={5.5} className="col-start-2 text-ink sm:col-start-3" />
-            </li>
-          ))}
-        </ol>
+        <FhwaBands className="mt-12 lg:mt-14" />
       </Section>
 
       {/* Other studies: three cards that lift */}
@@ -167,7 +155,7 @@ export default function TrafficDataPage() {
                 <h3 className="mt-6 font-serif text-[1.375rem] leading-tight font-bold">{st.title}</h3>
                 <p className="mt-3 leading-relaxed text-ink-2">{st.text}</p>
                 <p className="mt-auto pt-5 text-[0.9375rem] leading-relaxed text-ink-2">
-                  <span className="font-semibold text-ink">Used for: </span>
+                  <span className="font-medium text-ink">Used for: </span>
                   {st.use}
                 </p>
               </div>
@@ -186,7 +174,7 @@ export default function TrafficDataPage() {
           </Lead>
           <div className="mt-14 grid gap-8 lg:grid-cols-2">
             <div data-reveal="left" suppressHydrationWarning className="bg-navy p-6 text-white sm:p-8">
-              <h3 className="font-serif text-2xl font-bold">Existing agency cameras</h3>
+              <h3 className="font-serif text-2xl font-normal">Existing agency cameras</h3>
               <p className="mt-2 text-white/70">Highway and intersection cameras already streaming to your operations center.</p>
               <div className="mt-6 grid grid-cols-2 gap-2">
                 <div className="zoom">
@@ -198,7 +186,7 @@ export default function TrafficDataPage() {
               </div>
             </div>
             <div data-reveal="right" suppressHydrationWarning style={{ ["--d" as string]: "120ms" }} className="border border-rule bg-white p-6 sm:p-8">
-              <h3 className="font-serif text-2xl font-bold">Temporary study cameras</h3>
+              <h3 className="font-serif text-2xl font-normal">Temporary study cameras</h3>
               <p className="mt-2 text-ink-2">Mounted for the study window where no camera covers the intersection.</p>
               <div className="zoom mt-6">
                 <Image

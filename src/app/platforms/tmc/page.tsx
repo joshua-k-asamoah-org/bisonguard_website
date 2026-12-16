@@ -65,7 +65,7 @@ export default function TmcPage() {
       <section aria-labelledby="wall-title" className="bg-navy-2 py-16 text-white lg:py-20">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="wall-title" className="font-serif text-2xl font-bold sm:text-3xl">
+            <h2 id="wall-title" className="font-serif text-2xl font-normal sm:text-3xl">
               The live wall
             </h2>
           </div>

@@ -52,13 +52,13 @@ export default function ContactPage() {
             </div>
           </div>
           <aside aria-labelledby="reach-title" className="flex flex-col bg-navy p-8 text-white sm:p-10 lg:col-span-5">
-            <h2 id="reach-title" className="font-serif text-[1.75rem] leading-tight font-bold">
+            <h2 id="reach-title" className="font-serif text-[1.75rem] leading-tight font-normal">
               Other ways to reach us
             </h2>
             <dl className="mt-8 space-y-6">
               <div>
                 <dt className="text-white/65">Email</dt>
-                <dd className="mt-1 text-lg font-semibold">
+                <dd className="mt-1 text-lg font-medium">
                   <a href={`mailto:${site.email}`} className="underline decoration-orange decoration-2 underline-offset-4 hover:text-white/85">
                     {site.email}
                   </a>
@@ -66,11 +66,11 @@ export default function ContactPage() {
               </div>
               <div>
                 <dt className="text-white/65">Office</dt>
-                <dd className="mt-1 text-lg font-semibold">{office.city}</dd>
+                <dd className="mt-1 text-lg font-medium">{office.city}</dd>
               </div>
               <div>
                 <dt className="text-white/65">Hours</dt>
-                <dd className="mt-1 text-lg font-semibold">{office.hours}</dd>
+                <dd className="mt-1 text-lg font-medium">{office.hours}</dd>
               </div>
             </dl>
 
@@ -80,7 +80,7 @@ export default function ContactPage() {
                 <li key={n.title} className="flex gap-4">
                   <span className="font-serif text-xl font-bold text-orange">{i + 1}</span>
                   <span className="leading-relaxed text-white/80">
-                    <span className="font-semibold text-white">{n.title}.</span> {n.text}
+                    <span className="font-medium text-white">{n.title}.</span> {n.text}
                   </span>
                 </li>
               ))}
@@ -89,13 +89,13 @@ export default function ContactPage() {
             <div className="mt-auto space-y-3 border-t border-white/15 pt-8 max-lg:mt-10">
               <p className="text-white/80">
                 Want to see a platform?{" "}
-                <Link href="/request-a-demo" className="font-semibold text-white underline decoration-orange decoration-2 underline-offset-4">
+                <Link href="/request-a-demo" className="font-medium text-white underline decoration-orange decoration-2 underline-offset-4">
                   Request a demo
                 </Link>
               </p>
               <p className="text-white/80">
                 Already a customer?{" "}
-                <a href="https://app.infinicitylabs.org" className="font-semibold text-white underline decoration-orange decoration-2 underline-offset-4">
+                <a href="https://app.infinicitylabs.org" className="font-medium text-white underline decoration-orange decoration-2 underline-offset-4">
                   Sign in
                 </a>
               </p>
@@ -111,7 +111,7 @@ export default function ContactPage() {
         <dl className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {helps.map((h) => (
             <div key={h.k} className="border-t-2 border-orange pt-5">
-              <dt className="font-serif text-2xl font-bold text-ink">{h.k}</dt>
+              <dt className="font-serif text-2xl font-normal text-ink">{h.k}</dt>
               <dd className="mt-3 leading-relaxed text-ink-2">{h.v}</dd>
             </div>
           ))}

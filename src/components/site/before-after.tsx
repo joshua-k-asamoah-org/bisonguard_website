@@ -31,7 +31,7 @@ export function BeforeAfter({
           <Image src={before.src} alt={before.alt} fill className="object-cover" sizes={sizes} />
         </div>
         <div aria-hidden className="absolute inset-y-0 w-0.5 bg-white" style={{ left: `${pos}%` }}>
-          <span className="absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-xs font-semibold text-ink shadow">
+          <span className="absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-xs font-medium text-ink shadow">
             ‹ ›
           </span>
         </div>

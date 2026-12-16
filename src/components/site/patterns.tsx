@@ -68,10 +68,10 @@ export function StickyStory({ steps, tone = "white", className }: { steps: Story
               )}
             />
             <div className="mb-6 lg:hidden">{s.media}</div>
-            <p className={cn("font-serif text-[3.5rem] leading-none font-bold transition-colors duration-500", i === active ? "text-orange" : dark ? "text-white/25" : "text-ink/20")}>
+            <p className={cn("font-serif text-[3.5rem] leading-none font-normal transition-colors duration-500", i === active ? "text-orange" : dark ? "text-white/25" : "text-ink/20")}>
               {String(i + 1).padStart(2, "0")}
             </p>
-            <h3 className={cn("mt-4 font-serif text-[1.75rem] leading-tight font-bold transition-opacity duration-500", i === active ? "opacity-100" : "lg:opacity-40")}>{s.title}</h3>
+            <h3 className={cn("mt-4 font-serif text-[1.75rem] leading-tight font-normal transition-opacity duration-500", i === active ? "opacity-100" : "lg:opacity-40")}>{s.title}</h3>
             <div className={cn("mt-4 text-[1.0625rem] leading-relaxed transition-opacity duration-500", dark ? "text-white/75" : "text-ink-2", i === active ? "opacity-100" : "lg:opacity-40")}>
               {s.text}
             </div>
@@ -175,7 +175,7 @@ export function StatBand({ stats, tone = "navy", className }: { stats: { value: 
         <div key={s.label} style={{ ["--i" as string]: i }} className={cn("border-l pr-4 pl-5", dark ? "border-white/20" : "border-ink/20")}>
           <dt className="sr-only">{s.label}</dt>
           <dd>
-            <CountUp value={s.value} className={cn("block font-serif text-[3rem] leading-none font-bold sm:text-[4rem]", dark ? "text-white" : "text-ink")} />
+            <CountUp value={s.value} className={cn("block font-serif text-[3rem] leading-none font-normal sm:text-[4rem]", dark ? "text-white" : "text-ink")} />
             <span className={cn("mt-3 block max-w-[16rem] text-[0.9375rem] leading-snug", dark ? "text-white/70" : "text-ink-2")}>{s.label}</span>
           </dd>
         </div>
@@ -279,7 +279,7 @@ export function Ticker({ items, tone = "navy", seconds = 60, className }: { item
   const row = (dup: boolean) => (
     <ul className={cn("flex shrink-0 items-center", dup && "ticker-dup")} aria-hidden={dup || undefined}>
       {items.map((t) => (
-        <li key={t} className="flex items-center gap-10 pr-10 font-serif text-[1.375rem] font-bold whitespace-nowrap sm:text-[1.75rem]">
+        <li key={t} className="flex items-center gap-10 pr-10 font-serif text-[1.375rem] font-normal whitespace-nowrap sm:text-[1.75rem]">
           {t}
           <span aria-hidden className={cn("h-2 w-2 rotate-45", tone === "orange" ? "bg-white" : "bg-orange")} />
         </li>
@@ -317,7 +317,7 @@ export function Bento({ items, className, tone = "white" }: { items: BentoItem[]
             </div>
             {it.title && (
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/90 via-navy/50 to-transparent p-5 pt-16 text-white">
-                <p className="text-lg font-semibold">{it.title}</p>
+                <p className="text-lg font-medium">{it.title}</p>
                 {it.text && <p className="mt-1 max-w-[30rem] text-[0.9375rem] leading-snug text-white/80">{it.text}</p>}
               </div>
             )}
@@ -361,7 +361,7 @@ export function QuoteSpotlight({ quote, name, org, photo, className }: { quote: 
         </motion.div>
         <figure className="lg:col-span-8 lg:pl-8">
           <span aria-hidden className="block font-serif text-[7rem] leading-[0.6] text-orange">&ldquo;</span>
-          <blockquote data-reveal="mask" suppressHydrationWarning className="mt-6 font-serif text-[1.75rem] leading-[1.3] font-bold sm:text-[2.375rem] lg:text-[2.75rem]" aria-label={quote}>
+          <blockquote data-reveal="mask" suppressHydrationWarning className="mt-6 font-serif text-[1.75rem] leading-[1.3] font-normal sm:text-[2.375rem] lg:text-[2.75rem]" aria-label={quote}>
             {words.map((w, i) => (
               <span key={i} aria-hidden>
                 <span className="mw">
@@ -373,7 +373,7 @@ export function QuoteSpotlight({ quote, name, org, photo, className }: { quote: 
           <figcaption data-reveal="up" suppressHydrationWarning style={d(600)} className="mt-10 flex items-center gap-4">
             <span aria-hidden className="h-0.5 w-12 bg-orange" />
             <span>
-              <span className="block text-lg font-semibold">{name}</span>
+              <span className="block text-lg font-medium">{name}</span>
               <span className="block text-white/70">{org}</span>
             </span>
           </figcaption>
@@ -409,7 +409,7 @@ export function ProgressTimeline({ items, tone = "white", className }: { items: 
             {i + 1}
           </span>
           <div data-reveal="up" suppressHydrationWarning className={it.aside ? "lg:col-span-5" : "lg:col-span-9"}>
-            <h3 className="font-serif text-[1.625rem] leading-tight font-bold sm:text-[1.875rem]">{it.title}</h3>
+            <h3 className="font-serif text-[1.625rem] leading-tight font-normal sm:text-[1.875rem]">{it.title}</h3>
             <div className={cn("mt-4 text-[1.0625rem] leading-relaxed", dark ? "text-white/75" : "text-ink-2")}>{it.body}</div>
           </div>
           {it.aside && (
@@ -466,11 +466,11 @@ export function HoverList({ rows, tone = "white", className }: { rows: HoverRow[
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span>
-                <span className="block font-serif text-[1.5rem] leading-tight font-bold transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 sm:text-[2rem]">
+                <span className="block font-serif text-[1.5rem] leading-tight font-normal transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 sm:text-[2rem]">
                   <span className="ulink-in">{r.title}</span>
                 </span>
                 <span className={cn("mt-3 block max-w-[36rem] text-[1rem] leading-relaxed", dark ? "text-white/70" : "text-ink-2")}>{r.text}</span>
-                {r.meta && <span className={cn("mt-3 block text-[0.9375rem] font-semibold", dark ? "text-white/85" : "text-ink")}>{r.meta}</span>}
+                {r.meta && <span className={cn("mt-3 block text-[0.9375rem] font-medium", dark ? "text-white/85" : "text-ink")}>{r.meta}</span>}
                 <span className="mt-5 block overflow-hidden lg:hidden">
                   <Image src={r.img.src} alt={r.img.alt} width={r.img.w} height={r.img.h} sizes="100vw" className="h-auto w-full" />
                 </span>
@@ -523,7 +523,7 @@ export function ExpandPanels({ panels, className }: { panels: Panel[]; className
             <Image src={p.img.src} alt={p.img.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className={cn("-z-20 object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)]", on ? "scale-100" : "scale-110")} />
             <span aria-hidden className={cn("absolute inset-0 -z-10 transition-colors duration-700", on ? "bg-gradient-to-t from-navy via-navy/55 to-navy/10" : "bg-navy/70")} />
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-              <h3 className={cn("font-serif leading-tight font-bold break-words transition-[font-size] duration-500", on ? "text-[1.5rem] sm:text-[1.75rem]" : "text-[1.5rem] sm:text-[1.75rem] lg:text-[1.125rem]")}>
+              <h3 className={cn("font-serif leading-tight font-normal break-words transition-[font-size] duration-500", on ? "text-[1.5rem] sm:text-[1.75rem]" : "text-[1.5rem] sm:text-[1.75rem] lg:text-[1.125rem]")}>
                 <Link href={p.href} className="outline-none after:absolute after:inset-0 focus-visible:underline">
                   {p.title}
                 </Link>
@@ -532,7 +532,7 @@ export function ExpandPanels({ panels, className }: { panels: Panel[]; className
                 <div className="overflow-hidden">
                   <p className="mt-3 max-w-[30rem] leading-relaxed text-white/80">{p.text}</p>
                   {p.links && (
-                    <p className="relative z-10 mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] font-semibold">
+                    <p className="relative z-10 mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem] font-medium">
                       {p.links.map((l) => (
                         <Link key={l.href} href={l.href} className="ulink-in">
                           {l.label}
@@ -557,9 +557,9 @@ export function Statement({ text, className, tone = "white" }: { text: string; c
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "end 0.5"] });
   const words = text.split(" ");
   const base = tone === "navy" ? "text-white" : "text-ink";
-  if (reduce) return <p className={cn("font-serif font-bold", base, className)}>{text}</p>;
+  if (reduce) return <p className={cn("font-serif font-normal", base, className)}>{text}</p>;
   return (
-    <p ref={ref} className={cn("font-serif font-bold", base, className)} aria-label={text}>
+    <p ref={ref} className={cn("font-serif font-normal", base, className)} aria-label={text}>
       {words.map((w, i) => (
         <StatementWord key={i} progress={scrollYProgress} range={[i / words.length, Math.min(1, (i + 2) / words.length)]}>
           {w}
@@ -655,10 +655,10 @@ export function NeedPicker({
             <Image src={t.img.src} alt={t.img.alt} width={t.img.w} height={t.img.h} sizes="(min-width: 1024px) 40vw, 100vw" className="block h-auto w-full animate-[pick-zoom_1200ms_cubic-bezier(0.22,1,0.36,1)]" />
           </div>
           <div className="p-6 sm:p-8">
-            <p className="text-sm font-semibold text-orange-btn">Start with</p>
-            <p className="mt-1 font-serif text-[1.625rem] leading-tight font-bold">{t.name}</p>
+            <p className="text-sm font-medium text-orange-btn">Start with</p>
+            <p className="mt-1 font-serif text-[1.625rem] leading-tight font-normal">{t.name}</p>
             <p className="mt-3 leading-relaxed text-ink-2">{t.text}</p>
-            <Link href={t.href} className="group mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-ink">
+            <Link href={t.href} className="group mt-5 inline-flex min-h-11 items-center gap-2 font-medium text-ink">
               <span className="ulink">Read about this service</span>
               <span aria-hidden className="nudge text-orange">
                 →

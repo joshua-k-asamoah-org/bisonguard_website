@@ -79,7 +79,7 @@ export default function RoadLoggerPage() {
               <div key={s.name} style={{ ["--i" as string]: i }} className="group relative overflow-hidden bg-navy p-7 lg:min-h-[15rem]">
                 <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-orange transition-transform duration-500 group-hover:scale-x-100" />
                 <p className="font-serif text-lg font-bold text-orange">{String(i + 1).padStart(2, "0")}</p>
-                <dt className="mt-6 font-serif text-[2rem] leading-none font-bold">{s.name}</dt>
+                <dt className="mt-6 font-serif text-[2rem] leading-none font-normal">{s.name}</dt>
                 <dd className="mt-3 text-white/70">{s.text}</dd>
               </div>
             ))}

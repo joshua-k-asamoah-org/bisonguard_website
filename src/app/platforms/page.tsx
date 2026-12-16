@@ -73,15 +73,15 @@ export default function PlatformsPage() {
                 </dt>
                 <dd className="mt-3 space-y-2 text-ink-2">
                   <p>
-                    <span className="font-semibold text-ink">Works from: </span>
+                    <span className="font-medium text-ink">Works from: </span>
                     {c.input}
                   </p>
                   <p>
-                    <span className="font-semibold text-ink">Gives you: </span>
+                    <span className="font-medium text-ink">Gives you: </span>
                     {c.output}
                   </p>
                   <p>
-                    <span className="font-semibold text-ink">Used by: </span>
+                    <span className="font-medium text-ink">Used by: </span>
                     {c.who}
                   </p>
                 </dd>
@@ -93,16 +93,16 @@ export default function PlatformsPage() {
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-ink/30 text-sm text-ink-3">
-                <th scope="col" className="w-[16%] py-3 pr-6 font-semibold">
+                <th scope="col" className="w-[16%] py-3 pr-6 font-medium">
                   Platform
                 </th>
-                <th scope="col" className="w-[28%] py-3 pr-6 font-semibold">
+                <th scope="col" className="w-[28%] py-3 pr-6 font-medium">
                   Works from
                 </th>
-                <th scope="col" className="w-[34%] py-3 pr-6 font-semibold">
+                <th scope="col" className="w-[34%] py-3 pr-6 font-medium">
                   Gives you
                 </th>
-                <th scope="col" className="py-3 font-semibold">
+                <th scope="col" className="py-3 font-medium">
                   Used by
                 </th>
               </tr>
@@ -140,7 +140,7 @@ export default function PlatformsPage() {
               node: (
                 <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
                   <div className="lg:col-span-5">
-                    <h3 id={`${p.slug}-title`} className="font-serif text-[2.25rem] leading-none font-bold sm:text-[2.75rem]">
+                    <h3 id={`${p.slug}-title`} className="font-serif text-[2.25rem] leading-none font-normal sm:text-[2.75rem]">
                       {p.name}
                     </h3>
                     {p.fullName && <p className={i % 2 ? "mt-2 text-white/60" : "mt-2 text-ink-3"}>{p.fullName}</p>}
@@ -185,7 +185,7 @@ export default function PlatformsPage() {
                 </svg>
                 <span className="bg-white px-4 py-3 font-serif text-xl font-bold text-ink">{l.b}</span>
               </div>
-              <p className="mt-6 text-lg font-semibold">{l.t}</p>
+              <p className="mt-6 text-lg font-medium">{l.t}</p>
               <p className="mt-2 leading-relaxed text-white/70">{l.d}</p>
             </div>
           ))}

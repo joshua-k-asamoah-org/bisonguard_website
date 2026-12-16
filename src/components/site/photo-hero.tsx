@@ -69,8 +69,8 @@ export function PhotoHero({
             )}
           </ol>
         </nav>
-        <p className="mt-8 text-sm font-semibold tracking-[0.14em] text-white/80 uppercase">{section}</p>
-        <h1 data-reveal="mask" suppressHydrationWarning aria-label={title} className="mt-4 max-w-[22ch] font-serif text-[2.25rem] leading-[1.1] font-bold text-balance sm:text-[3rem] lg:text-[3.625rem]">
+        <p className="mt-8 text-sm font-medium tracking-[0.14em] text-white/80 uppercase">{section}</p>
+        <h1 data-reveal="mask" suppressHydrationWarning aria-label={title} className="mt-4 max-w-[22ch] font-serif text-[2rem] leading-[1.12] font-normal text-balance sm:text-[2.625rem] lg:text-[3.125rem]">
           {title.split(" ").map((w, i, all) => (
             <span key={i} aria-hidden>
               <span className="mw">
@@ -84,7 +84,7 @@ export function PhotoHero({
         <div data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: "500ms" }} className="mt-8">
           <Link
             href={cta.href}
-            className="group inline-flex min-h-11 items-center justify-center gap-2.5 bg-white px-5 text-[0.9375rem] font-semibold text-[#12151c] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#f1f2f4] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+            className="group inline-flex min-h-11 items-center justify-center gap-2.5 bg-white px-5 text-[0.9375rem] font-medium text-[#12151c] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#f1f2f4] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
           >
             {cta.label}
             <span aria-hidden className="nudge text-orange-btn">

@@ -52,7 +52,7 @@ export function FaqBrowser({ groups }: { groups: FaqGroup[] }) {
         {shown.length === 0 && <p className="text-lg text-ink-2">No question matches that. Try another word, or write to us.</p>}
         {shown.map((g) => (
           <section key={`${g.id}-${query}`} id={`q-${g.id}`} aria-labelledby={`q-${g.id}-title`} className="grid gap-6 lg:grid-cols-12">
-            <h2 id={`q-${g.id}-title`} className="font-serif text-[1.75rem] leading-tight font-bold lg:col-span-4">
+            <h2 id={`q-${g.id}-title`} className="font-serif text-[1.75rem] leading-tight font-normal lg:col-span-4">
               {g.title}
             </h2>
             <Accordion items={g.items} className="lg:col-span-8" />

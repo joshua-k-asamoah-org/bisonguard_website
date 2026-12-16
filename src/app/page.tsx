@@ -9,6 +9,7 @@ import { Reveal } from "@/components/motion";
 import Link from "next/link";
 import { ClosingCta, H2, Lead, Section, Shot, TextLink, Ticks } from "@/components/site/ui";
 import { services } from "@/content/catalog";
+import { ServiceIcon } from "@/components/site/service-icons";
 import { clients } from "@/content/company";
 
 
@@ -106,22 +107,13 @@ export default function HomePage() {
           <H2 id="services-title">Four services, from the field to the engineering report</H2>
           <TextLink href="/services">All services</TextLink>
         </div>
-        <div className="mt-14 grid gap-x-10 gap-y-16 md:grid-cols-2">
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
           {services.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 2) * 0.08}>
-              <article className="group">
-                <Link href={s.href} className="block overflow-hidden border border-rule bg-white" tabIndex={-1} aria-hidden>
-                  <Image
-                    src={s.image.src}
-                    alt=""
-                    width={s.image.width}
-                    height={s.image.height}
-                    sizes="(min-width: 768px) 45vw, 100vw"
-                    className="aspect-[16/10] w-full object-cover object-top"
-                  />
-                </Link>
-                <h3 className="mt-6 text-[1.375rem] leading-snug font-semibold tracking-[-0.01em] text-ink">
-                  <Link href={s.href} className="underline-offset-4 hover:underline">
+            <Reveal key={s.slug} delay={(i % 2) * 0.08} className="h-full">
+              <article className="group lift relative flex h-full flex-col border border-rule bg-white p-7 sm:p-9">
+                <ServiceIcon slug={s.slug} className="h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]" />
+                <h3 className="mt-7 text-[1.375rem] leading-snug font-medium tracking-[-0.01em] text-ink">
+                  <Link href={s.href} className="outline-none after:absolute after:inset-0 group-hover:underline focus-visible:underline underline-offset-4">
                     {s.name}
                   </Link>
                 </h3>
@@ -155,7 +147,7 @@ export default function HomePage() {
                 />
               </div>
               <p className="mt-5 font-mono text-sm text-orange">0{i + 1}</p>
-              <h3 className="mt-1 text-[1.1875rem] font-semibold">{s.title}</h3>
+              <h3 className="mt-1 text-[1.1875rem] font-medium">{s.title}</h3>
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/70">{s.text}</p>
             </Reveal>
           ))}
@@ -199,11 +191,11 @@ export default function HomePage() {
             />
             <div className="mt-10 grid gap-8 sm:grid-cols-2">
               <div>
-                <h3 className="text-base font-semibold text-ink">Distresses we rate</h3>
+                <h3 className="text-base font-medium text-ink">Distresses we rate</h3>
                 <Ticks items={asphaltDistresses} className="mt-4" />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-ink">What you receive</h3>
+                <h3 className="text-base font-medium text-ink">What you receive</h3>
                 <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
                   PCI by segment, GIS-ready condition maps, distress imagery and a network condition report. Repeat surveys show how each segment
                   changes over time.
@@ -236,7 +228,7 @@ export default function HomePage() {
           <ul className="border-t border-rule lg:col-span-8">
             {clients.map((c) => (
               <li key={c.name} className="grid gap-2 border-b border-rule py-6 sm:grid-cols-[16rem_1fr] sm:gap-8">
-                <h3 className="text-[1.125rem] font-semibold text-ink">{c.name}</h3>
+                <h3 className="text-[1.125rem] font-medium text-ink">{c.name}</h3>
                 <p className="text-[0.9375rem] leading-relaxed text-ink-2 sm:text-base">{c.line}</p>
               </li>
             ))}

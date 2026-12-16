@@ -63,7 +63,7 @@ export function Accordion({ items, className, tone = "light" }: { items: { q: st
                 aria-controls={`${uid}-a-${i}`}
                 onClick={() => setOpen(isOpen ? null : i)}
                 className={cn(
-                  "flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left text-[1.0625rem] font-semibold outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-btn sm:text-lg",
+                  "flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left text-[1.0625rem] font-medium outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-btn sm:text-lg",
                   dark ? "text-white" : "text-ink",
                 )}
               >

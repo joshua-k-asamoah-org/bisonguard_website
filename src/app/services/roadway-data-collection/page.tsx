@@ -85,7 +85,7 @@ export default function RoadwayPage() {
       {/* /HERO */}
 
       <nav aria-label="On this page" className="sticky top-16 z-20 border-b border-rule bg-white/95 backdrop-blur [color-scheme:light]">
-        <ul className="wrap flex gap-6 overflow-x-auto text-sm font-semibold whitespace-nowrap text-ink-2 sm:gap-10">
+        <ul className="wrap flex gap-6 overflow-x-auto text-sm font-medium whitespace-nowrap text-ink-2 sm:gap-10">
           {parts.map((p) => (
             <li key={p.id}>
               <a href={`#${p.id}`} className="inline-flex min-h-12 items-center hover:text-ink">
@@ -128,7 +128,7 @@ export default function RoadwayPage() {
             </div>
           </figure>
           <div className="lg:col-span-4">
-            <h3 className="text-sm font-semibold text-ink">Asphalt distresses we rate</h3>
+            <h3 className="text-sm font-medium text-ink">Asphalt distresses we rate</h3>
             <ol data-reveal="stagger" suppressHydrationWarning className="mt-4 border-t border-rule">
               {asphaltDistresses.map((d, i) => (
                 <li key={d} style={{ ["--i" as string]: i }} className="flex gap-4 border-b border-rule py-3 text-[0.9375rem] text-ink-2">
@@ -202,7 +202,7 @@ export default function RoadwayPage() {
             <H2 id="out-title">What arrives at the end</H2>
             <p className="mt-6 text-white/70">
               Everything is also available in{" "}
-              <Link href="/platforms/adams" className="ulink font-semibold text-white">
+              <Link href="/platforms/adams" className="ulink font-medium text-white">
                 AdAMS
               </Link>
               , where your team can open each segment, sign and case with the frame it came from.
@@ -214,7 +214,7 @@ export default function RoadwayPage() {
               <li key={d.what} style={{ ["--i" as string]: i }} className="flex gap-4 border-t border-white/15 py-5">
                 <span className="mt-2 h-2 w-2 shrink-0 bg-orange" aria-hidden />
                 <div>
-                  <p className="font-semibold">{d.what}</p>
+                  <p className="font-medium">{d.what}</p>
                   <p className="mt-1 text-sm text-white/60">{d.from}</p>
                 </div>
               </li>

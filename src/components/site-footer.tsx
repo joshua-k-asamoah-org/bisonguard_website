@@ -29,7 +29,7 @@ export default function SiteFooter() {
               <div>
                 <dt className="text-sm text-white/50">Email</dt>
                 <dd>
-                  <a href={`mailto:${site.email}`} className="font-semibold text-white underline decoration-orange decoration-2 underline-offset-4">
+                  <a href={`mailto:${site.email}`} className="font-medium text-white underline decoration-orange decoration-2 underline-offset-4">
                     {site.email}
                   </a>
                 </dd>
@@ -47,7 +47,7 @@ export default function SiteFooter() {
 
           <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8">
             <div>
-              <h2 className="text-sm font-semibold text-white">
+              <h2 className="text-sm font-medium text-white">
                 <Link href="/services" className="hover:underline">
                   Services
                 </Link>
@@ -63,7 +63,7 @@ export default function SiteFooter() {
               </ul>
             </div>
             <div>
-              <h2 className="text-sm font-semibold text-white">
+              <h2 className="text-sm font-medium text-white">
                 <Link href="/platforms" className="hover:underline">
                   Platforms
                 </Link>
@@ -85,7 +85,7 @@ export default function SiteFooter() {
               </ul>
             </div>
             <div>
-              <h2 className="text-sm font-semibold text-white">Company</h2>
+              <h2 className="text-sm font-medium text-white">Company</h2>
               <ul className="mt-5 space-y-3">
                 {company.map((l) => (
                   <li key={l.href}>

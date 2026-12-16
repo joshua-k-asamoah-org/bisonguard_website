@@ -108,13 +108,13 @@ export default function TrafficManagementPage() {
       <section aria-labelledby="measures-title" className="bg-navy py-20 text-white lg:py-28">
         <div className="wrap grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <h2 id="measures-title" className="text-lg font-semibold text-white/75">
+            <h2 id="measures-title" className="text-lg font-medium text-white/75">
               Four measures from every camera
             </h2>
             <dl className="mt-6">
               {measures.map((m, i) => (
                 <div key={m.name} data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: `${i * 110}ms` }} className="group border-b border-white/15 py-5 first:border-t">
-                  <dt className="font-serif text-[2.5rem] leading-none font-bold transition-colors duration-300 group-hover:text-orange sm:text-[3.25rem]">{m.name}</dt>
+                  <dt className="font-serif text-[2.5rem] leading-none font-normal transition-colors duration-300 group-hover:text-orange sm:text-[3.25rem]">{m.name}</dt>
                   <dd className="mt-2 text-white/70">{m.text}</dd>
                 </div>
               ))}
@@ -142,7 +142,7 @@ export default function TrafficManagementPage() {
             <Deliverables className="mt-8">{s.deliverables}</Deliverables>
           </div>
           <div data-reveal="right" suppressHydrationWarning style={{ ["--d" as string]: "150ms" }} className="bg-white p-7 lg:col-span-5 lg:col-start-8 lg:p-9">
-            <h3 className="font-serif text-2xl font-bold">What we need from you</h3>
+            <h3 className="font-serif text-2xl font-normal">What we need from you</h3>
             <ol className="mt-6 border-t border-ink/20">
               {[
                 "A list of the cameras you want connected and where they are",

@@ -130,7 +130,7 @@ export default function Hero() {
               </p>
               <h1
                 id="hero-title"
-                className="mt-6 font-serif text-[2.25rem] leading-[1.12] font-bold tracking-[-0.01em] text-white sm:text-[3.5rem] lg:text-[4.25rem]"
+                className="mt-6 font-serif text-[2rem] leading-[1.12] font-normal tracking-[-0.01em] text-white sm:text-[3rem] lg:text-[3.625rem]"
               >
                 Building Tomorrow’s Intelligent Infrastructure
               </h1>
@@ -141,7 +141,7 @@ export default function Hero() {
               <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-11 items-center justify-center bg-white px-5 text-[0.9375rem] font-semibold text-[#12151c] transition-colors duration-200 hover:bg-[#f1f2f4] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                  className="inline-flex min-h-11 items-center justify-center bg-white px-5 text-[0.9375rem] font-medium text-[#12151c] transition-colors duration-200 hover:bg-[#f1f2f4] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
                 >
                   Talk to us
                 </Link>

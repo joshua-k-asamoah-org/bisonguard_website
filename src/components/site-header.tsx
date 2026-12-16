@@ -12,7 +12,7 @@ const DEMO_HREF = "/request-a-demo";
 // Pages that open on white rather than on a photo.
 const LIGHT_OPENINGS = ["/privacy", "/terms", "/cookies"];
 const demoButton =
-  "inline-flex min-h-11 items-center justify-center bg-[#CC4410] px-5 text-[0.9375rem] font-semibold text-white transition-colors duration-200 hover:bg-[#b03a0b] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none";
+  "inline-flex min-h-11 items-center justify-center bg-[#CC4410] px-5 text-[0.9375rem] font-medium text-white transition-colors duration-200 hover:bg-[#b03a0b] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none";
 
 const OPEN_DELAY = 80;
 const CLOSE_GRACE = 200;
@@ -359,7 +359,7 @@ function MegaPanel({
                       className="group grid grid-cols-[auto_1fr_auto] items-baseline gap-x-4 border-b border-line px-1 py-4 transition-colors hover:border-primary/60"
                     >
                       <span className="col-span-2">
-                        <span className="block font-display text-[1.0625rem] font-semibold tracking-[-0.02em] text-fg transition-colors group-hover:text-primary-strong">{l.label}</span>
+                        <span className="block font-display text-[1.0625rem] font-medium tracking-[-0.02em] text-fg transition-colors group-hover:text-primary-strong">{l.label}</span>
                         {l.description && (
                           <span className="mt-0.5 block text-[0.875rem] leading-snug text-fg-2">{l.description}</span>
                         )}
@@ -456,7 +456,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                     aria-expanded={section === item.id}
                     aria-controls={`m-${item.id}`}
                     onClick={() => setSection((s) => (s === item.id ? null : item.id))}
-                    className="flex min-h-14 w-full cursor-pointer items-center justify-between text-left text-[1.25rem] font-semibold font-display"
+                    className="flex min-h-14 w-full cursor-pointer items-center justify-between text-left text-[1.25rem] font-medium font-display"
                   >
                     {item.label}
                     <Chevron open={section === item.id} />
@@ -470,7 +470,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                             {g.links.map((l) => (
                               <li key={l.href}>
                                 <Link href={l.href} onClick={onClose} className="flex min-h-12 flex-col justify-center py-2">
-                                  <span className="flex items-center gap-3 font-semibold text-fg">
+                                  <span className="flex items-center gap-3 font-medium text-fg">
                                     {l.label}
                                     {l.status && <span className="status text-primary">{l.status}</span>}
                                   </span>
@@ -481,21 +481,21 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                           </ul>
                         </div>
                       ))}
-                      <Link href={item.panel.all.href} onClick={onClose} className="mt-2 flex min-h-12 items-center font-semibold text-primary">
+                      <Link href={item.panel.all.href} onClick={onClose} className="mt-2 flex min-h-12 items-center font-medium text-primary">
                         {item.panel.all.label} →
                       </Link>
                     </div>
                   )}
                 </>
               ) : (
-                <Link href={item.href} onClick={onClose} className="flex min-h-14 items-center text-[1.25rem] font-semibold font-display">
+                <Link href={item.href} onClick={onClose} className="flex min-h-14 items-center text-[1.25rem] font-medium font-display">
                   {item.label}
                 </Link>
               )}
             </li>
           ))}
           <li className="border-b border-line">
-            <a href={SIGN_IN_URL} className="flex min-h-14 items-center text-[1.25rem] font-semibold font-display">
+            <a href={SIGN_IN_URL} className="flex min-h-14 items-center text-[1.25rem] font-medium font-display">
               Sign in
             </a>
           </li>
