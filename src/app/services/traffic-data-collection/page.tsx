@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
 import Link from "next/link";
+import { Desktop, real } from "@/components/site/devices";
 import { Reveal } from "@/components/motion";
 import { TurningMovements, fhwaClasses } from "@/components/site/figures";
 import { BrowserFrame, Button, ClosingCta, Deliverables, H2, Lead, Section, Shot, TextLink } from "@/components/site/ui";
@@ -72,16 +73,8 @@ export default function TrafficDataPage() {
             </div>
           </div>
           <div className="lg:col-span-8">
-            <div className="border border-rule bg-white shadow-frame lg:w-[64vw] lg:max-w-none">
-              <Image
-                src="/images/real/turnflow-vehicle-counting.webp"
-                alt="The Turnflow dashboard for a vehicle counting project: vehicles counted, movement passages, saved runs and the annotated output from an overhead intersection camera"
-                width={1293}
-                height={738}
-                priority
-                sizes="(min-width: 1024px) 64vw, 100vw"
-                className="block h-auto w-full"
-              />
+            <div className="rounded-l-2xl bg-navy py-6 pl-5 sm:py-10 sm:pl-10 lg:w-[64vw] lg:max-w-none lg:py-12 lg:pl-12 max-lg:rounded-2xl max-lg:pr-5 max-lg:sm:pr-10">
+              <Desktop shot={real.turnflow} priority sizes="(min-width: 1024px) 60vw, 100vw" />
             </div>
           </div>
         </div>
