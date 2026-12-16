@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
-import { Reveal } from "@/components/motion";
-import { BrowserFrame, ClosingCta, Deliverables, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
+import { ClosingCta, Deliverables, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
+import { ProgressTimeline } from "@/components/site/patterns";
 import { getService } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
@@ -82,62 +82,53 @@ export default function TrafficManagementPage() {
       </section>
       {/* /HERO */}
 
+      {/* Setup: a line fills as the three steps go by */}
       <Section labelledBy="setup-title">
-        <H2 id="setup-title">How we set it up</H2>
-        <Lead className="mt-5">Three steps, done with your operations team. After that we can keep running it for you or train your staff to run it themselves.</Lead>
-        <ol className="mt-16 space-y-20 lg:space-y-28">
-          {setup.map((st, i) => (
-            <Reveal as="li" key={st.title}>
-              <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-                <div className="lg:col-span-4">
-                  <span className="font-serif text-5xl font-bold text-orange">{i + 1}</span>
-                  <h3 className="mt-4 text-[1.375rem] leading-snug font-semibold">{st.title}</h3>
-                  <p className="mt-3 text-[1.0625rem] leading-relaxed text-ink-2">{st.text}</p>
-                </div>
-                <BrowserFrame
-                  className="lg:col-span-8"
-                  src={st.img.src}
-                  alt={st.img.alt}
-                  width={st.img.w}
-                  height={st.img.h}
-                  title={st.img.title}
-                  sizes="(min-width: 1024px) 60vw, 100vw"
-                />
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="setup-title" className="lg:col-span-6">
+            How we set it up
+          </H2>
+          <Lead className="lg:col-span-6">Three steps, done with your operations team. After that we can keep running it for you or train your staff to run it themselves.</Lead>
+        </div>
+        <ProgressTimeline
+          className="mt-16"
+          items={setup.map((st) => ({
+            title: st.title,
+            body: st.text,
+            aside: (
+              <div className="overflow-hidden border border-rule bg-white shadow-frame">
+                <Image src={st.img.src} alt={st.img.alt} width={st.img.w} height={st.img.h} sizes="(min-width: 1024px) 55vw, 100vw" className="block h-auto w-full" />
               </div>
-            </Reveal>
-          ))}
-        </ol>
+            ),
+          }))}
+        />
       </Section>
 
-      <Section tone="navy" labelledBy="measures-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+      {/* Measures: four words in large type, the result beside them */}
+      <section aria-labelledby="measures-title" className="bg-navy py-20 text-white lg:py-28">
+        <div className="wrap grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <H2 id="measures-title">Four measures from every camera</H2>
-            <dl className="mt-10 border-t border-white/15">
-              {measures.map((m) => (
-                <div key={m.name} className="flex items-baseline justify-between gap-6 border-b border-white/15 py-4">
-                  <dt className="font-serif text-xl font-bold">{m.name}</dt>
-                  <dd className="text-right text-white/70">{m.text}</dd>
+            <h2 id="measures-title" className="text-lg font-semibold text-white/75">
+              Four measures from every camera
+            </h2>
+            <dl className="mt-6">
+              {measures.map((m, i) => (
+                <div key={m.name} data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: `${i * 110}ms` }} className="group border-b border-white/15 py-5 first:border-t">
+                  <dt className="font-serif text-[2.5rem] leading-none font-bold transition-colors duration-300 group-hover:text-orange sm:text-[3.25rem]">{m.name}</dt>
+                  <dd className="mt-2 text-white/70">{m.text}</dd>
                 </div>
               ))}
             </dl>
           </div>
-          <BrowserFrame
-            className="lg:col-span-7"
-            tone="navy"
-            src={s.image.src}
-            alt={s.image.alt}
-            width={s.image.width}
-            height={s.image.height}
-            title="TMC · Analysis result"
-            sizes="(min-width: 1024px) 55vw, 100vw"
-          />
+          <div data-reveal="clip-x" suppressHydrationWarning className="lg:col-span-7">
+            <Image src={s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} sizes="(min-width: 1024px) 55vw, 100vw" className="block h-auto w-full border border-white/10" />
+          </div>
         </div>
-      </Section>
+      </section>
 
       <Section tone="mist" labelledBy="ops-title">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div data-reveal="left" suppressHydrationWarning className="lg:col-span-6">
             <H2 id="ops-title">What your operations team gets</H2>
             <Ticks
               className="mt-8"
@@ -150,7 +141,7 @@ export default function TrafficManagementPage() {
             />
             <Deliverables className="mt-8">{s.deliverables}</Deliverables>
           </div>
-          <div className="lg:col-span-5 lg:col-start-8">
+          <div data-reveal="right" suppressHydrationWarning style={{ ["--d" as string]: "150ms" }} className="bg-white p-7 lg:col-span-5 lg:col-start-8 lg:p-9">
             <h3 className="font-serif text-2xl font-bold">What we need from you</h3>
             <ol className="mt-6 border-t border-ink/20">
               {[

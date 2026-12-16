@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/motion";
 import { PciScale, asphaltDistresses } from "@/components/site/figures";
-import { DeskAndPhone, real } from "@/components/site/devices";
-import { BrowserFrame, ClosingCta, Deliverables, H2, Lead, Section, Shot, TextLink, Ticks } from "@/components/site/ui";
+import { DeskAndPhone, Desktop, real } from "@/components/site/devices";
+import { Bento, OffsetSplit, StackCards } from "@/components/site/patterns";
+import { ClosingCta, Deliverables, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
 import { getService } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
@@ -36,9 +36,21 @@ const assetTypes = [
 ];
 
 const outputs = [
-  { part: "Pavement", items: "PCI by segment, GIS-ready condition maps, distress imagery, network condition report" },
-  { part: "RoadLogger", items: "Synchronized field recordings, mapped defect cases, an operations dashboard for your team" },
-  { part: "Assets", items: "Geolocated asset inventory, a reference image for every asset, GIS layers for your asset system" },
+  {
+    part: "Pavement",
+    items: "PCI by segment, GIS-ready condition maps, distress imagery and a network condition report.",
+    img: { src: "/media/products/adams/iri-map.webp", w: 1719, h: 864, alt: "The AdAMS road conditions map with segments coloured by condition" },
+  },
+  {
+    part: "RoadLogger",
+    items: "Synchronized field recordings, mapped defect cases and an operations dashboard for your team.",
+    img: { src: "/media/products/roadlogger/ops-map.webp", w: 1706, h: 344, alt: "The Road Operation Center map with case pins and the case list" },
+  },
+  {
+    part: "Assets",
+    items: "A geolocated asset inventory, a reference image for every asset and GIS layers for your asset system.",
+    img: { src: "/images/real/adams-assets-map-fargo.webp", w: 1293, h: 714, alt: "The AdAMS assets map of Fargo with a sign record open" },
+  },
 ];
 
 const faqs = [
@@ -90,179 +102,126 @@ export default function RoadwayPage() {
         </ul>
       </nav>
 
-      {/* Pavement */}
+      {/* Pavement: what the survey sees, in a grid of real frames */}
       <Section id="pavement" labelledBy="pavement-title" className="scroll-mt-32">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <H2 id="pavement-title">Pavement condition surveys</H2>
-            <Lead className="mt-5">
-              Network-level condition data for maintenance planning and capital programming. We drive the network with a mounted camera, our models find and measure
-              surface distress in the video, and every segment gets a Pavement Condition Index that an engineer reviews before delivery.
-            </Lead>
-            <Ticks
-              className="mt-7"
-              items={[
-                "Cracking, potholes, patching and other surface distress detected automatically",
-                "Distress type, severity and extent rated in line with ASTM D6433",
-                "Segment-level PCI mapped in GIS",
-                "Repeat surveys that show how each segment is ageing",
-              ]}
-            />
-            <Deliverables className="mt-8">PCI by segment, GIS-ready condition maps, distress imagery and a network condition report.</Deliverables>
-          </div>
-          <div className="lg:col-span-6">
-            <PciScale />
-          </div>
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="pavement-title" className="lg:col-span-6">
+            Pavement condition surveys
+          </H2>
+          <Lead className="lg:col-span-6">
+            Network-level condition data for maintenance planning and capital programming. We drive the network with a mounted camera, our models find and measure
+            surface distress in the video, and every segment gets a Pavement Condition Index that an engineer reviews before delivery.
+          </Lead>
         </div>
-
-        <div className="mt-20 grid gap-10 lg:grid-cols-12 lg:items-start">
-          <BrowserFrame
-            className="lg:col-span-8"
-            src="/media/products/roadlogger/card.webp"
-            alt="A defect case for a block crack: severity Level 4 after three inspection visits, with the progression analysis"
-            width={1396}
-            height={873}
-            sizes="(min-width: 1024px) 60vw, 100vw"
-          />
-          <div className="lg:col-span-4">
-            <h3 className="text-sm font-semibold text-ink">Asphalt distresses we rate</h3>
-            <ol className="mt-4 border-t border-rule">
+        <Bento
+          className="mt-12"
+          items={[
+            { src: "/media/products/adams/crack-detect.webp", alt: "A rural road from the survey vehicle, with cracks boxed by the detection model", w: 1320, h: 760, span: "col-span-2 row-span-2 lg:col-span-4", title: "Distress found in the video", text: "Cracking, potholes and patching detected and measured frame by frame." },
+            { src: "/media/products/roadlogger/visit-1.webp", alt: "A field photo of cracked concrete beside a painted curb", w: 720, h: 1280, span: "col-span-1 row-span-2 lg:col-span-2", pos: "50% 60%" },
+            { src: "/media/iri-map-fargo.webp", alt: "A map of Fargo with surveyed road segments coloured by condition", w: 1140, h: 820, span: "col-span-1 row-span-1 lg:col-span-2", title: "Condition by segment" },
+            { src: "/media/products/roadlogger/card.webp", alt: "A defect case for a block crack at severity Level 4 after three visits", w: 1396, h: 873, span: "col-span-2 row-span-1 lg:col-span-4", pos: "50% 0%", title: "Every defect kept as a case" },
+          ]}
+        />
+        <div className="mt-16 grid gap-12 lg:grid-cols-12">
+          <PciScale className="lg:col-span-6" />
+          <div className="lg:col-span-5 lg:col-start-8">
+            <h3 className="text-base font-semibold text-ink">Asphalt distresses we rate</h3>
+            <ol data-reveal="stagger" suppressHydrationWarning className="mt-4 border-t border-rule">
               {asphaltDistresses.map((d, i) => (
-                <li key={d} className="flex gap-4 border-b border-rule py-3 text-[0.9375rem] text-ink-2">
-                  <span className="w-5 font-mono text-ink-3">{i + 1}</span>
+                <li key={d} style={{ ["--i" as string]: i }} className="flex gap-4 border-b border-rule py-3 text-[0.9375rem] text-ink-2">
+                  <span className="w-5 font-serif font-bold text-orange-btn">{i + 1}</span>
                   {d}
                 </li>
               ))}
             </ol>
+            <Deliverables className="mt-8">PCI by segment, GIS-ready condition maps, distress imagery and a network condition report.</Deliverables>
           </div>
         </div>
-
-        <figure className="mt-20">
-          <BrowserFrame
-            src="/media/iri-map-fargo.webp"
-            alt="An AdAMS map of Fargo with surveyed road segments coloured by condition and the record for one segment open"
-            width={1140}
-            height={820}
-            title="AdAMS · Road conditions, Fargo"
-            sizes="(min-width: 1024px) 70vw, 100vw"
-            className="mx-auto max-w-4xl"
-          />
-        </figure>
       </Section>
 
-      {/* RoadLogger */}
-      <Section id="roadlogger" tone="mist" labelledBy="rl-title" className="scroll-mt-32">
-        <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
-          <div className="flex items-end justify-center gap-5 lg:order-2 lg:col-span-5">
-            <Image
-              src="/media/products/roadlogger/visit-1.webp"
-              alt="A RoadLogger field photo of cracked concrete beside a painted curb"
-              width={720}
-              height={1280}
-              className="h-auto w-[70%] max-w-[20rem] border border-rule"
-              sizes="(min-width: 1024px) 20rem, 70vw"
-            />
-          </div>
-          <div className="lg:col-span-7">
+      {/* RoadLogger: the screen pushed over a navy block */}
+      <section id="roadlogger" aria-labelledby="rl-title" className="scroll-mt-32 bg-mist py-20 text-ink [color-scheme:light] lg:py-28">
+        <div className="wrap">
+          <OffsetSplit flip media={<Desktop shot={real.roc} sizes="(min-width: 1024px) 60vw, 100vw" />}>
             <H2 id="rl-title">RoadLogger mobile data collection</H2>
-            <Lead className="mt-5">
-              RoadLogger turns a standard smartphone into a roadway data collection instrument, so you do not need a survey vehicle. Inspectors and maintenance crews
-              record geotagged video, GPS and motion data on the drives they already make. Recordings sync to the cloud, and each defect they report becomes a case in
-              the Road Operation Center.
-            </Lead>
+            <p className="mt-5 text-[1.0625rem] leading-relaxed text-white/80">
+              A standard smartphone becomes a roadway data collection instrument. Crews record geotagged video, GPS and motion data on the drives they already make, and
+              each defect they report becomes a case in the Road Operation Center.
+            </p>
             <Ticks
-              className="mt-7"
-              items={[
-                "Video, GPS, accelerometer and gyroscope from the phone",
-                "Pavement defects, damaged assets and debris reported from the field",
-                "Automatic cloud sync and shared project libraries",
-                "Cases ranked by severity, with an action queue for supervisors",
-              ]}
+              tone="navy"
+              className="mt-6"
+              items={["Video, GPS, accelerometer and gyroscope from the phone", "Automatic cloud sync and shared project libraries", "Cases ranked by severity, with an action queue"]}
             />
-            <Deliverables className="mt-8">Synchronized field recordings, mapped defect cases and an operations dashboard for your team.</Deliverables>
-            <TextLink href="/platforms/roadlogger" className="mt-5">
+            <TextLink href="/platforms/roadlogger" tone="navy" className="mt-6">
               How RoadLogger works
             </TextLink>
-          </div>
+          </OffsetSplit>
         </div>
-        <div className="mt-20 rounded-2xl bg-navy px-5 pt-8 pb-6 sm:px-10 sm:pt-12 lg:px-14 lg:pt-16 lg:pb-10">
-          <DeskAndPhone shot={real.roc} phoneAt="right" />
-        </div>
-      </Section>
+      </section>
 
-      {/* Assets */}
+      {/* Assets: the asset types arrive one after another */}
       <Section id="assets" labelledBy="assets-title" className="scroll-mt-32">
-        <div className="grid gap-14 lg:grid-cols-12">
+        <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <H2 id="assets-title">Asset extraction</H2>
             <Lead className="mt-5">
-              We pull roadway assets out of collected video and imagery and deliver a geolocated inventory. Computer vision detects and classifies each asset, gives
-              signs their MUTCD code and records coordinates and a reference image. A trained reviewer checks every detection before delivery.
+              We pull roadway assets out of collected video and imagery and deliver a geolocated inventory. Each sign gets its MUTCD code, coordinates and a reference
+              image, and a trained reviewer checks every detection.
             </Lead>
-            <Ticks
-              className="mt-7"
-              items={[
-                "Sign inventories with MUTCD codes, locations and visual condition",
-                "GIS-ready exports for the asset management system you already use",
-                "Extraction from our own runs or from imagery you already have",
-              ]}
-            />
             <Deliverables className="mt-8">A geolocated asset inventory, reference imagery for every asset and GIS layers.</Deliverables>
           </div>
-          <div className="lg:col-span-7">
-            <h3 className="text-sm font-semibold text-ink">Assets we inventory</h3>
-            <dl className="mt-4 grid border-t border-rule sm:grid-cols-2 sm:gap-x-10">
-              {assetTypes.map((a) => (
-                <div key={a.name} className="border-b border-rule py-4">
-                  <dt className="font-semibold text-ink">{a.name}</dt>
-                  <dd className="mt-1 text-[0.9375rem] text-ink-2">{a.note}</dd>
-                </div>
-              ))}
-            </dl>
+          <ul data-reveal="stagger" suppressHydrationWarning className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7">
+            {assetTypes.map((a, i) => (
+              <li key={a.name} style={{ ["--i" as string]: i }} className="lift border border-rule bg-white p-5">
+                <p className="font-serif text-xl font-bold text-ink">{a.name}</p>
+                <p className="mt-1 text-[0.9375rem] text-ink-2">{a.note}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-16 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div data-reveal="clip" suppressHydrationWarning className="lg:col-span-8">
+            <Image src="/media/products/adams/sign-detect.webp" alt="A survey frame on a downtown street, with a stop sign detected and labelled by the model" width={1621} height={560} sizes="(min-width: 1024px) 60vw, 100vw" className="block h-auto w-full" />
+          </div>
+          <div data-reveal="clip" suppressHydrationWarning style={{ ["--d" as string]: "200ms" }} className="lg:col-span-4">
+            <Image src="/media/sign-card-r7-1.webp" alt="The record for one sign: MUTCD R7-1, track 23, its frame and its latitude and longitude" width={480} height={374} sizes="(min-width: 1024px) 30vw, 100vw" className="block h-auto w-full border border-rule" />
           </div>
         </div>
+      </Section>
 
-        <div className="mt-20 grid gap-8 lg:grid-cols-12 lg:items-end">
-          <Reveal className="lg:col-span-8">
-            <Shot
-              src="/media/products/adams/sign-detect.webp"
-              alt="A survey frame on a downtown street, with a stop sign detected and labelled by the model"
-              width={1621}
-              height={560}
-              sizes="(min-width: 1024px) 60vw, 100vw"
-            />
-          </Reveal>
-          <Reveal className="lg:col-span-4" delay={0.08}>
-            <Shot
-              src="/media/sign-card-r7-1.webp"
-              alt="The record for one sign: MUTCD R7-1, track 23, the frame it was found in and its latitude and longitude"
-              width={480}
-              height={374}
-              sizes="(min-width: 1024px) 30vw, 100vw"
-              imgClassName="border border-rule"
-            />
-          </Reveal>
+      {/* What arrives: cards that stack as you scroll */}
+      <section aria-labelledby="out-title" className="bg-navy py-20 text-white lg:py-28">
+        <div className="wrap">
+          <H2 id="out-title">What arrives at the end</H2>
+          <StackCards
+            className="mt-12"
+            cards={outputs.map((o, i) => ({
+              key: o.part,
+              tone: i === 1 ? "mist" : "white",
+              node: (
+                <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+                  <div className="lg:col-span-5">
+                    <p className="font-serif text-[3rem] leading-none font-bold text-orange-btn">{String(i + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-4 font-serif text-[2rem] leading-tight font-bold">{o.part}</h3>
+                    <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">{o.items}</p>
+                  </div>
+                  <div className="lg:col-span-7">
+                    <Image src={o.img.src} alt={o.img.alt} width={o.img.w} height={o.img.h} sizes="(min-width: 1024px) 50vw, 100vw" className="block h-auto w-full border border-rule" />
+                  </div>
+                </div>
+              ),
+            }))}
+          />
+          <p className="max-w-[44rem] text-white/70">
+            Everything is also available in{" "}
+            <Link href="/platforms/adams" className="ulink font-semibold text-white">
+              AdAMS
+            </Link>
+            , where your team can open each segment, sign and case with the frame it came from.
+          </p>
         </div>
-      </Section>
-
-      <Section tone="navy" labelledBy="out-title">
-        <H2 id="out-title">What arrives at the end</H2>
-        <dl className="mt-12 border-t border-white/15">
-          {outputs.map((o) => (
-            <div key={o.part} className="grid gap-2 border-b border-white/15 py-6 sm:grid-cols-[12rem_1fr] sm:gap-8">
-              <dt className="font-serif text-xl font-bold">{o.part}</dt>
-              <dd className="text-[1.0625rem] leading-relaxed text-white/75">{o.items}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-10 max-w-[44rem] text-white/70">
-          Everything is also available in{" "}
-          <Link href="/platforms/adams" className="font-semibold text-white underline decoration-orange decoration-2 underline-offset-4">
-            AdAMS
-          </Link>
-          , where your team can open each segment, sign and case with the frame it came from.
-        </p>
-      </Section>
+      </section>
 
       <Section tone="mist" labelledBy="sfaq-title">
         <div className="grid gap-12 lg:grid-cols-12">

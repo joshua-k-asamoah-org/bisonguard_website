@@ -33,9 +33,9 @@ export function PciScale({ className, dark = false }: { className?: string; dark
         <span>Pavement Condition Index</span>
         <span className={cn("font-normal", dark ? "text-white/60" : "text-ink-3")}>0 to 100, ASTM D6433</span>
       </figcaption>
-      <ol className={cn("mt-4 border-t", dark ? "border-white/15" : "border-rule")}>
-        {pciBands.map((b) => (
-          <li key={b.name} className={cn("grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 border-b py-2.5", dark ? "border-white/15" : "border-rule")}>
+      <ol data-reveal="stagger" suppressHydrationWarning className={cn("mt-4 border-t", dark ? "border-white/15" : "border-rule")}>
+        {pciBands.map((b, i) => (
+          <li key={b.name} style={{ ["--i" as string]: i }} className={cn("grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 border-b py-2.5", dark ? "border-white/15" : "border-rule")}>
             <span aria-hidden className="h-4 w-full" style={{ background: b.color }} />
             <span className={cn("text-[0.9375rem] font-medium", dark ? "text-white" : "text-ink")}>{b.name}</span>
             <span className={cn("font-mono text-[0.9375rem]", dark ? "text-white/70" : "text-ink-2")}>{b.range}</span>
@@ -99,15 +99,15 @@ export function TurningMovements({ className, dark = false }: { className?: stri
   const approach = (
     <g>
       {/* through */}
-      <path d="M212 330 V170" stroke={ink} strokeWidth="2.5" fill="none" markerEnd="url(#tm-arrow)" />
+      <path className="draw" pathLength={1} d="M212 330 V170" stroke={ink} strokeWidth="2.5" fill="none" markerEnd="url(#tm-arrow)" />
       {/* left */}
-      <path d="M212 330 V232 Q212 175 155 175 H100" stroke={ink} strokeWidth="2.5" fill="none" markerEnd="url(#tm-arrow)" />
+      <path className="draw" pathLength={1} d="M212 330 V232 Q212 175 155 175 H100" stroke={ink} strokeWidth="2.5" fill="none" markerEnd="url(#tm-arrow)" />
       {/* right */}
-      <path d="M212 330 V262 Q212 238 236 238 H300" stroke="#ff5f1f" strokeWidth="2.5" fill="none" markerEnd="url(#tm-arrow-o)" />
+      <path className="draw" pathLength={1} d="M212 330 V262 Q212 238 236 238 H300" stroke="#ff5f1f" strokeWidth="2.5" fill="none" markerEnd="url(#tm-arrow-o)" />
     </g>
   );
   return (
-    <figure className={className}>
+    <figure className={className} data-reveal="draw" suppressHydrationWarning>
       <svg viewBox="0 0 400 400" role="img" aria-labelledby="tm-title" className="h-auto w-full">
         <title id="tm-title">
           A four-leg intersection with twelve movements: left, through and right for the northbound, southbound, eastbound and westbound approaches
@@ -125,7 +125,7 @@ export function TurningMovements({ className, dark = false }: { className?: stri
         <path d="M150 0 V150 H0 M250 0 V150 H400 M150 400 V250 H0 M250 400 V250 H400" stroke={edge} strokeWidth="1.5" fill="none" />
         <path d="M200 0 V140 M200 260 V400 M0 200 H140 M260 200 H400" stroke={edge} strokeWidth="1.5" strokeDasharray="8 8" fill="none" />
         {[0, 90, 180, 270].map((r) => (
-          <g key={r} transform={`rotate(${r} 200 200)`} opacity={r === 0 ? 1 : 0.55}>
+          <g key={r} transform={`rotate(${r} 200 200)`} opacity={r === 0 ? 1 : 0.55} style={{ ["--i" as string]: r / 90 }}>
             {approach}
           </g>
         ))}
@@ -161,7 +161,7 @@ export function ConflictPoints({ className, dark = false }: { className?: string
     [234, 128], [166, 272], [128, 166], [272, 234],
   ];
   return (
-    <figure className={className}>
+    <figure className={className} data-reveal="draw" suppressHydrationWarning>
       <svg viewBox="0 0 400 400" role="img" aria-labelledby="cp-title" className="h-auto w-full">
         <title id="cp-title">Conflict points at a four-leg intersection: 16 crossing, 8 merging and 8 diverging</title>
         <rect x="150" y="0" width="100" height="400" fill={road} />
@@ -169,13 +169,13 @@ export function ConflictPoints({ className, dark = false }: { className?: string
         <path d="M150 0 V150 H0 M250 0 V150 H400 M150 400 V250 H0 M250 400 V250 H400" stroke={edge} strokeWidth="1.5" fill="none" />
         <path d="M200 0 V120 M200 280 V400 M0 200 H120 M280 200 H400" stroke={edge} strokeWidth="1.5" strokeDasharray="8 8" fill="none" />
         {crossing.map(([x, y], i) => (
-          <circle key={`c${i}`} cx={x} cy={y} r="6" fill="#ff5f1f" />
+          <circle key={`c${i}`} className="pop" style={{ ["--i" as string]: i }} cx={x} cy={y} r="6" fill="#ff5f1f" />
         ))}
         {merging.map(([x, y], i) => (
-          <rect key={`m${i}`} x={x - 5} y={y - 5} width="10" height="10" fill={label} />
+          <rect key={`m${i}`} className="pop" style={{ ["--i" as string]: 16 + i }} x={x - 5} y={y - 5} width="10" height="10" fill={label} />
         ))}
         {diverging.map(([x, y], i) => (
-          <path key={`d${i}`} d={`M${x} ${y - 6} L${x + 6} ${y + 5} L${x - 6} ${y + 5} Z`} fill="none" stroke={label} strokeWidth="2" />
+          <path key={`d${i}`} className="pop" style={{ ["--i" as string]: 24 + i }} d={`M${x} ${y - 6} L${x + 6} ${y + 5} L${x - 6} ${y + 5} Z`} fill="none" stroke={label} strokeWidth="2" />
         ))}
       </svg>
       <figcaption className={cn("mt-4 flex flex-wrap gap-x-6 gap-y-2 text-base", dark ? "text-white/75" : "text-ink-2")}>

@@ -261,7 +261,7 @@ export function OffsetSplit({
       <div
         className={cn(
           "-mt-10 px-6 pt-16 pb-10 sm:px-10 lg:row-start-1 lg:mt-0 lg:py-20",
-          flip ? "lg:col-span-6 lg:col-start-1 lg:pr-[14%] lg:pl-12" : "lg:col-span-6 lg:col-start-7 lg:pr-12 lg:pl-[14%]",
+          flip ? "lg:col-span-6 lg:col-start-1 lg:pr-[26%] lg:pl-12" : "lg:col-span-6 lg:col-start-7 lg:pr-12 lg:pl-[26%]",
           blockCls,
         )}
       >
@@ -616,5 +616,57 @@ export function HeroDrift({ children, className }: { children: React.ReactNode; 
     <motion.div ref={ref} className={className} style={reduce ? undefined : { y }}>
       {children}
     </motion.div>
+  );
+}
+
+/* ───────────────────────── Need picker ─────────────────────────
+   Pick the sentence closest to the job; the matching service slides in beside it. */
+export function NeedPicker({
+  needs,
+  targets,
+}: {
+  needs: { need: string; target: number }[];
+  targets: { name: string; text: string; href: string; img: { src: string; alt: string; w: number; h: number } }[];
+}) {
+  const [sel, setSel] = useState(0);
+  const t = targets[needs[sel].target];
+  return (
+    <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <ul className="flex flex-wrap gap-2.5 lg:col-span-6 lg:content-start">
+        {needs.map((n, i) => (
+          <li key={n.need}>
+            <button
+              type="button"
+              aria-pressed={i === sel}
+              onClick={() => setSel(i)}
+              className={cn(
+                "min-h-11 cursor-pointer border px-4 py-2.5 text-left text-[0.9375rem] leading-snug transition-[background-color,color,border-color,transform] duration-300 hover:-translate-y-0.5",
+                i === sel ? "border-navy bg-navy text-white" : "border-ink/20 bg-white text-ink hover:border-ink/50",
+              )}
+            >
+              {n.need}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="lg:col-span-6" aria-live="polite">
+        <div key={t.href} className="animate-[pick-in_600ms_cubic-bezier(0.22,1,0.36,1)] border border-rule bg-white">
+          <div className="overflow-hidden">
+            <Image src={t.img.src} alt={t.img.alt} width={t.img.w} height={t.img.h} sizes="(min-width: 1024px) 40vw, 100vw" className="block h-auto w-full animate-[pick-zoom_1200ms_cubic-bezier(0.22,1,0.36,1)]" />
+          </div>
+          <div className="p-6 sm:p-8">
+            <p className="text-sm font-semibold text-orange-btn">Start with</p>
+            <p className="mt-1 font-serif text-[1.625rem] leading-tight font-bold">{t.name}</p>
+            <p className="mt-3 leading-relaxed text-ink-2">{t.text}</p>
+            <Link href={t.href} className="group mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-ink">
+              <span className="ulink">Read about this service</span>
+              <span aria-hidden className="nudge text-orange">
+                →
+              </span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

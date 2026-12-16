@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import { ConflictPoints } from "@/components/site/figures";
-import { BrowserFrame, ClosingCta, Deliverables, H2, Lead, Section, Shot } from "@/components/site/ui";
+import Image from "next/image";
+import { ClosingCta, H2, Lead, Section } from "@/components/site/ui";
+import { StatBand, StickyStory } from "@/components/site/patterns";
 import { getService } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
@@ -28,15 +30,11 @@ const sources = [
   { kind: "Safety", what: "Conflicts measured in video, alongside your crash history", from: "Video analysis, your crash records" },
 ];
 
-function Chapter({ id, n, title, children }: { id: string; n: string; title: string; children: React.ReactNode }) {
+function Screen({ src, alt, w, h }: { src: string; alt: string; w: number; h: number }) {
   return (
-    <article id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 border-t border-rule pt-10">
-      <p className="font-mono text-sm text-orange-btn">{n}</p>
-      <h3 id={`${id}-title`} className="mt-2 font-serif text-[1.75rem] leading-tight font-bold sm:text-[2rem]">
-        {title}
-      </h3>
-      {children}
-    </article>
+    <div className="w-full overflow-hidden border border-rule bg-white shadow-frame">
+      <Image src={src} alt={alt} width={w} height={h} sizes="(min-width: 1024px) 55vw, 100vw" className="block h-auto w-full" />
+    </div>
   );
 }
 
@@ -62,162 +60,111 @@ export default function TrafficIntelligencePage() {
       />
       {/* /HERO */}
 
+      {/* Four analyses: the picture changes as each one scrolls by */}
       <Section labelledBy="work-title">
-        <h2 id="work-title" className="sr-only">
-          Four kinds of analysis
-        </h2>
-        <div className="grid gap-12 lg:grid-cols-12">
-          <nav aria-label="Analyses on this page" className="lg:col-span-3">
-            <ol className="space-y-1 lg:sticky lg:top-28">
-              {chapters.map((c) => (
-                <li key={c.id}>
-                  <a href={`#${c.id}`} className="flex min-h-11 items-center gap-3 text-[0.9375rem] text-ink-2 hover:text-ink">
-                    <span className="font-mono text-sm text-ink-3">{c.n}</span>
-                    {c.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-
-          <div className="space-y-24 lg:col-span-9">
-            <Chapter {...chapters[0]}>
-              <div className="mt-6 grid gap-10 xl:grid-cols-2">
-                <div>
-                  <p className="text-[1.0625rem] leading-relaxed text-ink-2">
-                    Crashes are rare, so waiting for them to pile up is a slow way to find a dangerous intersection. We measure near misses in video with surrogate safety
-                    measures, read them alongside your crash history and recommend countermeasures in order of priority.
+        <H2 id="work-title">Four kinds of analysis</H2>
+        <StickyStory
+          className="mt-6"
+          steps={[
+            {
+              title: chapters[0].title,
+              text: (
+                <>
+                  <p>
+                    Crashes are rare, so waiting for them to pile up is a slow way to find a dangerous intersection. We measure near misses in video with surrogate
+                    safety measures, read them alongside your crash history and recommend countermeasures in order of priority.
                   </p>
-                  <dl className="mt-8 space-y-5">
-                    <div className="border-l-2 border-ink/20 pl-4">
+                  <dl className="mt-6 space-y-4 text-[0.9375rem]">
+                    <div className="border-l-2 border-orange pl-4">
                       <dt className="font-semibold text-ink">TTC, time to collision</dt>
-                      <dd className="mt-1 text-[0.9375rem] leading-relaxed text-ink-2">
-                        How long until two road users would collide if both kept their speed and path. The shorter it gets, the closer the call.
-                      </dd>
+                      <dd className="mt-1">How long until two road users would collide if both kept their speed and path.</dd>
                     </div>
-                    <div className="border-l-2 border-ink/20 pl-4">
+                    <div className="border-l-2 border-orange pl-4">
                       <dt className="font-semibold text-ink">PET, post-encroachment time</dt>
-                      <dd className="mt-1 text-[0.9375rem] leading-relaxed text-ink-2">
-                        The gap between one road user leaving a conflict area and the next one arriving in it.
-                      </dd>
+                      <dd className="mt-1">The gap between one road user leaving a conflict area and the next one arriving in it.</dd>
                     </div>
                   </dl>
-                </div>
-                <div className="bg-mist p-6">
+                </>
+              ),
+              media: (
+                <div className="w-full max-w-[26rem] bg-mist p-6">
                   <ConflictPoints />
-                  <p className="mt-4 text-sm leading-relaxed text-ink-3">
-                    A four-leg intersection with two-way approaches has 32 points where vehicle paths can meet: 16 crossing, 8 merging and 8 diverging.
-                  </p>
                 </div>
-              </div>
-            </Chapter>
-
-            <Chapter {...chapters[1]}>
-              <p className="mt-6 max-w-[44rem] text-[1.0625rem] leading-relaxed text-ink-2">
-                Timing plans drift out of step with traffic as a corridor changes. We build time-of-day plans and arterial coordination from current turning movement
-                counts, then measure the corridor again after the change so you can see what it did.
-              </p>
-              <BrowserFrame
-                className="mt-8"
-                src="/media/products/turnflow/results.webp"
-                alt="Turnflow count results for a camera: vehicles counted, movement passages and the run details"
-                width={1380}
-                height={868}
-                title="Turnflow · Count results"
-                sizes="(min-width: 1024px) 65vw, 100vw"
-              />
-            </Chapter>
-
-            <Chapter {...chapters[2]}>
-              <p className="mt-6 max-w-[44rem] text-[1.0625rem] leading-relaxed text-ink-2">
-                Pavement and asset needs ranked by condition, risk and budget. The result is a list your team can defend in a maintenance plan or a capital improvement
-                program, with every segment traceable to the survey that rated it.
-              </p>
-              <BrowserFrame
-                className="mt-8"
-                src="/media/products/adams/iri-map.webp"
-                alt="An AdAMS map of surveyed roads coloured by condition, with the condition filter open"
-                width={1719}
-                height={864}
-                title="AdAMS · Road conditions"
-                sizes="(min-width: 1024px) 65vw, 100vw"
-              />
-            </Chapter>
-
-            <Chapter {...chapters[3]}>
-              <div className="mt-6 grid gap-10 xl:grid-cols-12 xl:items-start">
-                <p className="text-[1.0625rem] leading-relaxed text-ink-2 xl:col-span-7">
-                  Dashboards and reports that track condition, safety and operations across your network over time. Each survey and study adds to the same record, so the
-                  trend is visible to council, leadership and funders without anyone rebuilding a spreadsheet.
-                </p>
-                <Shot
-                  className="xl:col-span-5"
-                  src="/media/products/adams/report-cover.webp"
-                  alt="The cover of a Road Asset Analysis and Assessment Report generated in AdAMS, listing distress detection in its contents"
-                  width={691}
-                  height={440}
-                  imgClassName="border border-rule"
-                  sizes="(min-width: 1280px) 30vw, 100vw"
-                />
-              </div>
-              <BrowserFrame
-                className="mt-10"
-                src="/media/products/tmc/dashboard.webp"
-                alt="The TMC operations dashboard: camera, recording and analysis totals above a map of connected cameras"
-                width={1500}
-                height={560}
-                title="TMC · Dashboard"
-                sizes="(min-width: 1024px) 65vw, 100vw"
-              />
-            </Chapter>
-          </div>
-        </div>
+              ),
+            },
+            {
+              title: chapters[1].title,
+              text: "Timing plans drift out of step with traffic as a corridor changes. We build time-of-day plans and arterial coordination from current turning movement counts, then measure the corridor again after the change so you can see what it did.",
+              media: <Screen src="/media/products/turnflow/results.webp" alt="Turnflow count results for a camera: vehicles counted, movement passages and the run details" w={1380} h={868} />,
+            },
+            {
+              title: chapters[2].title,
+              text: "Pavement and asset needs ranked by condition, risk and budget. The result is a list your team can defend in a maintenance plan or a capital improvement program, with every segment traceable to the survey that rated it.",
+              media: <Screen src="/media/products/adams/iri-map.webp" alt="An AdAMS map of surveyed roads coloured by condition, with the condition filter open" w={1719} h={864} />,
+            },
+            {
+              title: chapters[3].title,
+              text: "Dashboards and reports that track condition, safety and operations across your network over time. Each survey and study adds to the same record, so the trend is visible to council, leadership and funders without anyone rebuilding a spreadsheet.",
+              media: <Screen src="/media/products/tmc/dashboard.webp" alt="The TMC operations dashboard: camera, recording and analysis totals above a map of connected cameras" w={1500} h={560} />,
+            },
+          ]}
+        />
       </Section>
 
-      <Section tone="mist" labelledBy="sources-title">
-        <H2 id="sources-title">What goes into the analysis</H2>
-        <Lead className="mt-5">Most studies draw on more than one of these. Where you already hold the data, we start from yours.</Lead>
-        <dl className="mt-10 border-t border-rule md:hidden">
-          {sources.map((r) => (
-            <div key={r.kind} className="border-b border-rule py-5">
-              <dt className="font-serif text-lg font-bold">{r.kind}</dt>
-              <dd className="mt-2 text-ink-2">{r.what}</dd>
-              <dd className="mt-1 text-ink-2">
-                <span className="font-semibold text-ink">From: </span>
-                {r.from}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-12 hidden md:block">
-          <table className="w-full border-collapse text-left">
-            <thead>
-              <tr className="border-b border-ink/30 text-sm text-ink-3">
-                <th scope="col" className="py-3 pr-6 font-semibold">
-                  Data
-                </th>
-                <th scope="col" className="py-3 pr-6 font-semibold">
-                  What it tells us
-                </th>
-                <th scope="col" className="py-3 font-semibold">
-                  Where it comes from
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {sources.map((r) => (
-                <tr key={r.kind} className="border-b border-rule align-top">
-                  <th scope="row" className="py-4 pr-6 font-serif text-lg font-bold">
-                    {r.kind}
-                  </th>
-                  <td className="py-4 pr-6 text-ink-2">{r.what}</td>
-                  <td className="py-4 text-ink-2">{r.from}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      {/* Conflict points as figures */}
+      <section aria-labelledby="conflict-title" className="bg-navy py-20 text-white lg:py-28">
+        <div className="wrap">
+          <H2 id="conflict-title" className="max-w-[24ch]">
+            Where vehicle paths meet at a four-leg intersection
+          </H2>
+          <StatBand
+            className="mt-14 md:!grid-cols-4"
+            stats={[
+              { value: "16", label: "Crossing points, where paths cut across each other" },
+              { value: "8", label: "Merging points, where paths join" },
+              { value: "8", label: "Diverging points, where paths split" },
+              { value: "32", label: "Conflict points in all, with two-way approaches" },
+            ]}
+          />
         </div>
-        <Deliverables className="mt-12 max-w-[40rem]">Technical reports, prioritized recommendations and performance dashboards.</Deliverables>
+      </section>
+
+      {/* Sources: four inputs slide in toward the study */}
+      <Section tone="mist" labelledBy="sources-title">
+        <div className="max-w-[44rem]">
+          <H2 id="sources-title">What goes into the analysis</H2>
+          <Lead className="mt-5">Most studies draw on more than one of these. Where you already hold the data, we start from yours.</Lead>
+        </div>
+        <div className="mt-14 grid gap-4 lg:grid-cols-[1fr_minmax(14rem,18rem)_1fr] lg:items-center">
+          <div className="grid gap-4">
+            {sources.slice(0, 2).map((r, i) => (
+              <div key={r.kind} data-reveal="left" suppressHydrationWarning style={{ ["--d" as string]: `${i * 120}ms` }} className="lift border border-rule bg-white p-6">
+                <p className="font-serif text-xl font-bold">{r.kind}</p>
+                <p className="mt-2 text-ink-2">{r.what}</p>
+                <p className="mt-3 text-[0.9375rem] text-ink-2">
+                  <span className="font-semibold text-ink">From: </span>
+                  {r.from}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div data-reveal="scale" suppressHydrationWarning style={{ ["--d" as string]: "300ms" }} className="flex aspect-square flex-col items-center justify-center bg-navy p-6 text-center text-white">
+            <p className="font-serif text-[1.75rem] leading-tight font-bold">Your study</p>
+            <p className="mt-3 text-[0.9375rem] leading-snug text-white/75">Technical reports, prioritized recommendations and performance dashboards</p>
+          </div>
+          <div className="grid gap-4">
+            {sources.slice(2).map((r, i) => (
+              <div key={r.kind} data-reveal="right" suppressHydrationWarning style={{ ["--d" as string]: `${i * 120}ms` }} className="lift border border-rule bg-white p-6">
+                <p className="font-serif text-xl font-bold">{r.kind}</p>
+                <p className="mt-2 text-ink-2">{r.what}</p>
+                <p className="mt-3 text-[0.9375rem] text-ink-2">
+                  <span className="font-semibold text-ink">From: </span>
+                  {r.from}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </Section>
 
       <Section labelledBy="sfaq-title">
