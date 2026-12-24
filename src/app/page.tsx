@@ -51,12 +51,12 @@ const faqs = [
 const SHOW_FAQ = false;
 
 const reasons: { icon: ReasonIconName; title: string; text: string }[] = [
-  { icon: "evidence", title: "Real-time Analytics", text: "Get instant insights into your asset performance with our powerful analytics dashboard." },
-  { icon: "reviewed", title: "Enhanced Security", text: "Keep your asset data secure with our enterprise-grade security protocols." },
-  { icon: "phone", title: "Rapid Deployment", text: "Get up and running quickly with our streamlined implementation process." },
-  { icon: "layers", title: "Global Accessibility", text: "Access your asset data from anywhere in the world, on any device." },
-  { icon: "service", title: "Team Collaboration", text: "Collaborate seamlessly with your team members on asset management tasks." },
-  { icon: "standards", title: "Customizable Workflows", text: "Tailor the platform to match your specific asset management processes." },
+  { icon: "evidence", title: "Real-time analytics", text: "Get instant insights into your asset performance with our powerful analytics dashboard." },
+  { icon: "reviewed", title: "Enhanced security", text: "Keep your asset data secure with our enterprise-grade security protocols." },
+  { icon: "phone", title: "Rapid deployment", text: "Get up and running quickly with our streamlined implementation process." },
+  { icon: "layers", title: "Global accessibility", text: "Access your asset data from anywhere in the world, on any device." },
+  { icon: "service", title: "Team collaboration", text: "Collaborate seamlessly with your team members on asset management tasks." },
+  { icon: "standards", title: "Customizable workflows", text: "Tailor the platform to match your specific asset management processes." },
 ];
 
 export default function HomePage() {
@@ -102,7 +102,7 @@ export default function HomePage() {
         <p className="font-mono text-xs tracking-[0.22em] text-orange-btn uppercase">Our services</p>
         <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
           <H2 id="services-title" className="max-w-[20ch]">
-            Delivering Smart Solutions and Services
+            Delivering smart solutions and services
           </H2>
           <TextLink href="/services">All services</TextLink>
         </div>
@@ -209,7 +209,7 @@ export default function HomePage() {
         <p className="font-mono text-xs tracking-[0.22em] text-white/60 uppercase">Why choose us</p>
         <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-end">
           <H2 id="why-title" className="lg:col-span-6">
-            Why InfiniCity Labs Delivers Excellence
+            Why InfiniCity Labs delivers excellence
           </H2>
           <Lead tone="navy" className="lg:col-span-5 lg:col-start-8">
             Our unique combination of research-driven expertise, proven technology solutions, and deep understanding of infrastructure, mobility, and smart systems

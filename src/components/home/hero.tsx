@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 /** One slow zoom and drift across the photo; it runs back and forth while the page is open. */
-const ZOOM_MS = 18000;
+const ZOOM_MS = 16000;
 
 const image = {
   src: "/media/hero/turnflow.webp",
@@ -167,7 +167,7 @@ export default function Hero() {
         }
         @keyframes hero-kb {
           from { transform: scale(1) translate(0, 0); }
-          to { transform: scale(1.08) translate(-1.5%, -1%); }
+          to { transform: scale(1.15) translate(-2.5%, -1.5%); }
         }
       `}</style>
     </section>
