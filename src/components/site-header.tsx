@@ -146,7 +146,7 @@ export default function SiteHeader() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-          solid ? "border-white/[0.08] bg-[#12151c]" : "border-transparent bg-transparent",
+          solid ? "border-white/[0.08] bg-navy" : "border-transparent bg-transparent",
         )}
         onPointerLeave={hoverLeave}
         onPointerEnter={hoverStay}

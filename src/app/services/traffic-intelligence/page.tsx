@@ -10,7 +10,7 @@ import { PhotoHero } from "@/components/site/photo-hero";
 const s = getService("traffic-intelligence");
 
 export const metadata: Metadata = {
-  title: "Traffic intelligence assessment and analysis",
+  title: "Transportation intelligence assessment and analysis",
   description:
     "Intersection safety audits with TTC and PET, signal retiming and coordination, maintenance prioritization and network performance reporting.",
   alternates: { canonical: s.href },
@@ -53,8 +53,8 @@ export default function TrafficIntelligencePage() {
         photo={{ src: "/hero/road-2.webp", alt: "A busy city intersection with turning traffic, seen from directly above", position: "50% 50%" }}
         section="Services"
         sectionHref="/services"
-        crumb="Traffic intelligence"
-        title="Traffic intelligence assessment and analysis"
+        crumb="Transportation intelligence"
+        title="Transportation intelligence assessment and analysis"
         lead="Where the risk is, how the network is performing and where the next dollar should go."
         cta={{ label: "Discuss a study", href: "/contact" }}
       />

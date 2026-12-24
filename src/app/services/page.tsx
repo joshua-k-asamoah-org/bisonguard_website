@@ -9,7 +9,7 @@ import { PhotoHero } from "@/components/site/photo-hero";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Roadway data collection, traffic data collection, traffic intelligence and traffic management for transportation agencies, municipalities and engineering firms.",
+    "Roadway data collection, traffic data collection, transportation intelligence and traffic management for transportation agencies, municipalities and engineering firms.",
   alternates: { canonical: "/services" },
 };
 

@@ -5,7 +5,7 @@ import { Accordion } from "@/components/site/motion-bits";
 import { Testimonials } from "@/components/site/proof";
 import { Reveal } from "@/components/motion";
 import Link from "next/link";
-import { ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
+import { ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { services } from "@/content/catalog";
 import { ReasonIcon, ServiceIcon, type ReasonIconName } from "@/components/site/service-icons";
 import { approach, clients } from "@/content/company";
@@ -51,36 +51,12 @@ const faqs = [
 const SHOW_FAQ = false;
 
 const reasons: { icon: ReasonIconName; title: string; text: string }[] = [
-  {
-    icon: "reviewed",
-    title: "Reviewed by engineers",
-    text: "Every detection, rating and count is checked by a trained reviewer or an engineer before it is delivered.",
-  },
-  {
-    icon: "standards",
-    title: "Built on the standards you use",
-    text: "Pavement is rated in line with ASTM D6433, signs are coded to the MUTCD and vehicles are classified in the 13 FHWA classes.",
-  },
-  {
-    icon: "phone",
-    title: "No special survey vehicle",
-    text: "A mounted camera, a crew's smartphone running RoadLogger or your existing traffic cameras collect the data.",
-  },
-  {
-    icon: "evidence",
-    title: "Evidence behind every number",
-    text: "Each result links to the video frame or clip it came from, so any figure can be checked before it is shared.",
-  },
-  {
-    icon: "layers",
-    title: "GIS-ready deliverables",
-    text: "Condition maps, asset inventories and counts arrive as layers and reports for the systems you already use.",
-  },
-  {
-    icon: "service",
-    title: "A service or your own software",
-    text: "We can run the study for you, or your staff can use AdAMS, TMC, RoadLogger and Turnflow in-house.",
-  },
+  { icon: "evidence", title: "Real-time Analytics", text: "Get instant insights into your asset performance with our powerful analytics dashboard." },
+  { icon: "reviewed", title: "Enhanced Security", text: "Keep your asset data secure with our enterprise-grade security protocols." },
+  { icon: "phone", title: "Rapid Deployment", text: "Get up and running quickly with our streamlined implementation process." },
+  { icon: "layers", title: "Global Accessibility", text: "Access your asset data from anywhere in the world, on any device." },
+  { icon: "service", title: "Team Collaboration", text: "Collaborate seamlessly with your team members on asset management tasks." },
+  { icon: "standards", title: "Customizable Workflows", text: "Tailor the platform to match your specific asset management processes." },
 ];
 
 export default function HomePage() {
@@ -88,10 +64,46 @@ export default function HomePage() {
     <>
       <Hero />
 
+      {/* About us */}
+      <Section tone="white" labelledBy="about-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-7">
+            <p className="font-mono text-xs tracking-[0.22em] text-orange-btn uppercase">About us</p>
+            <H2 id="about-title" className="mt-4">
+              A smart infrastructure company
+            </H2>
+            <div className="mt-6 space-y-5 text-[1.0625rem] leading-relaxed text-ink-2">
+              <p>
+                InfiniCity Labs provides automated data collection, AI-driven analysis and engineering consulting for transportation agencies and municipalities. We
+                bring engineering expertise and artificial intelligence together to solve complex challenges across transportation infrastructure and mobility.
+              </p>
+              <p>
+                Our work turns everyday field data into reliable insight. That includes infrastructure condition assessments, asset inventories, traffic and mobility
+                data, and safety analysis, delivered through platforms built for the people who manage transportation networks. With current, objective information in
+                hand, agencies can plan maintenance with confidence, direct limited budgets where they matter most, and build transportation systems that are safer and
+                more efficient for everyone who depends on them.
+              </p>
+            </div>
+          </div>
+          <Reveal className="lg:col-span-4 lg:col-start-9">
+            <div className="border border-orange/25 bg-orange/[0.06] p-7 sm:p-9">
+              <p className="font-mono text-xs tracking-[0.22em] text-orange-btn uppercase">Our mission</p>
+              <p className="mt-5 text-[1.1875rem] leading-relaxed text-ink">
+                To advance how transportation infrastructure is measured, managed and improved, using data analytics, digital twins and intelligent systems that help
+                communities build networks that are safer, more efficient and more sustainable.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </Section>
+
       {/* Services */}
       <Section tone="mist" labelledBy="services-title">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <H2 id="services-title">Four services, from the field to the engineering report</H2>
+        <p className="font-mono text-xs tracking-[0.22em] text-orange-btn uppercase">Our services</p>
+        <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
+          <H2 id="services-title" className="max-w-[20ch]">
+            Delivering Smart Solutions and Services
+          </H2>
           <TextLink href="/services">All services</TextLink>
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-2">
@@ -104,8 +116,7 @@ export default function HomePage() {
                     {s.name}
                   </Link>
                 </h3>
-                <p className="mt-3 max-w-[36rem] text-[0.9375rem] leading-relaxed text-ink-2 sm:text-base">{s.summary}</p>
-                <Ticks items={s.covers} className="mt-5" />
+                <p className="mt-3 max-w-[36rem] text-[0.9375rem] leading-relaxed text-ink-2 sm:text-base">{s.overview}</p>
               </article>
             </Reveal>
           ))}
@@ -180,7 +191,7 @@ export default function HomePage() {
       <Section tone="white" labelledBy="clients-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <H2 id="clients-title">Serving public agencies and the firms that support them</H2>
+            <H2 id="clients-title">Who we serve</H2>
           </div>
           <ul className="border-t border-rule lg:col-span-8">
             {clients.map((c) => (
@@ -198,11 +209,11 @@ export default function HomePage() {
         <p className="font-mono text-xs tracking-[0.22em] text-white/60 uppercase">Why choose us</p>
         <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-end">
           <H2 id="why-title" className="lg:col-span-6">
-            Why InfiniCity Labs delivers excellence
+            Why InfiniCity Labs Delivers Excellence
           </H2>
           <Lead tone="navy" className="lg:col-span-5 lg:col-start-8">
-            Research-driven engineering, software we build ourselves and a person checking every result. That is how field data becomes numbers an agency can act
-            on.
+            Our unique combination of research-driven expertise, proven technology solutions, and deep understanding of infrastructure, mobility, and smart systems
+            enables us to deliver practical services that transform how cities manage their infrastructure, mobility, and smart systems.
           </Lead>
         </div>
         <ul className="mt-14 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">

@@ -105,7 +105,7 @@ export default function Hero() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-[4] bg-[#12151c]/70 md:hidden"
+        className="pointer-events-none absolute inset-0 z-[4] bg-navy/70 md:hidden"
       />
 
       {/* Copy */}

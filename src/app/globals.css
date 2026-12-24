@@ -7,7 +7,7 @@
  */
 @theme {
   --color-deep: #0d1015;
-  --color-bg: #12151b;
+  --color-bg: #172036;
   --color-surface: #1a1e25;
   --color-surface-2: #242a34;
   --color-line: #2c323c;
@@ -35,9 +35,9 @@
   --color-ink: #12151c;
   --color-ink-2: #444c5a;
   --color-ink-3: #5f6776;
-  --color-navy: #12151c;
-  --color-navy-2: #1b1f28;
-  --color-navy-3: #2a2f3b;
+  --color-navy: #172036;
+  --color-navy-2: #1f2942;
+  --color-navy-3: #2e3954;
   --color-orange: #ff5f1f;
   /* Buttons with white text: #cc4410 is 4.8:1 with white, hover #b03a0b */
   --color-orange-btn: #cc4410;

@@ -16,6 +16,8 @@ export type Service = {
   line: string;
   /** Two sentences for overviews */
   summary: string;
+  /** Longer paragraph for the home page */
+  overview: string;
   covers: string[];
   deliverables: string;
   image: Img;
@@ -31,6 +33,8 @@ export const services: Service[] = [
     line: "Pavement condition, roadway assets and field reporting, collected and rated",
     summary:
       "Pavement condition surveys rated to ASTM D6433, roadway asset inventories with MUTCD sign codes, and smartphone collection with RoadLogger. Every result is checked by an engineer before it reaches you.",
+    overview:
+      "We collect and process roadway data as often as your drives happen, not once a year. Capture is flexible: RoadLogger turns a smartphone into a survey tool, and our processing works with the camera setup that best fits each network and project. Computer vision then rates pavement surfaces and catalogs signs, markings and other roadside assets. The result is an up-to-date, objective picture of your roads, ready to guide maintenance planning and investment.",
     covers: ["Pavement condition surveys and PCI", "Asset extraction and sign inventories", "RoadLogger mobile data collection"],
     deliverables: "PCI by segment, a geolocated asset inventory, distress and asset imagery, GIS layers and a network condition report.",
     image: {
@@ -49,6 +53,8 @@ export const services: Service[] = [
     line: "Turning movement counts, vehicle classes, pedestrians, speed and queues",
     summary:
       "Video-based counts at intersections and along corridors, from your existing cameras or our temporary deployments. Turning movements in 15-minute intervals, FHWA vehicle classes, pedestrian and bicycle volumes, speed, delay and queues.",
+    overview:
+      "We turn video into detailed traffic data for intersections and corridors, from cameras already in place or setups deployed for the study. Every road user is detected, classified and tracked, producing turning movement counts, vehicle classification, pedestrian and bicycle volumes, speeds, delay and queue lengths. Results are reported in standard count intervals and vehicle classes that match the local practice of each market.",
     covers: ["Turning movement counts", "FHWA 13-category classification", "Pedestrian, bicycle, speed and queue studies"],
     deliverables: "Count summaries, annotated video and technical memoranda.",
     image: {
@@ -61,12 +67,14 @@ export const services: Service[] = [
   {
     slug: "traffic-intelligence",
     href: "/services/traffic-intelligence",
-    name: "Traffic intelligence assessment and analysis",
-    short: "Traffic intelligence and analysis",
+    name: "Transportation intelligence assessment and analysis",
+    short: "Transportation intelligence and analysis",
     group: "Traffic",
     line: "Safety audits, signal retiming, maintenance priorities and network reporting",
     summary:
       "We combine pavement, asset, traffic and safety data to find where the risk is and where the money should go. Findings arrive as reports and dashboards your decision makers can use directly.",
+    overview:
+      "We bring pavement, asset, traffic and safety data together to show where the risks are and where investment will do the most good. Our analysis covers intersection safety reviews, signal timing and coordination, maintenance prioritization and network performance tracking. Findings come back as clear reports and dashboards that decision makers can act on directly.",
     covers: ["Intersection safety audits", "Signal retiming and coordination", "Maintenance prioritization and performance reporting"],
     deliverables: "Technical reports, prioritized recommendations and performance dashboards.",
     image: {
@@ -85,6 +93,8 @@ export const services: Service[] = [
     line: "Live and recorded camera monitoring, automated studies and safety events",
     summary:
       "We set up and run the Traffic Management Control System on your camera network: live and recorded feeds, intersection operations monitoring, automated turning movement counts and safety event review.",
+    overview:
+      "Our Traffic Management Control System brings an agency's traffic cameras into one view, with a live camera wall and an interactive camera map for monitoring intersection operations. Recordings can be scheduled or captured when incidents happen, and computer vision turns that footage into automated traffic counts and flags safety events for review. The system can connect to an existing camera network or be deployed with new cameras where coverage is limited or doesn't exist.",
     covers: ["Live camera wall and camera map", "Scheduled and incident recordings", "Automated counts and safety event review"],
     deliverables: "A configured TMC workspace, recordings, traffic studies and event reports for your operations team.",
     image: {
