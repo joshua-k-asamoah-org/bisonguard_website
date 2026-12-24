@@ -63,7 +63,7 @@ export const nav: NavItem[] = [
     label: "About",
     href: "/about",
     panel: {
-      intro: "A smart infrastructure company in Fargo, North Dakota, spun out of the SMART Lab at North Dakota State University.",
+      intro: "A smart infrastructure company serving transportation agencies and municipalities.",
       all: { label: "About InfiniCity Labs", href: "/about" },
       groups: [
         {
@@ -71,7 +71,7 @@ export const nav: NavItem[] = [
             { label: "About us", href: "/about", description: "Who we are, where we come from and how we work" },
             { label: "Our approach", href: "/approach", description: "The four steps of every engagement" },
             { label: "Who we serve", href: "/who-we-serve", description: "State DOTs, local agencies, MPOs and engineering firms" },
-            { label: "Contact", href: "/contact", description: "Fargo, North Dakota. Mon to Fri, 8:00 AM to 5:00 PM CT" },
+            { label: "Contact", href: "/contact", description: "Mon to Fri, 8:00 AM to 5:00 PM CT" },
           ],
         },
       ],

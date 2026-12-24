@@ -115,10 +115,6 @@ export default function ResearchPage() {
           </div>
           <dl className="grid gap-6 border-t border-ink/20 pt-6 sm:grid-cols-2 lg:col-span-6">
             <div>
-              <dt className="text-sm text-ink-3">Origin</dt>
-              <dd className="mt-1 font-medium text-ink">SMART Lab, North Dakota State University</dd>
-            </div>
-            <div>
               <dt className="text-sm text-ink-3">Fields</dt>
               <dd className="mt-1 font-medium text-ink">Computer vision and transportation engineering</dd>
             </div>

@@ -43,7 +43,5 @@ export const approach = [
 ];
 
 export const office = {
-  city: "Fargo, North Dakota",
   hours: "Mon to Fri, 8:00 AM to 5:00 PM CT",
-  origin: "SMART Lab, North Dakota State University",
 };

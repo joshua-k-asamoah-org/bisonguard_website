@@ -10,13 +10,11 @@ import { PhotoHero } from "@/components/site/photo-hero";
 export const metadata: Metadata = {
   title: "About us",
   description:
-    "InfiniCity Labs is a smart infrastructure company in Fargo, North Dakota, spun out of the SMART Lab at North Dakota State University.",
+    "InfiniCity Labs is a smart infrastructure company: automated data collection, AI-driven analysis and engineering consulting for transportation agencies and municipalities.",
   alternates: { canonical: "/about" },
 };
 
 const facts = [
-  { k: "Headquarters", v: office.city },
-  { k: "Origin", v: office.origin },
   { k: "Expertise", v: "Pavement, roadway assets, traffic and safety" },
   { k: "Platforms", v: platforms.map((p) => p.name).join(", ") },
 ];
@@ -27,7 +25,7 @@ export default function AboutPage() {
       <PhotoHero
         photo={{ src: "/media/site/meeting.webp", alt: "A team meeting around a long table in a bright office", position: "50% 45%" }}
         section="About"
-        title="A smart infrastructure company from Fargo"
+        title="A smart infrastructure company"
         lead="Automated data collection, AI-driven analysis and engineering consulting for transportation agencies and municipalities."
       />
 
@@ -71,11 +69,11 @@ export default function AboutPage() {
       <Section tone="navy" labelledBy="origin-title">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <H2 id="origin-title" className="lg:col-span-5">
-            Started in a university lab
+            Started in applied research
           </H2>
           <div data-reveal="up" suppressHydrationWarning className="lg:col-span-6 lg:col-start-7">
             <p className="text-xl leading-relaxed text-white/90">
-              The company grew out of applied research at the SMART Lab at North Dakota State University, in computer vision and transportation engineering. The research
+              The company grew out of applied research in computer vision and transportation engineering. The research
               continues, and it is where new capabilities in our platforms start.
             </p>
             <TextLink href="/research" tone="navy" className="mt-6">
@@ -128,13 +126,9 @@ export default function AboutPage() {
       <Section tone="mist" labelledBy="office-title">
         <div className="grid gap-10 lg:grid-cols-12">
           <H2 id="office-title" className="lg:col-span-5">
-            Where to find us
+            How to reach us
           </H2>
-          <dl className="grid gap-8 sm:grid-cols-3 lg:col-span-7">
-            <div>
-              <dt className="text-sm text-ink-3">Office</dt>
-              <dd className="mt-1 font-medium">{office.city}</dd>
-            </div>
+          <dl className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
             <div>
               <dt className="text-sm text-ink-3">Hours</dt>
               <dd className="mt-1 font-medium">{office.hours}</dd>

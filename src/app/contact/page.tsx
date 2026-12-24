@@ -10,7 +10,7 @@ import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Write to InfiniCity Labs in Fargo, North Dakota about a survey, a traffic study, a platform or research.",
+  description: "Write to InfiniCity Labs about a survey, a traffic study, a platform or research.",
   alternates: { canonical: "/contact" },
 };
 
@@ -63,10 +63,6 @@ export default function ContactPage() {
                     {site.email}
                   </a>
                 </dd>
-              </div>
-              <div>
-                <dt className="text-white/65">Office</dt>
-                <dd className="mt-1 text-lg font-medium">{office.city}</dd>
               </div>
               <div>
                 <dt className="text-white/65">Hours</dt>

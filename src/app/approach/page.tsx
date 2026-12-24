@@ -17,7 +17,7 @@ const detail = [
   {
     you: ["The network, corridor or intersections in scope", "The assets or studies you need", "Deadlines and the decision the data feeds"],
     we: ["Confirm the study periods and collection method", "Agree the deliverables and their formats", "Send a plan and a quote"],
-    img: { src: "/media/iri-map-fargo.webp", w: 1140, h: 820, alt: "A map of Fargo with surveyed road segments, used to agree what a survey will cover" },
+    img: { src: "/media/iri-map-fargo.webp", w: 1140, h: 820, alt: "A map with surveyed road segments, used to agree what a survey will cover" },
   },
   {
     you: ["Access to your existing cameras, if we use them", "Any imagery you already hold", "A contact for the field crew"],

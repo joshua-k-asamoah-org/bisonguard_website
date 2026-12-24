@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ClosingCta, H2 } from "@/components/site/ui";
 import { getPlatform, getService } from "@/content/catalog";
 import { clients } from "@/content/company";
-import { QuoteSpotlight, StackCards } from "@/components/site/patterns";
+import { StackCards } from "@/components/site/patterns";
+import { Testimonials } from "@/components/site/proof";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
@@ -131,12 +132,7 @@ export default function WhoWeServePage() {
         </div>
       </section>
 
-      <QuoteSpotlight
-        quote="The quality of research and technological innovation from InfiniCity Labs consistently exceeds expectations. Their asset management solutions have set new standards for infrastructure monitoring and maintenance optimization."
-        name="Elijah Kofi Osei"
-        org="The Greyspaces Ltd."
-        photo={{ src: "/media/site/elijah.webp", alt: "Elijah Kofi Osei" }}
-      />
+      <Testimonials />
 
       <ClosingCta title="Does your organization fit somewhere else?" lead="Tell us what you manage and what you need to know about it. We will tell you honestly whether we can help." />
     </>

@@ -8,13 +8,13 @@ export const real = {
     src: "/images/app/adams-01-fargo-asset-map-sign-R1-4.webp",
     width: 1600,
     height: 1000,
-    alt: "The AdAMS assets map of Fargo: signs found on survey routes, with the record for an R1-4 sign open beside the map, showing its photo, MUTCD code and GPS position",
+    alt: "The AdAMS assets map: signs found on survey routes, with the record for an R1-4 sign open beside the map, showing its photo, MUTCD code and GPS position",
   },
   roc: {
     src: "/images/real/road-operation-center.webp",
     width: 1293,
     height: 727,
-    alt: "The Road Operation Center: defect cases from RoadLogger on a map of Fargo, with open cases, severity and status",
+    alt: "The Road Operation Center: defect cases from RoadLogger on a map, with open cases, severity and status",
   },
   annotate: {
     src: "/images/real/adams-annotate-r3-7-r8-3.webp",
@@ -54,7 +54,7 @@ export const app = {
     src: "/images/app/adams-02-fargo-pavement-condition-iri.webp",
     width: 1600,
     height: 1000,
-    alt: "The AdAMS map of Fargo with the pavement condition layer on: surveyed segments coloured by condition and one segment's IRI value open",
+    alt: "The AdAMS map with the pavement condition layer on: surveyed segments coloured by condition and one segment's IRI value open",
   },
   crack: {
     src: "/images/app/adams-03-crack-detection-frame.webp",

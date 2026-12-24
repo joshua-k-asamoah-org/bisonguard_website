@@ -57,7 +57,7 @@ export default function AdamsPage() {
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <h2 className="t-h2 lg:col-span-6">Every sign, segment and work order on one map</h2>
             <p className="text-[1.0625rem] leading-relaxed text-ink-2 lg:col-span-5 lg:col-start-8">
-              The assets map of Fargo: signs found on survey routes, each with its MUTCD code, its frame and its position. RoadLogger recordings from the field land on
+              The assets map: signs found on survey routes, each with its MUTCD code, its frame and its position. RoadLogger recordings from the field land on
               the same map.
             </p>
           </div>

@@ -35,10 +35,6 @@ export default function SiteFooter() {
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-white/50">Office</dt>
-                <dd className="text-white/80">Fargo, North Dakota</dd>
-              </div>
-              <div>
                 <dt className="text-sm text-white/50">Hours</dt>
                 <dd className="text-white/80">Mon to Fri, 8:00 AM to 5:00 PM CT</dd>
               </div>

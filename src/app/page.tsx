@@ -1,16 +1,14 @@
-import Image from "next/image";
 import Hero from "@/components/home/hero";
 import { PlatformTabs } from "@/components/site/platform-tabs";
 import { DeskAndPhone, real } from "@/components/site/devices";
-import { PciScale, asphaltDistresses } from "@/components/site/figures";
 import { Accordion } from "@/components/site/motion-bits";
-import { QuoteSpotlight } from "@/components/site/patterns";
+import { Testimonials } from "@/components/site/proof";
 import { Reveal } from "@/components/motion";
 import Link from "next/link";
-import { ClosingCta, H2, Lead, Section, Shot, TextLink, Ticks } from "@/components/site/ui";
+import { ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
 import { services } from "@/content/catalog";
-import { ServiceIcon } from "@/components/site/service-icons";
-import { clients } from "@/content/company";
+import { ReasonIcon, ServiceIcon, type ReasonIconName } from "@/components/site/service-icons";
+import { approach, clients } from "@/content/company";
 
 
 
@@ -44,57 +42,46 @@ const faqs = [
     a: "Yes. AdAMS, TMC, RoadLogger and Turnflow are available to agencies that want to run studies and manage their network in-house. We can also run them for you.",
   },
   {
-    q: "Where are you based?",
-    a: "In Fargo, North Dakota. The company spun out of the SMART Lab at North Dakota State University. Our office hours are Monday to Friday, 8:00 AM to 5:00 PM Central.",
+    q: "What are your office hours?",
+    a: "Monday to Friday, 8:00 AM to 5:00 PM Central.",
   },
 ];
 
-const steps = [
+/** The questions section is hidden on the home page for now. Set to true to show it again. */
+const SHOW_FAQ = false;
+
+const reasons: { icon: ReasonIconName; title: string; text: string }[] = [
   {
-    title: "Project scoping",
-    text: "We confirm the network, assets, study periods and objectives with your team.",
-    image: {
-      src: "/media/iri-map-fargo.webp",
-      alt: "A map of Fargo with surveyed road segments coloured by condition and a segment record open",
-      width: 1140,
-      height: 820,
-    },
+    icon: "reviewed",
+    title: "Reviewed by engineers",
+    text: "Every detection, rating and count is checked by a trained reviewer or an engineer before it is delivered.",
   },
   {
-    title: "Field data collection",
-    text: "Vehicle-mounted cameras, phones running RoadLogger or your existing agency cameras capture the data.",
-    image: {
-      src: "/images/real/roadlogger-phone-giffard.webp",
-      alt: "RoadLogger on a phone showing a recorded road frame and its GPS trace",
-      width: 322,
-      height: 700,
-    },
-    phone: true,
+    icon: "standards",
+    title: "Built on the standards you use",
+    text: "Pavement is rated in line with ASTM D6433, signs are coded to the MUTCD and vehicles are classified in the 13 FHWA classes.",
   },
   {
-    title: "AI processing and quality review",
-    text: "Computer vision extracts distresses, assets, counts and conflicts. Engineers validate every result.",
-    image: {
-      src: "/images/real/adams-annotate-r3-7-r8-3.webp",
-      alt: "AdAMS Annotate with two signs on a tree-lined street labelled R3-7 and R8-3 by a reviewer",
-      width: 1285,
-      height: 727,
-    },
+    icon: "phone",
+    title: "No special survey vehicle",
+    text: "A mounted camera, a crew's smartphone running RoadLogger or your existing traffic cameras collect the data.",
   },
   {
-    title: "Analysis and delivery",
-    text: "Condition ratings, inventories, studies and recommendations, in reports and GIS-ready formats.",
-    image: {
-      src: "/images/app/adams-10-dashboard.webp",
-      alt: "The AdAMS dashboard with project, work order, analysis and recording totals above a map of traffic signs",
-      width: 1600,
-      height: 1000,
-    },
+    icon: "evidence",
+    title: "Evidence behind every number",
+    text: "Each result links to the video frame or clip it came from, so any figure can be checked before it is shared.",
+  },
+  {
+    icon: "layers",
+    title: "GIS-ready deliverables",
+    text: "Condition maps, asset inventories and counts arrive as layers and reports for the systems you already use.",
+  },
+  {
+    icon: "service",
+    title: "A service or your own software",
+    text: "We can run the study for you, or your staff can use AdAMS, TMC, RoadLogger and Turnflow in-house.",
   },
 ];
-
-
-
 
 export default function HomePage() {
   return (
@@ -126,36 +113,37 @@ export default function HomePage() {
       </Section>
 
       {/* How a project runs */}
-      <Section tone="navy" labelledBy="steps-title">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <H2 id="steps-title">How a project runs, in four steps</H2>
-          <TextLink href="/approach" tone="navy">
-            Our approach
-          </TextLink>
+      <Section tone="white" labelledBy="steps-title">
+        <p className="font-mono text-xs tracking-[0.22em] text-orange-btn uppercase">Our approach</p>
+        <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
+          <H2 id="steps-title" className="max-w-[18ch]">
+            A structured, four-step engagement.
+          </H2>
+          <TextLink href="/approach">Our approach</TextLink>
         </div>
-        <ol className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 0.06}>
-              <div className="flex aspect-[4/3] items-center justify-center overflow-hidden border border-white/10 bg-navy-2">
-                <Image
-                  src={s.image.src}
-                  alt={s.image.alt}
-                  width={s.image.width}
-                  height={s.image.height}
-                  sizes="(min-width: 1024px) 22vw, (min-width: 768px) 45vw, 100vw"
-                  className={s.phone ? "h-[92%] w-auto translate-y-[18%] object-contain" : "h-full w-full object-cover object-left-top"}
-                />
-              </div>
-              <p className="mt-5 font-mono text-sm text-orange">0{i + 1}</p>
-              <h3 className="mt-1 text-[1.1875rem] font-medium">{s.title}</h3>
-              <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/70">{s.text}</p>
-            </Reveal>
-          ))}
+        <ol className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {approach.map((s, i) => {
+            const last = i === approach.length - 1;
+            return (
+              <Reveal as="li" key={s.title} delay={i * 0.06}>
+                <div className="flex items-center gap-4">
+                  <span
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-mono text-sm text-white bg-navy`}
+                  >
+                    0{i + 1}
+                  </span>
+                  {!last && <span aria-hidden className="hidden flex-1 border-t border-dashed border-ink/30 lg:block" />}
+                </div>
+                <h3 className="mt-7 text-[1.25rem] leading-snug font-medium text-ink">{s.title}</h3>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-2">{s.text}</p>
+              </Reveal>
+            );
+          })}
         </ol>
       </Section>
 
       {/* Platforms */}
-      <Section tone="white" labelledBy="platforms-title">
+      <Section tone="mist" labelledBy="platforms-title">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <H2 id="platforms-title" className="lg:col-span-7">
             The platforms behind the work, available to your agency
@@ -166,73 +154,6 @@ export default function HomePage() {
         </div>
         <div className="mt-12">
           <PlatformTabs />
-        </div>
-      </Section>
-
-      {/* Pavement condition, with the standard */}
-      <Section tone="mist" labelledBy="pci-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <H2 id="pci-title">Pavement condition, rated the way your engineers rate it</H2>
-            <Lead className="mt-6">
-              Our models find and measure surface distress in roadway video. Type, severity and extent are rated in line with ASTM D6433, and every
-              segment gets a Pavement Condition Index that an engineer reviews before delivery.
-            </Lead>
-            <PciScale className="mt-10" />
-          </div>
-          <div className="lg:col-span-7">
-            <Shot
-              src="/media/products/adams/crack-detect.webp"
-              alt="A rural two-lane road seen from the survey vehicle, with cracking in the travel lane outlined by the detection model"
-              width={1320}
-              height={760}
-              className="border border-rule bg-white"
-              sizes="(min-width: 1024px) 55vw, 100vw"
-            />
-            <div className="mt-10 grid gap-8 sm:grid-cols-2">
-              <div>
-                <h3 className="text-base font-medium text-ink">Distresses we rate</h3>
-                <Ticks items={asphaltDistresses} className="mt-4" />
-              </div>
-              <div>
-                <h3 className="text-base font-medium text-ink">What you receive</h3>
-                <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-2">
-                  PCI by segment, GIS-ready condition maps, distress imagery and a network condition report. Repeat surveys show how each segment
-                  changes over time.
-                </p>
-                <TextLink href="/services/roadway-data-collection" className="mt-4">
-                  Pavement condition surveys
-                </TextLink>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      <QuoteSpotlight
-        quote="The quality of research and technological innovation from InfiniCity Labs consistently exceeds expectations. Their asset management solutions have set new standards for infrastructure monitoring and maintenance optimization."
-        name="Elijah Kofi Osei"
-        org="The Greyspaces Ltd."
-        photo={{ src: "/media/site/elijah.webp", alt: "Elijah Kofi Osei" }}
-      />
-
-      {/* Who we serve */}
-      <Section tone="white" labelledBy="clients-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <H2 id="clients-title">Serving public agencies and the firms that support them</H2>
-            <TextLink href="/who-we-serve" className="mt-8">
-              Who we serve
-            </TextLink>
-          </div>
-          <ul className="border-t border-rule lg:col-span-8">
-            {clients.map((c) => (
-              <li key={c.name} className="grid gap-2 border-b border-rule py-6 sm:grid-cols-[16rem_1fr] sm:gap-8">
-                <h3 className="text-[1.125rem] font-medium text-ink">{c.name}</h3>
-                <p className="text-[0.9375rem] leading-relaxed text-ink-2 sm:text-base">{c.line}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </Section>
 
@@ -255,18 +176,62 @@ export default function HomePage() {
         <DeskAndPhone shot={real.roc} phoneAt="right" className="mt-14 lg:mt-16" />
       </Section>
 
-      {/* Questions */}
-      <Section tone="mist" labelledBy="faq-title">
-        <div className="grid gap-12 lg:grid-cols-12">
+      {/* Who we serve */}
+      <Section tone="white" labelledBy="clients-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <H2 id="faq-title">Questions agencies ask us</H2>
-            <TextLink href="/faq" className="mt-8">
-              More questions
-            </TextLink>
+            <H2 id="clients-title">Serving public agencies and the firms that support them</H2>
           </div>
-          <Accordion items={faqs} className="lg:col-span-8" />
+          <ul className="border-t border-rule lg:col-span-8">
+            {clients.map((c) => (
+              <li key={c.name} className="grid gap-2 border-b border-rule py-6 sm:grid-cols-[16rem_1fr] sm:gap-8">
+                <h3 className="text-[1.125rem] font-medium text-ink">{c.name}</h3>
+                <p className="text-[0.9375rem] leading-relaxed text-ink-2 sm:text-base">{c.line}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
+
+      {/* Why choose us */}
+      <Section tone="navy" labelledBy="why-title">
+        <p className="font-mono text-xs tracking-[0.22em] text-white/60 uppercase">Why choose us</p>
+        <div className="mt-4 grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="why-title" className="lg:col-span-6">
+            Why InfiniCity Labs delivers excellence
+          </H2>
+          <Lead tone="navy" className="lg:col-span-5 lg:col-start-8">
+            Research-driven engineering, software we build ourselves and a person checking every result. That is how field data becomes numbers an agency can act
+            on.
+          </Lead>
+        </div>
+        <ul className="mt-14 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {reasons.map((r, i) => (
+            <Reveal as="li" key={r.title} delay={(i % 3) * 0.06} className="group bg-navy p-7 transition-colors duration-300 hover:bg-navy-2 sm:p-9">
+              <ReasonIcon name={r.icon} className="h-16 w-16 text-white" />
+              <h3 className="mt-7 text-[1.1875rem] font-medium">{r.title}</h3>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/70">{r.text}</p>
+            </Reveal>
+          ))}
+        </ul>
+      </Section>
+
+      <Testimonials />
+
+      {/* Questions: hidden for now, see SHOW_FAQ above */}
+      {SHOW_FAQ && (
+        <Section tone="mist" labelledBy="faq-title">
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <H2 id="faq-title">Questions agencies ask us</H2>
+              <TextLink href="/faq" className="mt-8">
+                More questions
+              </TextLink>
+            </div>
+            <Accordion items={faqs} className="lg:col-span-8" />
+          </div>
+        </Section>
+      )}
 
       <ClosingCta />
     </>

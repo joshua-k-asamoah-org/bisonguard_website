@@ -124,7 +124,7 @@ export const platforms: Platform[] = [
     ],
     image: {
       src: "/images/app/adams-01-fargo-asset-map-sign-R1-4.webp",
-      alt: "The AdAMS assets map of Fargo with sign markers along the survey routes and the record for an R1-4 sign open, with its photo, MUTCD code and GPS position",
+      alt: "The AdAMS assets map with sign markers along the survey routes and the record for an R1-4 sign open, with its photo, MUTCD code and GPS position",
       width: 1600,
       height: 1000,
       frame: "browser",

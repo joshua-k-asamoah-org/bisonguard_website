@@ -1,6 +1,8 @@
 /** The one client quote we have permission to show, and the organizations we work with. */
 import Image from "next/image";
+import { Quote } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { H2, Section } from "@/components/site/ui";
 
 const partners = [
   { name: "North Dakota State University", src: "/ndsu.png", w: 1900, h: 900 },
@@ -46,5 +48,40 @@ export function Partners({ className }: { className?: string }) {
         ))}
       </ul>
     </div>
+  );
+}
+
+/** The testimonial band: a heading and one compact quote card, with the photo and name beside the words. */
+export function Testimonials() {
+  return (
+    <Section tone="mist" labelledBy="testimonials-title">
+      <div className="border-l-4 border-orange pl-6 sm:pl-10 lg:pl-14">
+        <p className="font-mono text-xs tracking-[0.22em] text-ink-3 uppercase">Testimonial</p>
+        <H2 id="testimonials-title" className="mt-4 max-w-[26ch]">
+          Trusted by infrastructure and mobility leaders.
+        </H2>
+        <figure className="mt-12 grid max-w-[60rem] gap-8 bg-navy p-8 text-white sm:p-12 md:grid-cols-[11rem_1fr] md:gap-10">
+          <figcaption className="text-center md:text-left">
+            <Image
+              src="/media/site/elijah.webp"
+              alt="Elijah Kofi Osei"
+              width={256}
+              height={256}
+              sizes="8rem"
+              className="mx-auto h-32 w-32 object-cover object-top md:mx-0"
+            />
+            <span className="mt-5 block text-lg font-medium">Elijah Kofi Osei</span>
+            <span className="mt-1 block text-[0.9375rem] text-white/70">The Greyspaces Ltd.</span>
+          </figcaption>
+          <div>
+            <Quote aria-hidden className="h-12 w-12 fill-current text-orange" strokeWidth={0} />
+            <blockquote className="mt-6 text-[1.0625rem] leading-relaxed text-white/90 sm:text-lg">
+              The quality of research and technological innovation from InfiniCity Labs consistently exceeds expectations. Their asset management solutions have set new
+              standards for infrastructure monitoring and maintenance optimization.
+            </blockquote>
+          </div>
+        </figure>
+      </div>
+    </Section>
   );
 }
