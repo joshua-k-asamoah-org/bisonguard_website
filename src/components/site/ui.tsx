@@ -300,28 +300,63 @@ export function PageOpening({
   );
 }
 
-/** Closing call to action: Request a demo and Talk to us. */
+/**
+ * Closing call to action, laid out like the earlier site: a navy panel with the
+ * message on the left and a "Choose your path" box of actions on the right.
+ */
 export function ClosingCta({
-  title = "Ready to start your next project?",
+  title = "Ready to revolutionize your infrastructure management?",
   lead = "Tell us about your network, your schedule and the data you need. We will reply with a plan and a quote.",
 }: {
   title?: string;
   lead?: string;
 }) {
+  const hatch = "repeating-linear-gradient(45deg, #ff5f1f 0 1px, transparent 1px 40px), repeating-linear-gradient(-45deg, #ff5f1f 0 1px, transparent 1px 40px)";
   return (
-    <section aria-labelledby="closing-title" className="bg-navy py-20 text-white lg:py-24">
-      <div className="wrap grid gap-10 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
-          <H2 id="closing-title" className="max-w-[20ch]">
-            {title}
-          </H2>
-          <p data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: "250ms" }} className="mt-5 max-w-[40rem] text-[1.0625rem] leading-relaxed text-white/75 sm:text-lg">{lead}</p>
-        </div>
-        <div data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: "400ms" }} className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-          <Button href="/request-a-demo">Request a demo</Button>
-          <Button href="/contact" kind="outline-light">
-            Talk to us
-          </Button>
+    <section aria-labelledby="closing-title" className="bg-white py-16 lg:py-20">
+      <div className="wrap">
+        <div data-reveal="up" suppressHydrationWarning className="relative overflow-hidden bg-navy p-8 text-white sm:p-12 lg:p-16">
+          <div aria-hidden className="absolute inset-0 opacity-10" style={{ backgroundImage: hatch }} />
+          <div className="relative grid gap-12 md:grid-cols-2 md:items-center">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-orange/40 bg-white/5 px-4 py-2 text-sm font-medium text-white/90">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-orange" />
+                Get started today
+              </p>
+              <h2 id="closing-title" className="mt-6 font-serif text-[1.875rem] leading-[1.15] font-normal tracking-[-0.01em] sm:text-[2.375rem]">
+                {title}
+              </h2>
+              <p className="mt-5 max-w-[34rem] text-[1.0625rem] leading-relaxed text-white/75 sm:text-lg">{lead}</p>
+            </div>
+            <div className="bg-white/10 p-6 sm:p-8">
+              <div className="text-center">
+                <h3 className="text-xl font-semibold">Choose your path</h3>
+                <p className="mt-2 text-sm text-white/70">Start your journey with us today</p>
+              </div>
+              <div className="mt-6 flex flex-col gap-4">
+                <Button href="/request-a-demo" className="min-h-14 w-full">
+                  Request a demo
+                </Button>
+                <Button href="/contact" kind="outline-light" className="min-h-14 w-full">
+                  Talk to us
+                </Button>
+              </div>
+              <div className="mt-6 border-t border-white/15 pt-6 text-center">
+                <p className="text-sm text-white/60">Need help deciding?</p>
+                <div className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
+                  <Link href="/services" className="text-white underline-offset-4 hover:underline">
+                    Our services
+                  </Link>
+                  <Link href="/platforms" className="text-white underline-offset-4 hover:underline">
+                    Our platforms
+                  </Link>
+                  <Link href="/approach" className="text-white underline-offset-4 hover:underline">
+                    Our approach
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
