@@ -7,8 +7,7 @@ import { Reveal } from "@/components/motion";
 import Link from "next/link";
 import { ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { services } from "@/content/catalog";
-import { ServiceIcon } from "@/components/site/service-icons";
-import { BarChart3, Globe, Settings, Shield, Users, Zap } from "lucide-react";
+import { ReasonIcon, ServiceIcon, type ReasonIconName } from "@/components/site/service-icons";
 import { approach, clients } from "@/content/company";
 
 
@@ -51,13 +50,13 @@ const faqs = [
 /** The questions section is hidden on the home page for now. Set to true to show it again. */
 const SHOW_FAQ = false;
 
-const reasons = [
-  { icon: BarChart3, title: "Real-time analytics", text: "Get instant insights into your asset performance with our powerful analytics dashboard." },
-  { icon: Shield, title: "Enhanced security", text: "Keep your asset data secure with our enterprise-grade security protocols." },
-  { icon: Zap, title: "Rapid deployment", text: "Get up and running quickly with our streamlined implementation process." },
-  { icon: Globe, title: "Global accessibility", text: "Access your asset data from anywhere in the world, on any device." },
-  { icon: Users, title: "Team collaboration", text: "Collaborate seamlessly with your team members on asset management tasks." },
-  { icon: Settings, title: "Customizable workflows", text: "Tailor the platform to match your specific asset management processes." },
+const reasons: { icon: ReasonIconName; title: string; text: string }[] = [
+  { icon: "evidence", title: "Real-time analytics", text: "Get instant insights into your asset performance with our powerful analytics dashboard." },
+  { icon: "reviewed", title: "Enhanced security", text: "Keep your asset data secure with our enterprise-grade security protocols." },
+  { icon: "phone", title: "Rapid deployment", text: "Get up and running quickly with our streamlined implementation process." },
+  { icon: "layers", title: "Global accessibility", text: "Access your asset data from anywhere in the world, on any device." },
+  { icon: "service", title: "Team collaboration", text: "Collaborate seamlessly with your team members on asset management tasks." },
+  { icon: "standards", title: "Customizable workflows", text: "Tailor the platform to match your specific asset management processes." },
 ];
 
 export default function HomePage() {
@@ -225,10 +224,8 @@ export default function HomePage() {
               delay={(i % 3) * 0.06}
               className="group border border-white/20 bg-white/5 p-8 transition-[background-color,border-color,transform] duration-300 hover:-translate-y-1 hover:border-orange/60 hover:bg-white/10 motion-reduce:transform-none"
             >
-              <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-orange/20 text-orange transition-colors duration-300 group-hover:bg-orange/30">
-                <r.icon aria-hidden className="h-8 w-8" />
-              </span>
-              <h3 className="mt-6 text-[1.375rem] font-semibold transition-colors duration-300 group-hover:text-orange">{r.title}</h3>
+              <ReasonIcon name={r.icon} className="h-16 w-16 text-white" />
+              <h3 className="mt-7 text-[1.375rem] font-semibold transition-colors duration-300 group-hover:text-orange">{r.title}</h3>
               <p className="mt-4 leading-relaxed text-white/70">{r.text}</p>
             </Reveal>
           ))}
