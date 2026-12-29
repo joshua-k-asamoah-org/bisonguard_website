@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
-import Link from "next/link";
-import { PciScale, asphaltDistresses } from "@/components/site/figures";
-import { DeskAndPhone, Desktop, app, real } from "@/components/site/devices";
-import { OffsetSplit } from "@/components/site/patterns";
-import { ClosingCta, Deliverables, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
+import { DeskAndPhone, app, real } from "@/components/site/devices";
+import { ClosingCta, H2, Lead, Section } from "@/components/site/ui";
 import { AssetIcon } from "@/components/site/asset-icons";
 import { getService } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
@@ -15,36 +12,64 @@ const s = getService("roadway-data-collection");
 export const metadata: Metadata = {
   title: "Roadway data collection and engineering services",
   description:
-    "Pavement condition surveys rated to ASTM D6433, roadway asset inventories with MUTCD sign codes, and smartphone data collection with RoadLogger.",
+    "Roadway data collected on routine drives, with computer vision that finds pavement distress, rates surface condition and catalogs signs, markings and other roadside assets.",
   alternates: { canonical: s.href },
 };
 
-const parts = [
-  { id: "pavement", label: "Pavement condition surveys" },
-  { id: "roadlogger", label: "RoadLogger mobile collection" },
-  { id: "assets", label: "Asset extraction" },
+const img = {
+  signs: {
+    src: "/media/services/roadway/sign-detection.webp",
+    width: 2000,
+    height: 1031,
+    alt: "A survey frame at an intersection with a railroad crossing sign, a yield sign and a two-way arrow sign boxed and labelled by the detection model",
+  },
+  map: {
+    src: "/media/services/roadway/assets-map.webp",
+    width: 1656,
+    height: 972,
+    alt: "An assets map with sign markers along the surveyed streets and the record for a W10-1 sign open, with its photo, code and coordinates",
+  },
+  pothole: {
+    src: "/media/services/roadway/pothole-urban.webp",
+    width: 1180,
+    height: 628,
+    alt: "A survey frame on a city street with a pothole in the road surface boxed by the detection model",
+  },
+};
+
+const steps = [
+  {
+    title: "Capture",
+    text: "Record the network on routine drives with RoadLogger on a smartphone, or with the camera setup suited to the project. Video, location and motion data are captured together.",
+  },
+  {
+    title: "Detect",
+    text: "AI models scan every frame for pavement distress and roadside assets, tagging each finding with its type, location and a reference image.",
+  },
+  {
+    title: "Map",
+    text: "Findings are placed on an interactive map, ready to filter, share with your team and turn into work orders.",
+  },
 ];
 
+const bands = [
+  { name: "Very poor", color: "#c0392b" },
+  { name: "Poor", color: "#e08a2c" },
+  { name: "Fair", color: "#e6c145" },
+  { name: "Good", color: "#8fb04a" },
+  { name: "Very good", color: "#3f7d3a" },
+];
+
+/** `icon` is the drawing's name in AssetIcon; `name` is what the page shows. */
 const assetTypes = [
-  { name: "Traffic signs", note: "MUTCD code, location, facing and visual condition" },
-  { name: "Pavement markings", note: "Type and visible wear" },
-  { name: "Signals and control cabinets", note: "Location at each intersection" },
-  { name: "Guardrails", note: "Runs located along the segment" },
-  { name: "Curb ramps", note: "Location at each crossing" },
-  { name: "Sidewalks", note: "Presence along the segment" },
-  { name: "Streetlights", note: "Location of each pole" },
-  { name: "Storm drains", note: "Location of each inlet" },
-];
-
-const deliverables = [
-  { what: "Pavement Condition Index by segment", from: "Pavement survey" },
-  { what: "GIS-ready condition maps", from: "Pavement survey" },
-  { what: "Distress imagery for every rated segment", from: "Pavement survey" },
-  { what: "Network condition report", from: "Pavement survey" },
-  { what: "Geolocated asset inventory with GIS layers", from: "Asset extraction" },
-  { what: "A reference image for every asset", from: "Asset extraction" },
-  { what: "Synchronized field recordings", from: "RoadLogger" },
-  { what: "Mapped defect cases and an operations dashboard", from: "RoadLogger" },
+  { icon: "Traffic signs", name: "Traffic signs", note: "Sign type, location, facing and visible condition" },
+  { icon: "Pavement markings", name: "Pavement markings", note: "Type and visible wear" },
+  { icon: "Signals and control cabinets", name: "Signals and cabinets", note: "Location at each intersection" },
+  { icon: "Guardrails", name: "Guardrails and barriers", note: "Runs located along each segment" },
+  { icon: "Curb ramps", name: "Curb ramps", note: "Location at each crossing" },
+  { icon: "Sidewalks", name: "Sidewalks", note: "Presence along each segment" },
+  { icon: "Streetlights", name: "Streetlights", note: "Location of each pole" },
+  { icon: "Storm drains", name: "Drainage inlets", note: "Location of each inlet" },
 ];
 
 const faqs = [
@@ -68,154 +93,121 @@ export default function RoadwayPage() {
         cta={{ label: "Ask for a survey quote", href: "/contact" }}
       />
 
-      <section className="bg-white py-16 text-ink [color-scheme:light] lg:py-24">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="t-h2">Every detection checked before it is delivered</h2>
-            <p className="mt-5 text-[1.0625rem] leading-relaxed text-ink-2">
-              Survey video comes from a mounted camera or a crew&apos;s phone. Our models find the signs, assets and distresses in it, and a reviewer confirms each one in
-              the annotation tool, as with the two signs labelled R3-7 and R8-3 here.
-            </p>
-          </div>
-          <div className="lg:col-span-8">
-            <DeskAndPhone shot={real.annotate} phoneAt="left" light sizes="(min-width: 1024px) 760px, 100vw" />
-          </div>
-        </div>
-      </section>
       {/* /HERO */}
 
-      <nav aria-label="On this page" className="sticky top-16 z-20 border-b border-rule bg-white/95 backdrop-blur [color-scheme:light]">
-        <ul className="wrap flex gap-6 overflow-x-auto text-sm font-medium whitespace-nowrap text-ink-2 sm:gap-10">
-          {parts.map((p) => (
-            <li key={p.id}>
-              <a href={`#${p.id}`} className="inline-flex min-h-12 items-center hover:text-ink">
-                {p.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {/* Pavement */}
-      <Section id="pavement" labelledBy="pavement-title" className="scroll-mt-32">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <H2 id="pavement-title">Pavement condition surveys</H2>
-            <Lead className="mt-5">
-              Network-level condition data for maintenance planning and capital programming. We drive the network with a mounted camera, our models find and measure
-              surface distress in the video, and every segment gets a Pavement Condition Index that an engineer reviews before delivery.
-            </Lead>
-            <Ticks
-              className="mt-7"
-              items={[
-                "Cracking, potholes, patching and other surface distress detected automatically",
-                "Distress type, severity and extent rated in line with ASTM D6433",
-                "Segment-level PCI mapped in GIS",
-                "Repeat surveys that show how each segment is ageing",
-              ]}
-            />
-            <Deliverables className="mt-8">PCI by segment, GIS-ready condition maps, distress imagery and a network condition report.</Deliverables>
-          </div>
-          <div className="lg:col-span-6">
-            <PciScale />
-          </div>
+      {/* What the service is, and the three steps */}
+      <Section labelledBy="intro-title">
+        <p className="font-mono text-xs tracking-[0.22em] text-orange-btn uppercase">Roadway data collection and engineering services</p>
+        <div className="mt-4 grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <H2 id="intro-title" className="lg:col-span-6">
+            Know what is on your roads, and the condition it is in
+          </H2>
+          <Lead className="lg:col-span-6">
+            We collect and process roadway data as often as your drives happen, not once a year. Capture is flexible: RoadLogger turns a smartphone into a survey tool,
+            and our processing works with the camera setup that best fits each network and project. Computer vision then finds pavement distress, rates surface
+            condition and catalogs signs, markings and other roadside assets, giving you an up-to-date, objective picture of your network to guide maintenance
+            planning and investment.
+          </Lead>
         </div>
-
-        <div className="mt-20 grid gap-10 lg:grid-cols-12 lg:items-start">
-          <figure className="lg:col-span-8">
-            <div className="overflow-hidden border border-rule shadow-frame">
-              <Image src={app.crack.src} alt={app.crack.alt} width={app.crack.width} height={app.crack.height} sizes="(min-width: 1024px) 60vw, 100vw" className="block h-auto w-full" />
+        <ol data-reveal="stagger" suppressHydrationWarning className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+          <li style={{ ["--i" as string]: 0 }}>
+            <div className="flex aspect-[16/10] items-center">
+              <DeskAndPhone shot={real.annotate} phoneAt="left" light sizes="(min-width: 768px) 30vw, 100vw" className="w-full" />
             </div>
+            <StepText n={1} {...steps[0]} />
+          </li>
+          <li style={{ ["--i" as string]: 1 }}>
+            <div className="relative aspect-[16/10] overflow-hidden border border-rule">
+              <Image src={img.signs.src} alt={img.signs.alt} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover object-[78%_50%]" />
+            </div>
+            <StepText n={2} {...steps[1]} />
+          </li>
+          <li style={{ ["--i" as string]: 2 }}>
+            <div className="relative aspect-[16/10] overflow-hidden border border-rule">
+              <Image src={img.map.src} alt={img.map.alt} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover object-right" />
+            </div>
+            <StepText n={3} {...steps[2]} />
+          </li>
+        </ol>
+      </Section>
+
+      {/* Pavement distress detection */}
+      <Section tone="mist" labelledBy="distress-title">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <H2 id="distress-title" className="lg:col-span-5">
+            Pavement distress detection
+          </H2>
+          <Lead className="lg:col-span-6 lg:col-start-7">
+            Our models identify common surface distresses, including cracking, potholes, patching and surface wear, on city streets and rural highways alike. Each
+            detection carries its type, location and an image, so crews know what they will find before they arrive.
+          </Lead>
+        </div>
+        <div className="mt-12 grid gap-8 md:grid-cols-2">
+          <figure data-reveal="up" suppressHydrationWarning>
+            <div className="relative aspect-[16/9] overflow-hidden border border-rule">
+              <Image src={img.pothole.src} alt={img.pothole.alt} fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover" />
+            </div>
+            <figcaption className="mt-3 text-sm text-ink-3">Pothole detected on an urban street</figcaption>
           </figure>
-          <div className="lg:col-span-4">
-            <h3 className="text-sm font-medium text-ink">Asphalt distresses we rate</h3>
-            <ol data-reveal="stagger" suppressHydrationWarning className="mt-4 border-t border-rule">
-              {asphaltDistresses.map((d, i) => (
-                <li key={d} style={{ ["--i" as string]: i }} className="flex gap-4 border-b border-rule py-3 text-[0.9375rem] text-ink-2">
-                  <span className="w-5 font-mono text-ink-3">{i + 1}</span>
-                  {d}
+          <figure data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: "120ms" }}>
+            <div className="relative aspect-[16/9] overflow-hidden border border-rule">
+              <Image src={app.crack.src} alt={app.crack.alt} fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover" />
+            </div>
+            <figcaption className="mt-3 text-sm text-ink-3">Longitudinal cracking detected on a rural highway</figcaption>
+          </figure>
+        </div>
+      </Section>
+
+      {/* Pavement condition assessment */}
+      <Section labelledBy="condition-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5">
+            <H2 id="condition-title">Pavement condition assessment</H2>
+            <Lead className="mt-5">
+              Detected distress is rolled up into a condition score for every road segment. Scores can follow the rating index your agency already uses, so results
+              fit existing pavement management practice, and repeat surveys show how each segment changes over time.
+            </Lead>
+          </div>
+          <figure className="lg:col-span-6 lg:col-start-7">
+            <figcaption className="flex items-baseline justify-between text-base font-medium text-ink">
+              <span>Segment condition score</span>
+              <span className="font-normal text-ink-3">0 to 100</span>
+            </figcaption>
+            <ol className="mt-4 grid grid-cols-5 gap-0.5">
+              {bands.map((b) => (
+                <li key={b.name}>
+                  <span aria-hidden className="block h-3.5" style={{ background: b.color }} />
+                  <span className="mt-2 block text-center text-xs text-ink-2 sm:text-sm">{b.name}</span>
                 </li>
               ))}
             </ol>
-          </div>
+            <p className="mt-5 text-sm text-ink-3">Illustrative scale. Bands and thresholds follow the index used in each market.</p>
+          </figure>
         </div>
-
-        <Desktop shot={app.pavement} sizes="(min-width: 1280px) 1000px, 100vw" className="mx-auto mt-20 max-w-5xl" />
       </Section>
 
-      {/* RoadLogger: the screen pushed over a navy block */}
-      <section id="roadlogger" aria-labelledby="rl-title" className="scroll-mt-32 bg-mist py-20 text-ink [color-scheme:light] lg:py-28">
-        <div className="wrap">
-          <OffsetSplit flip media={<Desktop shot={app.rocDashboard} sizes="(min-width: 1024px) 60vw, 100vw" />}>
-            <H2 id="rl-title">RoadLogger mobile data collection</H2>
-            <p className="mt-5 text-[1.0625rem] leading-relaxed text-white/80">
-              A standard smartphone becomes a roadway data collection instrument. Crews record geotagged video, GPS and motion data on the drives they already make, and
-              each defect they report becomes a case in the Road Operation Center.
-            </p>
-            <Ticks
-              tone="navy"
-              className="mt-6"
-              items={["Video, GPS, accelerometer and gyroscope from the phone", "Automatic cloud sync and shared project libraries", "Cases ranked by severity, with an action queue"]}
-            />
-            <TextLink href="/platforms/roadlogger" tone="navy" className="mt-6">
-              How RoadLogger works
-            </TextLink>
-          </OffsetSplit>
+      {/* Asset extraction and inventory */}
+      <Section tone="mist" labelledBy="assets-title">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <H2 id="assets-title" className="lg:col-span-5">
+            Asset extraction and inventory
+          </H2>
+          <Lead className="lg:col-span-6 lg:col-start-7">
+            We extract roadside assets from collected video and build a geolocated inventory. Every asset is recorded with its type, coordinates and a reference
+            image, and signs are coded to the standard used in your region.
+          </Lead>
         </div>
-      </section>
-
-      {/* Assets: the asset types arrive one after another */}
-      <Section id="assets" labelledBy="assets-title" className="scroll-mt-32">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <H2 id="assets-title">Asset extraction</H2>
-            <Lead className="mt-5">
-              We pull roadway assets out of collected video and imagery and deliver a geolocated inventory. Each sign gets its MUTCD code, coordinates and a reference
-              image, and a trained reviewer checks every detection.
-            </Lead>
-            <Deliverables className="mt-8">A geolocated asset inventory, reference imagery for every asset and GIS layers.</Deliverables>
+        <div className="mt-12 grid gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+          <div data-reveal="up" suppressHydrationWarning className="relative aspect-[1656/972] overflow-hidden border border-rule bg-white lg:col-span-7 lg:aspect-auto lg:min-h-[30rem]">
+            <Image src={img.map.src} alt={img.map.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover object-right" />
           </div>
-          <ul data-reveal="stagger" suppressHydrationWarning className="grid grid-cols-1 gap-px bg-rule sm:grid-cols-2 lg:col-span-7">
+          <ul data-reveal="stagger" suppressHydrationWarning className="grid grid-cols-1 gap-px border border-rule bg-rule sm:auto-rows-fr sm:grid-cols-2 lg:col-span-5">
             {assetTypes.map((a, i) => (
-              <li key={a.name} style={{ ["--i" as string]: i }} className="flex items-start gap-5 bg-white p-5">
-                <AssetIcon name={a.name} className="shrink-0 text-ink" />
+              <li key={a.name} style={{ ["--i" as string]: i }} className="flex items-center gap-4 bg-white px-5 py-5">
+                <AssetIcon name={a.icon} className="shrink-0 text-ink" />
                 <div>
-                  <p className="font-serif text-lg font-bold text-ink">{a.name}</p>
-                  <p className="mt-1 text-[0.9375rem] text-ink-2">{a.note}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="mt-16 grid gap-8 lg:grid-cols-2 lg:gap-10">
-          <Desktop shot={real.assetsMap} sizes="(min-width: 1024px) 600px, 100vw" />
-          <div data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: "120ms" }} className="lg:mt-16">
-            <Desktop shot={app.signInventory} sizes="(min-width: 1024px) 600px, 100vw" />
-          </div>
-        </div>
-      </Section>
-
-      {/* What arrives: a plain list */}
-      <Section tone="navy" labelledBy="out-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <H2 id="out-title">What arrives at the end</H2>
-            <p className="mt-6 text-white/70">
-              Everything is also available in{" "}
-              <Link href="/platforms/adams" className="ulink font-medium text-white">
-                AdAMS
-              </Link>
-              , where your team can open each segment, sign and case with the frame it came from.
-            </p>
-            <Desktop shot={app.report} sizes="(min-width: 1024px) 380px, 100vw" className="mt-10 max-w-md" />
-          </div>
-          <ul data-reveal="stagger" suppressHydrationWarning className="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
-            {deliverables.map((d, i) => (
-              <li key={d.what} style={{ ["--i" as string]: i }} className="flex gap-4 border-t border-white/15 py-5">
-                <span className="mt-2 h-2 w-2 shrink-0 bg-orange" aria-hidden />
-                <div>
-                  <p className="font-medium">{d.what}</p>
-                  <p className="mt-1 text-sm text-white/60">{d.from}</p>
+                  <p className="text-base leading-snug font-semibold text-ink">{a.name}</p>
+                  <p className="mt-1 text-sm leading-snug text-ink-2">{a.note}</p>
                 </div>
               </li>
             ))}
@@ -223,7 +215,7 @@ export default function RoadwayPage() {
         </div>
       </Section>
 
-      <Section tone="mist" labelledBy="sfaq-title">
+      <Section tone="white" labelledBy="sfaq-title">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <H2 id="sfaq-title">Questions about roadway surveys</H2>
@@ -233,6 +225,18 @@ export default function RoadwayPage() {
       </Section>
 
       <ClosingCta title="Tell us about your network" lead="Send us the area, the asset types and the timeline. We will reply with a plan for the survey and a quote." />
+    </>
+  );
+}
+
+function StepText({ n, title, text }: { n: number; title: string; text: string }) {
+  return (
+    <>
+      <h3 className="mt-6 flex items-baseline gap-3 font-serif text-xl font-bold text-ink">
+        <span className="font-mono text-xs font-normal text-orange-btn">0{n}</span>
+        {title}
+      </h3>
+      <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-2">{text}</p>
     </>
   );
 }

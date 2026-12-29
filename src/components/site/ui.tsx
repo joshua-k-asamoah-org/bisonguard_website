@@ -311,46 +311,38 @@ export function ClosingCta({
   title?: string;
   lead?: string;
 }) {
-  const hatch = "repeating-linear-gradient(45deg, #ff5f1f 0 1px, transparent 1px 40px), repeating-linear-gradient(-45deg, #ff5f1f 0 1px, transparent 1px 40px)";
   return (
     <section aria-labelledby="closing-title" className="bg-white py-16 lg:py-20">
       <div className="wrap">
-        <div data-reveal="up" suppressHydrationWarning className="relative overflow-hidden bg-navy p-8 text-white sm:p-12 lg:p-16">
-          <div aria-hidden className="absolute inset-0 opacity-10" style={{ backgroundImage: hatch }} />
-          <div className="relative grid gap-12 md:grid-cols-2 md:items-center">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-orange/40 bg-white/5 px-4 py-2 text-sm font-medium text-white/90">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-orange" />
-                Get started today
-              </p>
-              <h2 id="closing-title" className="mt-6 font-serif text-[1.875rem] leading-[1.15] font-normal tracking-[-0.01em] sm:text-[2.375rem]">
+        <div data-reveal="up" suppressHydrationWarning className="bg-navy text-white">
+          <div className="grid md:grid-cols-12">
+            <div className="flex flex-col justify-center p-8 sm:p-12 md:col-span-7 lg:p-16">
+              <h2 id="closing-title" className="max-w-[18ch] font-serif text-[1.875rem] leading-[1.15] font-normal tracking-[-0.01em] sm:text-[2.5rem]">
                 {title}
               </h2>
-              <p className="mt-5 max-w-[34rem] text-[1.0625rem] leading-relaxed text-white/75 sm:text-lg">{lead}</p>
+              <p className="mt-6 max-w-[34rem] text-[1.0625rem] leading-relaxed text-white/75 sm:text-lg">{lead}</p>
             </div>
-            <div className="bg-white/10 p-6 sm:p-8">
-              <div className="text-center">
-                <h3 className="text-xl font-semibold">Choose your path</h3>
-                <p className="mt-2 text-sm text-white/70">Start your journey with us today</p>
-              </div>
-              <div className="mt-6 flex flex-col gap-4">
-                <Button href="/request-a-demo" className="min-h-14 w-full">
+            <div className="flex flex-col justify-center border-t border-white/10 bg-navy-2 p-8 sm:p-12 md:col-span-5 md:border-t-0 md:border-l lg:p-14">
+              <h3 className="text-xl font-medium">Choose your path</h3>
+              <p className="mt-2 text-[0.9375rem] text-white/65">Start your journey with us today</p>
+              <div className="mt-7 flex flex-col gap-3">
+                <Button href="/request-a-demo" className="min-h-[3.25rem] w-full justify-between">
                   Request a demo
                 </Button>
-                <Button href="/contact" kind="outline-light" className="min-h-14 w-full">
+                <Button href="/contact" kind="outline-light" className="min-h-[3.25rem] w-full justify-between">
                   Talk to us
                 </Button>
               </div>
-              <div className="mt-6 border-t border-white/15 pt-6 text-center">
-                <p className="text-sm text-white/60">Need help deciding?</p>
-                <div className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
-                  <Link href="/services" className="text-white underline-offset-4 hover:underline">
+              <div className="mt-8 border-t border-white/10 pt-6">
+                <p className="text-sm text-white/55">Need help deciding?</p>
+                <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]">
+                  <Link href="/services" className="text-white/90 underline decoration-white/30 underline-offset-4 hover:decoration-white">
                     Our services
                   </Link>
-                  <Link href="/platforms" className="text-white underline-offset-4 hover:underline">
+                  <Link href="/platforms" className="text-white/90 underline decoration-white/30 underline-offset-4 hover:decoration-white">
                     Our platforms
                   </Link>
-                  <Link href="/approach" className="text-white underline-offset-4 hover:underline">
+                  <Link href="/approach" className="text-white/90 underline decoration-white/30 underline-offset-4 hover:decoration-white">
                     Our approach
                   </Link>
                 </div>
