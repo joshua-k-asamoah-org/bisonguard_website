@@ -84,7 +84,7 @@ export default function RoadwayPage() {
     <>
       {/* HERO */}
       <PhotoHero
-        photo={{ src: "/media/hero/roadlogger.webp", alt: "Cracked asphalt running across a worn yellow lane marking", position: "50% 50%" }}
+        photo={{ src: "/media/hero/roadway-survey.webp", alt: "A surveyor in a high-visibility vest setting up an instrument behind a survey vehicle on a highway shoulder", position: "50% 45%" }}
         section="Services"
         sectionHref="/services"
         crumb="Roadway data"
