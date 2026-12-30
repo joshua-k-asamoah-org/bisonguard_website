@@ -11,8 +11,6 @@ export type DashboardView = {
   height: number;
   alt: string;
   caption: string;
-  /** The screenshot is on a white ground. */
-  light?: boolean;
 };
 
 /** A row of view buttons over one framed screenshot. Sits on a navy ground. */
@@ -45,9 +43,7 @@ export function DashboardViews({ views, className }: { views: DashboardView[]; c
             <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
             <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
           </div>
-          <div className={cn("relative aspect-[2/1] overflow-hidden", shot.light ? "bg-[#f3f4f6]" : "bg-[#0f1317]")}>
-            <Image key={shot.src} src={shot.src} alt={shot.alt} fill sizes="(min-width: 1280px) 1176px, 100vw" className="object-contain" />
-          </div>
+          <Image key={shot.src} src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 1280px) 1176px, 100vw" className="block h-auto w-full" />
         </div>
         <figcaption className="flex flex-wrap justify-between gap-x-6 gap-y-2 text-[0.9375rem] text-white/70">
           <span>{shot.caption}</span>

@@ -10,13 +10,13 @@ import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Write to InfiniCity Labs about a survey, a traffic study, a platform or research.",
+  description: "Write to InfiniCity Labs about a survey, a traffic study, a product or research.",
   alternates: { canonical: "/contact" },
 };
 
 const helps = [
   { k: "Where", v: "The network, corridor or intersections, and roughly how many miles or approaches." },
-  { k: "What", v: "Pavement condition, an asset inventory, counts, a safety study or a platform." },
+  { k: "What", v: "Pavement condition, an asset inventory, counts, a safety study or a product." },
   { k: "When", v: "The date you need results by and the decision or report they feed." },
   { k: "What you have", v: "Existing cameras, imagery or past surveys we could start from." },
 ];
@@ -38,7 +38,7 @@ export default function ContactPage() {
         photo={{ src: "/media/site/roller.webp", alt: "A road roller working on a street behind traffic cones", position: "50% 55%" }}
         section="Contact"
         title="Talk to us"
-        lead="A survey you are planning, a corridor you need counted, a platform you want to try or a research question."
+        lead="A survey you are planning, a corridor you need counted, a product you want to try or a research question."
         cta={{ label: "Write to us", href: "#message" }}
       />
 
@@ -84,7 +84,7 @@ export default function ContactPage() {
 
             <div className="mt-auto space-y-3 border-t border-white/15 pt-8 max-lg:mt-10">
               <p className="text-white/80">
-                Want to see a platform?{" "}
+                Want to see a product?{" "}
                 <Link href="/request-a-demo" className="font-medium text-white underline decoration-orange decoration-2 underline-offset-4">
                   Request a demo
                 </Link>

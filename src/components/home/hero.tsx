@@ -145,8 +145,8 @@ export default function Hero() {
                 >
                   Talk to us
                 </Link>
-                <Link href="/platforms" className="text-link text-white">
-                  See our platforms
+                <Link href="/products" className="text-link text-white">
+                  See our products
                 </Link>
               </div>
             </motion.div>

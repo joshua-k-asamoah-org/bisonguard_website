@@ -11,8 +11,8 @@ export default function NotFound() {
           <Button href="/services" kind="outline-light">
             Services
           </Button>
-          <Button href="/platforms" kind="outline-light">
-            Platforms
+          <Button href="/products" kind="outline-light">
+            Products
           </Button>
         </>
       }

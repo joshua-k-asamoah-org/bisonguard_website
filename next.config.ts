@@ -6,16 +6,14 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   async redirects() {
     return [
-      { source: "/adams", destination: "/platforms/adams", permanent: true },
-      { source: "/tmc", destination: "/platforms/tmc", permanent: true },
+      { source: "/adams", destination: "/products/adams", permanent: true },
+      { source: "/tmc", destination: "/products/tmc", permanent: true },
       { source: "/team", destination: "/about", permanent: true },
       { source: "/fms", destination: "/", permanent: true },
-      { source: "/products", destination: "/platforms", permanent: true },
-      { source: "/products/adams", destination: "/platforms/adams", permanent: true },
-      { source: "/products/traffic-management", destination: "/platforms/tmc", permanent: true },
-      { source: "/products/turnflow", destination: "/platforms/turnflow", permanent: true },
-      { source: "/products/roadlogger", destination: "/platforms/roadlogger", permanent: true },
-      { source: "/products/:slug", destination: "/platforms", permanent: true },
+      { source: "/products/traffic-management", destination: "/products/tmc", permanent: true },
+      // The products pages used to live under /platforms.
+      { source: "/platforms", destination: "/products", permanent: true },
+      { source: "/platforms/:slug", destination: "/products/:slug", permanent: true },
       { source: "/solutions", destination: "/services", permanent: true },
       { source: "/solutions/road-asset-inventory", destination: "/services/roadway-data-collection", permanent: true },
       { source: "/solutions/pavement-condition", destination: "/services/roadway-data-collection", permanent: true },

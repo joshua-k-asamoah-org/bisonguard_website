@@ -60,8 +60,8 @@ export default function SiteFooter() {
             </div>
             <div>
               <h2 className="text-sm font-medium text-white">
-                <Link href="/platforms" className="hover:underline">
-                  Platforms
+                <Link href="/products" className="hover:underline">
+                  Products
                 </Link>
               </h2>
               <ul className="mt-5 space-y-3">

@@ -7,9 +7,9 @@ import { platforms } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
-  title: "Platforms",
+  title: "Products",
   description: "AdAMS, TMC, RoadLogger and Turnflow: the software behind our services, available to agencies that want to run studies and manage their network in-house.",
-  alternates: { canonical: "/platforms" },
+  alternates: { canonical: "/products" },
 };
 
 const compare = [
@@ -26,22 +26,22 @@ const panelImg: Record<string, { src: string; alt: string }> = {
   turnflow: { src: "/media/products/turnflow/camera9-annotated.webp", alt: "Turnflow output for an intersection camera, with every tracked vehicle boxed and labelled" },
 };
 
-export default function PlatformsPage() {
+export default function ProductsPage() {
   return (
     <>
       {/* HERO */}
       <PhotoHero
         photo={{ src: "/hero/road-6.webp", alt: "Two highways crossing on an interchange, seen from the air", position: "50% 50%" }}
-        section="Platforms"
+        section="Products"
         title="The software behind our services"
-        lead="Four platforms we built for our own work: AdAMS, TMC, RoadLogger and Turnflow."
+        lead="Four products we built for our own work: AdAMS, TMC, RoadLogger and Turnflow."
         cta={{ label: "Request a demo", href: "/request-a-demo" }}
       />
       {/* /HERO */}
 
       <section className="overflow-clip bg-white py-16 text-ink [color-scheme:light] lg:py-24">
         <div className="wrap grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 className="t-h2 lg:col-span-6">Four platforms, built for our own work first</h2>
+          <h2 className="t-h2 lg:col-span-6">Four products, built for our own work first</h2>
           <p className="text-[1.0625rem] leading-relaxed text-ink-2 lg:col-span-5 lg:col-start-8">
             Agencies use the same ones to run studies and manage their network themselves. Sign in at app.infinicitylabs.org.
           </p>
@@ -60,7 +60,7 @@ export default function PlatformsPage() {
       </section>
 
       <Section labelledBy="compare-title">
-        <H2 id="compare-title">Four platforms at a glance</H2>
+        <H2 id="compare-title">Four products at a glance</H2>
         <dl className="mt-10 border-t border-rule lg:hidden">
           {compare.map((c) => {
             const p = platforms.find((x) => x.slug === c.slug)!;
@@ -94,7 +94,7 @@ export default function PlatformsPage() {
             <thead>
               <tr className="border-b border-ink/30 text-sm text-ink-3">
                 <th scope="col" className="w-[16%] py-3 pr-6 font-medium">
-                  Platform
+                  Product
                 </th>
                 <th scope="col" className="w-[28%] py-3 pr-6 font-medium">
                   Works from
@@ -128,10 +128,10 @@ export default function PlatformsPage() {
         </div>
       </Section>
 
-      {/* The four platforms, as cards that stack while you scroll */}
+      {/* The four products, as cards that stack while you scroll */}
       <section aria-labelledby="four-title" className="bg-mist py-20 text-ink [color-scheme:light] lg:py-28">
         <div className="wrap">
-          <H2 id="four-title">One card per platform</H2>
+          <H2 id="four-title">One card per product</H2>
           <StackCards
             className="mt-12"
             cards={platforms.map((p, i) => ({
@@ -168,7 +168,7 @@ export default function PlatformsPage() {
         </div>
       </section>
 
-      {/* How they connect: lines draw between the platforms */}
+      {/* How they connect: lines draw between the products */}
       <Section tone="navy" labelledBy="together-title">
         <H2 id="together-title">How they fit together</H2>
         <div className="mt-14 grid gap-12 lg:grid-cols-2">
@@ -195,7 +195,7 @@ export default function PlatformsPage() {
         </p>
       </Section>
 
-      <ClosingCta title="See a platform with your own data" lead="In a demo we walk through the platform that fits your work, and talk through what it takes to load your network or cameras." />
+      <ClosingCta title="See a product with your own data" lead="In a demo we walk through the product that fits your work, and talk through what it takes to load your network or cameras." />
     </>
   );
 }

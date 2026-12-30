@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import Image from "next/image";
-import { DeskAndPhone, app, real } from "@/components/site/devices";
+import { DeskAndPhone, real } from "@/components/site/devices";
 import { ClosingCta, H2, Lead, Section } from "@/components/site/ui";
 import { AssetIcon } from "@/components/site/asset-icons";
 import { getService } from "@/content/catalog";
@@ -31,9 +31,15 @@ const img = {
   },
   pothole: {
     src: "/media/services/roadway/pothole-urban.webp",
-    width: 1180,
-    height: 628,
+    width: 1600,
+    height: 850,
     alt: "A survey frame on a city street with a pothole in the road surface boxed by the detection model",
+  },
+  cracking: {
+    src: "/media/services/roadway/cracking-rural.webp",
+    width: 1600,
+    height: 895,
+    alt: "Two longitudinal cracks detected and boxed on a rural highway",
   },
 };
 
@@ -100,12 +106,12 @@ export default function RoadwayPage() {
         <p className="font-mono text-xs tracking-[0.22em] text-orange-btn uppercase">Roadway data collection and engineering services</p>
         <div className="mt-4 grid gap-8 lg:grid-cols-12 lg:gap-12">
           <H2 id="intro-title" className="lg:col-span-6">
-            Know what is on your roads, and the condition it is in
+            Know your road assets and their conditions
           </H2>
           <Lead className="lg:col-span-6">
-            We collect and process roadway data as often as your drives happen, not once a year. Capture is flexible: RoadLogger turns a smartphone into a survey tool,
-            and our processing works with the camera setup that best fits each network and project. Computer vision then finds pavement distress, rates surface
-            condition and catalogs signs, markings and other roadside assets, giving you an up-to-date, objective picture of your network to guide maintenance
+            Collect and process roadway data as often as your drives happen, not once a year. Capture is flexible: RoadLogger turns a smartphone into a survey tool, and
+            our AI works with the camera setup that best fits each network and project. Deep learning models then detect pavement distress, rate surface condition and
+            catalog signs, markings and other roadside assets. The result is an up-to-date, objective, AI-generated picture of your roads, ready to guide maintenance
             planning and investment.
           </Lead>
         </div>
@@ -151,7 +157,7 @@ export default function RoadwayPage() {
           </figure>
           <figure data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: "120ms" }}>
             <div className="relative aspect-[16/9] overflow-hidden border border-rule">
-              <Image src={app.crack.src} alt={app.crack.alt} fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover" />
+              <Image src={img.cracking.src} alt={img.cracking.alt} fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover" />
             </div>
             <figcaption className="mt-3 text-sm text-ink-3">Longitudinal cracking detected on a rural highway</figcaption>
           </figure>
@@ -193,8 +199,8 @@ export default function RoadwayPage() {
             Asset extraction and inventory
           </H2>
           <Lead className="lg:col-span-6 lg:col-start-7">
-            We extract roadside assets from collected video and build a geolocated inventory. Every asset is recorded with its type, coordinates and a reference
-            image, and signs are coded to the standard used in your region.
+            Computer vision extracts roadside assets from collected video and builds a geolocated inventory automatically. It records each asset and its condition,
+            along with its type, coordinates, and a reference image, and codes signs to the standard used in your region.
           </Lead>
         </div>
         <div className="mt-12 grid gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
@@ -215,7 +221,20 @@ export default function RoadwayPage() {
         </div>
       </Section>
 
-      <Section tone="white" labelledBy="sfaq-title">
+      {/* What you receive */}
+      <Section labelledBy="receive-title">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+          <H2 id="receive-title" className="lg:col-span-5">
+            What you receive
+          </H2>
+          <Lead className="lg:col-span-6 lg:col-start-7">
+            Geolocated asset inventories, segment-level condition scores, reference imagery and GIS-ready layers, delivered through the AdAMS platform or in the formats
+            your team already works with.
+          </Lead>
+        </div>
+      </Section>
+
+      <Section tone="mist" labelledBy="sfaq-title">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <H2 id="sfaq-title">Questions about roadway surveys</H2>

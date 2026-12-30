@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
-import { app } from "@/components/site/devices";
 import { DashboardViews, type DashboardView } from "@/components/site/dashboard-views";
 import { Button, ClosingCta, H2, Lead, Section } from "@/components/site/ui";
 import { getService } from "@/content/catalog";
@@ -97,26 +96,35 @@ const measures = [
 const views: DashboardView[] = [
   {
     label: "Turning movements",
-    ...app.movementZones,
-    caption: "Every movement path drawn over the original footage, with each movement listed beside it.",
+    src: "/media/services/traffic/dash-turning-movements.webp",
+    width: 1978,
+    height: 640,
+    alt: "Turning movement count view with colored vehicle paths drawn over intersection footage and a table of left, through and right counts for each approach",
+    caption: "Every counted path drawn over the original footage, beside the count table by approach.",
   },
   {
     label: "Movement analysis",
-    ...app.classMix,
-    caption: "All twelve movements at a glance, with the vehicle class mix alongside.",
+    src: "/media/services/traffic/dash-movement-analysis.webp",
+    width: 1222,
+    height: 622,
+    alt: "Count analysis with a bar for each of the twelve movements and totals by vehicle class",
+    caption: "All twelve movements at a glance, with the busiest approach and peak movements called out.",
   },
   {
     label: "Detection and classes",
-    src: "/media/products/tmc/results.webp",
-    width: 1719,
-    height: 865,
-    alt: "Corridor video with a detected truck boxed and labelled, beside a vehicle classification chart and volume and speed summaries",
+    src: "/media/services/traffic/dash-detection-classes.webp",
+    width: 1509,
+    height: 657,
+    alt: "Corridor video with detected vehicles boxed and labelled, beside a vehicle classification chart",
     caption: "Vehicles detected and classified on a multi-lane corridor.",
   },
   {
-    label: "Volume over time",
-    ...app.intervals,
-    caption: "Volumes by interval and the observed peak hour from a single study.",
+    label: "Volume and speed",
+    src: "/media/services/traffic/dash-volume-speed.webp",
+    width: 1504,
+    height: 921,
+    alt: "Traffic dashboard showing hourly traffic volume, speed over time, and speed, flow and lane utilization summaries",
+    caption: "Volume, speed, flow and lane utilization from a single study.",
   },
 ];
 
@@ -301,7 +309,7 @@ export default function TrafficDataPage() {
           <div className="lg:col-span-5">
             <p className={`${eyebrow} text-orange`}>Interactive dashboards</p>
             <H2 id="dash-title" className="mt-4">
-              Explore your traffic data, don&rsquo;t just read it
+              Explore your traffic data
             </H2>
           </div>
           <div className="space-y-4 lg:col-span-7">

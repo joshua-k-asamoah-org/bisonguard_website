@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Hero from "@/components/home/hero";
 import { PlatformTabs } from "@/components/site/platform-tabs";
 import { DeskAndPhone, real } from "@/components/site/devices";
@@ -38,7 +39,7 @@ const faqs = [
     a: "Depending on the service: PCI by segment, condition maps, asset inventories with reference imagery, count summaries, annotated video, technical memoranda and reports. Spatial data comes as GIS-ready layers for the systems you already use.",
   },
   {
-    q: "Can our staff use the platforms themselves?",
+    q: "Can our staff use the products themselves?",
     a: "Yes. AdAMS, TMC, RoadLogger and Turnflow are available to agencies that want to run studies and manage their network in-house. We can also run them for you.",
   },
   {
@@ -49,6 +50,14 @@ const faqs = [
 
 /** The questions section is hidden on the home page for now. Set to true to show it again. */
 const SHOW_FAQ = false;
+
+/** One photo per client type, keyed by the slug in company.ts. */
+const clientPhotos: Record<string, { src: string; alt: string; position: string }> = {
+  "state-dots": { src: "/hero/road-5.webp", alt: "A highway interchange with several levels of ramps, seen from the air", position: "50% 50%" },
+  "local-agencies": { src: "/hero/road-3.webp", alt: "A downtown intersection with crosswalks, seen from directly above", position: "55% 50%" },
+  mpos: { src: "/hero/road-2.webp", alt: "A large signalised intersection with queues on every approach, seen from above", position: "50% 50%" },
+  "engineering-firms": { src: "/media/hero/roadway-survey.webp", alt: "A surveyor in a high-visibility vest setting up an instrument behind a survey vehicle", position: "78% 50%" },
+};
 
 const reasons: { icon: ReasonIconName; title: string; text: string }[] = [
   { icon: "evidence", title: "Real-time analytics", text: "Get instant insights into your asset performance with our powerful analytics dashboard." },
@@ -86,9 +95,9 @@ export default function HomePage() {
             </div>
           </div>
           <Reveal className="lg:col-span-4 lg:col-start-9">
-            <div className="border border-orange/25 bg-orange/[0.06] p-7 sm:p-9">
-              <p className="font-mono text-xs tracking-[0.22em] text-orange-btn uppercase">Our mission</p>
-              <p className="mt-5 text-[1.1875rem] leading-relaxed text-ink">
+            <div className="bg-navy p-7 text-white sm:p-9">
+              <p className="font-mono text-xs tracking-[0.22em] text-orange uppercase">Our mission</p>
+              <p className="mt-5 text-[1.1875rem] leading-relaxed font-medium text-white">
                 To advance how transportation infrastructure is measured, managed and improved, using data analytics, digital twins and intelligent systems that help
                 communities build networks that are safer, more efficient and more sustainable.
               </p>
@@ -153,11 +162,11 @@ export default function HomePage() {
         </ol>
       </Section>
 
-      {/* Platforms */}
-      <Section tone="mist" labelledBy="platforms-title">
+      {/* Products */}
+      <Section tone="mist" labelledBy="products-title">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <H2 id="platforms-title" className="lg:col-span-7">
-            The platforms behind the work, available to your agency
+          <H2 id="products-title" className="lg:col-span-7">
+            The products behind the work, available to your agency
           </H2>
           <Lead className="lg:col-span-5">
             The same software that powers our services is available to agencies that want to run studies and manage their network in-house.
@@ -189,19 +198,24 @@ export default function HomePage() {
 
       {/* Who we serve */}
       <Section tone="white" labelledBy="clients-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <H2 id="clients-title">Who we serve</H2>
-          </div>
-          <ul className="border-t border-rule lg:col-span-8">
-            {clients.map((c) => (
-              <li key={c.name} className="grid gap-2 border-b border-rule py-6 sm:grid-cols-[16rem_1fr] sm:gap-8">
-                <h3 className="text-[1.125rem] font-medium text-ink">{c.name}</h3>
-                <p className="text-[0.9375rem] leading-relaxed text-ink-2 sm:text-base">{c.line}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <p className="font-mono text-xs tracking-[0.22em] text-orange-btn uppercase">Our clients</p>
+        <H2 id="clients-title" className="mt-4">
+          Who we serve
+        </H2>
+        <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+          {clients.map((c, i) => {
+            const photo = clientPhotos[c.slug];
+            return (
+              <Reveal as="li" key={c.slug} delay={i * 0.06} className="group">
+                <div className="zoom relative aspect-[3/2] bg-navy lg:aspect-[4/5]">
+                  <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" style={{ objectPosition: photo.position }} />
+                </div>
+                <h3 className="mt-6 text-[1.25rem] leading-snug font-semibold text-ink">{c.name}</h3>
+                <p className="mt-2.5 text-base leading-relaxed text-ink-2">{c.line}</p>
+              </Reveal>
+            );
+          })}
+        </ul>
       </Section>
 
       {/* Why choose us */}

@@ -6,7 +6,7 @@ import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
   title: "Research",
-  description: "Applied research by the InfiniCity Labs team in pavement analysis, traffic safety, multimodal AI and mobility, and where it goes into our platforms.",
+  description: "Applied research by the InfiniCity Labs team in pavement analysis, traffic safety, multimodal AI and mobility, and where it goes into our products.",
   alternates: { canonical: "/research" },
 };
 
@@ -16,29 +16,29 @@ const areas = [
     title: "Pavement analysis",
     topics: ["Estimating pavement condition indices straight from images", "Measuring roughness from a phone's motion sensors", "Running the models on the device, at the edge"],
     feeds: [
-      { name: "AdAMS", href: "/platforms/adams" },
-      { name: "RoadLogger", href: "/platforms/roadlogger" },
+      { name: "AdAMS", href: "/products/adams" },
+      { name: "RoadLogger", href: "/products/roadlogger" },
     ],
   },
   {
     id: "traffic-safety",
     title: "Traffic safety",
     topics: ["Detecting anomalies in traffic video", "Spotting helmet violations and distracted driving", "Describing traffic events in plain language"],
-    feeds: [{ name: "TMC", href: "/platforms/tmc" }],
+    feeds: [{ name: "TMC", href: "/products/tmc" }],
   },
   {
     id: "multimodal",
     title: "Multimodal AI",
     topics: ["Vision-language models that caption road and traffic video", "Searching footage by what happens in it", "Letting engineers ask questions of their video"],
-    feeds: [{ name: "PaveXpert in AdAMS", href: "/platforms/adams" }],
+    feeds: [{ name: "PaveXpert in AdAMS", href: "/products/adams" }],
   },
   {
     id: "mobility",
     title: "Mobility",
     topics: ["Traffic prediction from loop detectors", "High-resolution traffic parameters from LiDAR", "Datasets for scene understanding"],
     feeds: [
-      { name: "Turnflow", href: "/platforms/turnflow" },
-      { name: "TMC", href: "/platforms/tmc" },
+      { name: "Turnflow", href: "/products/turnflow" },
+      { name: "TMC", href: "/products/tmc" },
     ],
   },
 ];
@@ -49,7 +49,7 @@ export default function ResearchPage() {
       <PhotoHero
         photo={{ src: "/media/site/engineers.webp", alt: "Two engineers reading code together on a laptop", position: "50% 35%" }}
         section="Research"
-        title="The research under our platforms"
+        title="The research under our products"
         lead="Applied research in computer vision and transportation engineering, and where each area goes into the software."
         cta={{ label: "Work with our researchers", href: "/contact" }}
       />
@@ -66,9 +66,9 @@ export default function ResearchPage() {
           <Bento
             className="lg:col-span-8"
             items={[
-              { src: "/media/products/adams/crack-detect.webp", alt: "A pavement survey frame with cracks boxed by the detection model", w: 1320, h: 760, span: "col-span-2 row-span-2 lg:col-span-6", title: "Cracks found in a pavement survey", href: "/platforms/adams" },
-              { src: "/media/products/turnflow/camera9-annotated.webp", alt: "Vehicles tracked and labelled at an intersection in Turnflow's annotated output", w: 1920, h: 1080, span: "col-span-1 row-span-1 lg:col-span-3", title: "Vehicles tracked", href: "/platforms/turnflow" },
-              { src: "/media/products/tmc/cam-shrewsbury.webp", alt: "A highway camera frame with a truck detected and classified", w: 661, h: 326, span: "col-span-1 row-span-1 lg:col-span-3", title: "A truck classified", href: "/platforms/tmc" },
+              { src: "/media/products/adams/crack-detect.webp", alt: "A pavement survey frame with cracks boxed by the detection model", w: 1320, h: 760, span: "col-span-2 row-span-2 lg:col-span-6", title: "Cracks found in a pavement survey", href: "/products/adams" },
+              { src: "/media/products/turnflow/camera9-annotated.webp", alt: "Vehicles tracked and labelled at an intersection in Turnflow's annotated output", w: 1920, h: 1080, span: "col-span-1 row-span-1 lg:col-span-3", title: "Vehicles tracked", href: "/products/turnflow" },
+              { src: "/media/products/tmc/cam-shrewsbury.webp", alt: "A highway camera frame with a truck detected and classified", w: 661, h: 326, span: "col-span-1 row-span-1 lg:col-span-3", title: "A truck classified", href: "/products/tmc" },
             ]}
           />
         </div>

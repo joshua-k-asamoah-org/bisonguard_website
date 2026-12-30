@@ -43,8 +43,8 @@ export default function AdamsPage() {
       {/* HERO */}
       <PhotoHero
         photo={{ src: "/media/site/paving.webp", alt: "A paving machine laying fresh asphalt on a residential street, with the crew beside it", position: "50% 55%" }}
-        section="Platforms"
-        sectionHref="/platforms"
+        section="Products"
+        sectionHref="/products"
         crumb="AdAMS"
         title="AdAMS, the Advanced Asset and Infrastructure Management System"
         lead={p.summary}

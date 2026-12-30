@@ -27,7 +27,7 @@ export default function FaqPage() {
         photo={{ src: "/media/site/hardhat.webp", alt: "A road worker in a hard hat, seen from behind", position: "50% 35%" }}
         section="FAQ"
         title="Questions and answers"
-        lead="Equipment, accuracy, exports, the platforms and how we work with agencies. If yours is not here, a person on the team will reply."
+        lead="Equipment, accuracy, exports, the products and how we work with agencies. If yours is not here, a person on the team will reply."
         cta={{ label: "Ask a question", href: "/contact" }}
       />
 
@@ -39,7 +39,7 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <ClosingCta title="Still have a question?" lead="Ask the engineers who build the platforms. Write to us and a person on the team will reply." />
+      <ClosingCta title="Still have a question?" lead="Ask the engineers who build the products. Write to us and a person on the team will reply." />
     </>
   );
 }

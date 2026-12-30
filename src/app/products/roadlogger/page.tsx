@@ -39,8 +39,8 @@ export default function RoadLoggerPage() {
       {/* HERO */}
       <PhotoHero
         photo={{ src: "/media/site/guardrail.webp", alt: "A freshly paved road curving between pine trees under a clear sky", position: "50% 60%" }}
-        section="Platforms"
-        sectionHref="/platforms"
+        section="Products"
+        sectionHref="/products"
         crumb="RoadLogger"
         title="A phone on the dashboard is a survey vehicle"
         lead={p.summary}

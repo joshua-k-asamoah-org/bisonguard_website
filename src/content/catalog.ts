@@ -1,5 +1,5 @@
 /**
- * The four services and four platforms. The header menu, footer, home page and
+ * The four services and four products. The header menu, footer, home page and
  * overview pages all read from here, so a name or link changes in one place.
  */
 
@@ -121,7 +121,7 @@ export type Platform = {
 export const platforms: Platform[] = [
   {
     slug: "adams",
-    href: "/platforms/adams",
+    href: "/products/adams",
     name: "AdAMS",
     fullName: "Advanced Asset and Infrastructure Management System",
     line: "Pavement condition, asset inventories, recordings and work orders on one map",
@@ -144,7 +144,7 @@ export const platforms: Platform[] = [
   },
   {
     slug: "tmc",
-    href: "/platforms/tmc",
+    href: "/products/tmc",
     name: "TMC",
     fullName: "Traffic Management Control System",
     line: "Live and recorded camera feeds, traffic studies and safety events",
@@ -167,7 +167,7 @@ export const platforms: Platform[] = [
   },
   {
     slug: "roadlogger",
-    href: "/platforms/roadlogger",
+    href: "/products/roadlogger",
     name: "RoadLogger",
     line: "A smartphone as a roadway data collection instrument",
     summary:
@@ -188,7 +188,7 @@ export const platforms: Platform[] = [
   },
   {
     slug: "turnflow",
-    href: "/platforms/turnflow",
+    href: "/products/turnflow",
     name: "Turnflow",
     line: "Turning movement counts from intersection video",
     summary:

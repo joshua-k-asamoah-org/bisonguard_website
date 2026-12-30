@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const facts = [
   { k: "Expertise", v: "Pavement, roadway assets, traffic and safety" },
-  { k: "Platforms", v: platforms.map((p) => p.name).join(", ") },
+  { k: "Products", v: platforms.map((p) => p.name).join(", ") },
 ];
 
 export default function AboutPage() {
@@ -74,7 +74,7 @@ export default function AboutPage() {
           <div data-reveal="up" suppressHydrationWarning className="lg:col-span-6 lg:col-start-7">
             <p className="text-xl leading-relaxed text-white/90">
               The company grew out of applied research in computer vision and transportation engineering. The research
-              continues, and it is where new capabilities in our platforms start.
+              continues, and it is where new capabilities in our products start.
             </p>
             <TextLink href="/research" tone="navy" className="mt-6">
               Our research areas

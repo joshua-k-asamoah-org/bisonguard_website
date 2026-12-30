@@ -37,7 +37,7 @@ export function PlatformTabs() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Platforms" className="flex gap-6 overflow-x-auto overflow-y-hidden border-b border-rule [scrollbar-width:none] sm:gap-10 [&::-webkit-scrollbar]:hidden">
+      <div role="tablist" aria-label="Products" className="flex gap-6 overflow-x-auto overflow-y-hidden border-b border-rule [scrollbar-width:none] sm:gap-10 [&::-webkit-scrollbar]:hidden">
         {platforms.map((t, i) => (
           <button
             key={t.slug}

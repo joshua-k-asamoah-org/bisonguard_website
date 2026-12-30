@@ -37,8 +37,8 @@ export default function RequestDemoPage() {
         short
         photo={{ src: "/media/site/interchange.webp", alt: "A highway crossing over another on an interchange, seen from the air", position: "50% 50%" }}
         section="Request a demo"
-        title="See the platforms on data like yours"
-        lead="Tell us which platform and what you manage, and we will set up a live session around it."
+        title="See the products on data like yours"
+        lead="Tell us which product and what you manage, and we will set up a live session around it."
         cta={{ label: "Book the session", href: "#book" }}
       />
 
@@ -47,7 +47,7 @@ export default function RequestDemoPage() {
           <div className="lg:col-span-6">
             <h2 className="t-h2">Book a session</h2>
             <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">
-              A live session with our team, on the platform you pick.
+              A live session with our team, on the product you pick.
             </p>
             <div className="theme-light form-light mt-8 bg-white p-6 sm:p-8">
               <ContactForm />
@@ -63,7 +63,7 @@ export default function RequestDemoPage() {
             <h2 id="covers-title" className="font-serif text-[1.75rem] leading-tight font-normal">
               What the demo covers
             </h2>
-            <p className="mt-4 leading-relaxed text-white/80">We spend the session on the platform you pick, with the screens you would use every day.</p>
+            <p className="mt-4 leading-relaxed text-white/80">We spend the session on the product you pick, with the screens you would use every day.</p>
             <dl className="mt-8 space-y-6">
               {platforms.map((p) => (
                 <div key={p.slug} className="border-t border-white/15 pt-5">
@@ -78,7 +78,7 @@ export default function RequestDemoPage() {
 
       <Section labelledBy="shows-title">
         <H2 id="shows-title">What we show in each demo</H2>
-        <Lead className="mt-5">We spend the session on the platform you pick, with the screens you would use every day.</Lead>
+        <Lead className="mt-5">We spend the session on the product you pick, with the screens you would use every day.</Lead>
         <div className="mt-14 space-y-16">
           {platforms.map((p) => (
             <article key={p.slug} className="grid gap-8 border-t border-rule pt-10 lg:grid-cols-12 lg:gap-12">

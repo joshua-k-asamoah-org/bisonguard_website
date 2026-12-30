@@ -339,8 +339,8 @@ export function ClosingCta({
                   <Link href="/services" className="text-white/90 underline decoration-white/30 underline-offset-4 hover:decoration-white">
                     Our services
                   </Link>
-                  <Link href="/platforms" className="text-white/90 underline decoration-white/30 underline-offset-4 hover:decoration-white">
-                    Our platforms
+                  <Link href="/products" className="text-white/90 underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                    Our products
                   </Link>
                   <Link href="/approach" className="text-white/90 underline decoration-white/30 underline-offset-4 hover:decoration-white">
                     Our approach

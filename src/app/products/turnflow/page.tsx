@@ -46,14 +46,41 @@ const steps = [
   },
 ];
 
+const results = [
+  {
+    title: "Movement analysis",
+    text: "All twelve movements at a glance, with the busiest approach and peak movements called out.",
+    src: "/media/services/traffic/dash-movement-analysis.webp",
+    width: 1222,
+    height: 622,
+    alt: "Count analysis with a bar for each of the twelve movements and totals by vehicle class",
+  },
+  {
+    title: "Detection and classes",
+    text: "Vehicles detected and classified on a multi-lane corridor.",
+    src: "/media/services/traffic/dash-detection-classes.webp",
+    width: 1509,
+    height: 657,
+    alt: "Corridor video with detected vehicles boxed and labelled, beside a vehicle classification chart",
+  },
+  {
+    title: "Volume and speed",
+    text: "Volume, speed, flow and lane utilization from a single study.",
+    src: "/media/services/traffic/dash-volume-speed.webp",
+    width: 1504,
+    height: 921,
+    alt: "Traffic dashboard showing hourly traffic volume, speed over time, and speed, flow and lane utilization summaries",
+  },
+];
+
 export default function TurnflowPage() {
   return (
     <>
       {/* HERO */}
       <PhotoHero
         photo={{ src: "/hero/road-3.webp", alt: "A downtown intersection with crosswalks and parked cars, seen from directly above", position: "50% 50%" }}
-        section="Platforms"
-        sectionHref="/platforms"
+        section="Products"
+        sectionHref="/products"
         crumb="Turnflow"
         title="Turning movement counts from video"
         lead={p.summary}
@@ -104,6 +131,24 @@ export default function TurnflowPage() {
           <div data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: "120ms" }} className="lg:mt-16">
             <Desktop shot={app.intervals} light sizes="(min-width: 1024px) 600px, 100vw" />
           </div>
+        </div>
+      </Section>
+
+      {/* The results on screen */}
+      <Section tone="mist" labelledBy="results-title">
+        <H2 id="results-title">The results, on screen</H2>
+        <div className="mt-12 space-y-12 lg:space-y-16">
+          {results.map((r) => (
+            <figure key={r.title} data-reveal="up" suppressHydrationWarning className="grid gap-5 lg:grid-cols-12 lg:items-center lg:gap-12">
+              <figcaption className="lg:col-span-4">
+                <h3 className="font-serif text-[1.375rem] leading-tight font-bold">{r.title}</h3>
+                <p className="mt-3 leading-relaxed text-ink-2">{r.text}</p>
+              </figcaption>
+              <div className="border border-rule bg-white p-2 sm:p-3 lg:col-span-8">
+                <Image src={r.src} alt={r.alt} width={r.width} height={r.height} sizes="(min-width: 1024px) 58vw, 100vw" className="block h-auto w-full" />
+              </div>
+            </figure>
+          ))}
         </div>
       </Section>
 

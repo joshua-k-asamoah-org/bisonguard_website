@@ -1,6 +1,6 @@
 /**
  * Header navigation. Items with `panel` open a full-width panel; items with
- * only `href` are ordinary links. Services and platforms come from catalog.ts.
+ * only `href` are ordinary links. Services and products come from catalog.ts.
  */
 import { platforms, services } from "@/content/catalog";
 
@@ -16,6 +16,7 @@ export type NavItem = { id: string; label: string; href: string; panel?: NavPane
 const serviceLink = (s: (typeof services)[number]): NavLink => ({ label: s.name, href: s.href, description: s.line });
 
 export const nav: NavItem[] = [
+  { id: "home", label: "Home", href: "/" },
   {
     id: "services",
     label: "Services",
@@ -30,12 +31,12 @@ export const nav: NavItem[] = [
     },
   },
   {
-    id: "platforms",
-    label: "Platforms",
-    href: "/platforms",
+    id: "products",
+    label: "Products",
+    href: "/products",
     panel: {
       intro: "The software behind our services, available to agencies that want to run studies and manage their network in-house.",
-      all: { label: "All platforms", href: "/platforms" },
+      all: { label: "All products", href: "/products" },
       groups: [{ links: platforms.map((p) => ({ label: p.name, href: p.href, description: p.line })) }],
     },
   },
@@ -44,7 +45,7 @@ export const nav: NavItem[] = [
     label: "Research",
     href: "/research",
     panel: {
-      intro: "Applied research in computer vision and transportation engineering, carried into the services and platforms.",
+      intro: "Applied research in computer vision and transportation engineering, carried into the services and products.",
       all: { label: "Research overview", href: "/research" },
       groups: [
         {
