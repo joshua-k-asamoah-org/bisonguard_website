@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import { DashboardViews, type DashboardView } from "@/components/site/dashboard-views";
 import { Button, ClosingCta, H2, Lead, Section } from "@/components/site/ui";
+import { FaqJsonLd } from "@/components/faq";
+import { ServiceJsonLd } from "@/components/json-ld";
 import { getService } from "@/content/catalog";
+import { LoopVideo } from "@/components/site/loop-video";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 const s = getService("traffic-data-collection");
 
 export const metadata: Metadata = {
-  title: "Traffic data collection",
+  title: "Traffic data collection and turning counts",
   description:
-    "Video-based turning movement counts, vehicle classification, pedestrian and bicycle volumes, speeds, delay and queue lengths, delivered in an interactive dashboard.",
+    "Turning movement counts, vehicle classification, pedestrian and bicycle volumes, speeds and queues from video, delivered in an interactive dashboard.",
   alternates: { canonical: s.href },
 };
 
@@ -74,7 +77,7 @@ const studies = [
   {
     title: "Custom observations",
     text: "Headways, gaps, saturation flow and other measures scoped to the questions your project needs answered.",
-    use: "research studies, capacity modelling and specialist design work.",
+    use: "research studies, capacity modeling and specialist design work.",
   },
 ];
 
@@ -83,11 +86,11 @@ const measures = [
   { name: "Peak hour", note: "The busiest continuous hour, and the volume it carries." },
   { name: "Peak hour factor", note: "How evenly traffic is spread across the peak hour." },
   { name: "Flow rate", note: "Vehicles per hour, by lane, approach or direction." },
-  { name: "Directional split", note: "The share of traffic travelling in each direction." },
+  { name: "Directional split", note: "The share of traffic traveling in each direction." },
   { name: "Vehicle mix", note: "The share of each vehicle class in the traffic stream." },
   { name: "Average speed", note: "Mean speed by direction, lane and time of day." },
   { name: "85th percentile speed", note: "The speed at or below which 85% of drivers travel." },
-  { name: "Speed compliance", note: "The share of vehicles travelling at or below the limit." },
+  { name: "Speed compliance", note: "The share of vehicles traveling at or below the limit." },
   { name: "Queue length", note: "The longest and average queue on each approach." },
   { name: "Delay", note: "Time spent stopped or slowed while passing through." },
   { name: "Lane utilization", note: "The share of traffic carried by each lane." },
@@ -115,7 +118,7 @@ const views: DashboardView[] = [
     src: "/media/services/traffic/dash-detection-classes.webp",
     width: 1509,
     height: 657,
-    alt: "Corridor video with detected vehicles boxed and labelled, beside a vehicle classification chart",
+    alt: "Corridor video with detected vehicles boxed and labeled, beside a vehicle classification chart",
     caption: "Vehicles detected and classified on a multi-lane corridor.",
   },
   {
@@ -174,7 +177,7 @@ const reasons = [
 const deliverables = [
   { name: "Interactive dashboard", note: "Explore results online and share them with your team." },
   { name: "Count tables", note: "Standard intervals and vehicle classes, exported to spreadsheet formats." },
-  { name: "Annotated video", note: "Footage with every detected road user labelled." },
+  { name: "Annotated video", note: "Footage with every detected road user labeled." },
   { name: "Summary report", note: "Key findings, charts and peak-period summaries for each site." },
 ];
 
@@ -191,9 +194,11 @@ const eyebrow = "font-mono text-xs tracking-[0.22em] uppercase";
 export default function TrafficDataPage() {
   return (
     <>
+      <ServiceJsonLd service={s} />
+      <FaqJsonLd items={faqs} />
       {/* HERO */}
       <PhotoHero
-        photo={{ src: "/hero/road-1.webp", alt: "A signalised intersection with crosswalks and turning lanes, seen from above", position: "50% 50%" }}
+        photo={{ src: "/hero/road-1.webp", alt: "A signalized intersection with crosswalks and turning lanes, seen from above", position: "50% 50%" }}
         section="Services"
         sectionHref="/services"
         crumb="Traffic data"
@@ -225,16 +230,12 @@ export default function TrafficDataPage() {
             </div>
           </div>
           <figure data-reveal="up" suppressHydrationWarning className="lg:col-span-6">
-            <video
+            <LoopVideo
               src="/media/services/traffic/live-tracking.mp4"
               poster="/media/services/traffic/live-tracking-poster.jpg"
-              autoPlay
-              muted
-              loop
-              playsInline
               width={1280}
               height={608}
-              aria-label="Intersection video with each tracked vehicle boxed and a live count panel of confirmed passages by movement and vehicle class"
+              label="Intersection video with each tracked vehicle boxed and a live count panel of confirmed passages by movement and vehicle class"
               className="block h-auto w-full border border-rule bg-[#0b0f1a]"
             />
             <figcaption className="mt-2.5 text-sm text-ink-3">
@@ -395,7 +396,7 @@ export default function TrafficDataPage() {
             <H2 id="goes-title">Where the data goes</H2>
             <Lead className="mt-5">
               Traffic data underpins almost every transportation decision. Our studies support signal timing and coordination, traffic impact assessments, road safety
-              reviews, transport planning and model calibration, pavement design and maintenance planning, and programmes for walking and cycling.
+              reviews, transport planning and model calibration, pavement design and maintenance planning, and programs for walking and cycling.
             </Lead>
           </div>
           <dl className="border-t border-rule lg:col-span-6">

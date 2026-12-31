@@ -20,7 +20,7 @@ export const real = {
     src: "/images/real/adams-annotate-r3-7-r8-3.webp",
     width: 1285,
     height: 727,
-    alt: "The AdAMS annotation tool on a survey frame, with a sign labelled R3-7 and R8-3",
+    alt: "The AdAMS annotation tool on a survey frame, with a sign labeled R3-7 and R8-3",
   },
   turnflow: {
     src: "/images/app/turnflow-01b-project-dashboard.webp",
@@ -108,7 +108,7 @@ export const app = {
     src: "/images/app/turnflow-05-tracked-vehicles.webp",
     width: 2400,
     height: 1470,
-    alt: "A Turnflow traffic movement report: intersection video with each tracked vehicle boxed and labelled, and the confirmed passages by movement and vehicle class",
+    alt: "A Turnflow traffic movement report: intersection video with each tracked vehicle boxed and labeled, and the confirmed passages by movement and vehicle class",
   },
   exports: {
     src: "/images/app/turnflow-06-export-buttons.webp",

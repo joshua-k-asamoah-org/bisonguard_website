@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HeroDrift } from "@/components/site/patterns";
+import { BreadcrumbJsonLd } from "@/components/json-ld";
 import { cn } from "@/lib/utils";
 
 export type HeroPhoto = { src: string; alt: string; position?: string };
@@ -35,6 +36,7 @@ export function PhotoHero({
         short ? "min-h-[24rem] pb-12 md:min-h-[max(24rem,45svh)] lg:pb-14" : "min-h-[32.5rem] pb-14 md:min-h-[max(32.5rem,70svh)] lg:pb-20",
       )}
     >
+      <BreadcrumbJsonLd items={[{ name: "Home", href: "/" }, { name: section, href: sectionHref }, ...(sectionHref ? [{ name: crumb ?? title }] : [])]} />
       <HeroDrift className="absolute inset-0 -z-20">
         <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="photo-kb object-cover" style={{ objectPosition: photo.position ?? "50% 50%" }} />
       </HeroDrift>

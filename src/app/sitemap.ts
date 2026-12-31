@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { platforms, services } from "@/content/catalog";
+import { corridorSurvey } from "@/content/case-studies";
 import { site } from "@/content/site";
 
 const pages = [
@@ -10,6 +11,7 @@ const pages = [
   ...platforms.map((p) => p.href),
   "/approach",
   "/who-we-serve",
+  ...(corridorSurvey.draft ? [] : [corridorSurvey.href]),
   "/research",
   "/about",
   "/faq",

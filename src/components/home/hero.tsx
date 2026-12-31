@@ -13,7 +13,7 @@ const ZOOM_MS = 16000;
 
 const image = {
   src: "/media/hero/turnflow.webp",
-  alt: "A signalised intersection with crosswalks, trees and a curving multi-lane road, seen from directly above",
+  alt: "A signalized intersection with crosswalks, trees and a curving multi-lane road, seen from directly above",
   position: "50% 50%",
   /** Natural size, so overlays can be placed in the photo's own pixels */
   width: 1920,

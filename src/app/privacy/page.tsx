@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <Prose>
         <h2>What we collect</h2>
         <p>
-          If you use the contact form, we receive your name, email address, organisation (if you give one), the topic you
+          If you use the contact form, we receive your name, email address, organization (if you give one), the topic you
           chose and your message. We use them only to reply to you.
         </p>
         <p>
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
         </p>
         <h2>Sharing and retention</h2>
         <p>
-          We do not sell personal information. Contact messages are kept only as long as we need them to handle your enquiry
+          We do not sell personal information. Contact messages are kept only as long as we need them to handle your inquiry
           and any follow-up. Our hosting, email and analytics providers process data on our behalf and under our
           instructions.
         </p>

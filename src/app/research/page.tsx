@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button, H2, Lead, Section } from "@/components/site/ui";
 import { Bento } from "@/components/site/patterns";
+import { publications } from "@/content/publications";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
-  title: "Research",
-  description: "Applied research by the InfiniCity Labs team in pavement analysis, traffic safety, multimodal AI and mobility, and where it goes into our products.",
+  title: "Pavement and traffic AI research",
+  description: "Papers and applied research from the InfiniCity Labs team in pavement assessment, traffic safety, multimodal AI and mobility.",
   alternates: { canonical: "/research" },
 };
 
@@ -67,7 +68,7 @@ export default function ResearchPage() {
             className="lg:col-span-8"
             items={[
               { src: "/media/products/adams/crack-detect.webp", alt: "A pavement survey frame with cracks boxed by the detection model", w: 1320, h: 760, span: "col-span-2 row-span-2 lg:col-span-6", title: "Cracks found in a pavement survey", href: "/products/adams" },
-              { src: "/media/products/turnflow/camera9-annotated.webp", alt: "Vehicles tracked and labelled at an intersection in Turnflow's annotated output", w: 1920, h: 1080, span: "col-span-1 row-span-1 lg:col-span-3", title: "Vehicles tracked", href: "/products/turnflow" },
+              { src: "/media/products/turnflow/camera9-annotated.webp", alt: "Vehicles tracked and labeled at an intersection in Turnflow's annotated output", w: 1920, h: 1080, span: "col-span-1 row-span-1 lg:col-span-3", title: "Vehicles tracked", href: "/products/turnflow" },
               { src: "/media/products/tmc/cam-shrewsbury.webp", alt: "A highway camera frame with a truck detected and classified", w: 661, h: 326, span: "col-span-1 row-span-1 lg:col-span-3", title: "A truck classified", href: "/products/tmc" },
             ]}
           />
@@ -104,7 +105,39 @@ export default function ResearchPage() {
         </ol>
       </Section>
 
-      <Section labelledBy="lab-title">
+      {/* Papers */}
+      <Section id="papers" labelledBy="papers-title">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="papers-title" className="lg:col-span-6">
+            Selected papers
+          </H2>
+          <Lead className="lg:col-span-6">Published work by members of our team and their co-authors. Each one links to the paper.</Lead>
+        </div>
+        <ul className="mt-10 border-t border-rule">
+          {publications.map((p) => (
+            <li key={p.url} className="grid gap-x-8 gap-y-3 border-b border-rule py-7 lg:grid-cols-12">
+              <p className="font-mono text-[0.8125rem] text-orange-btn uppercase lg:col-span-2">
+                {p.year} · {p.topic}
+              </p>
+              <div className="lg:col-span-7">
+                <h3 className="font-serif text-xl leading-snug font-bold">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="ulink-in">
+                    {p.title}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </h3>
+                <p className="mt-2 leading-relaxed text-ink-2">{p.summary}</p>
+              </div>
+              <p className="text-sm leading-relaxed text-ink-3 lg:col-span-3">
+                <span className="block font-medium text-ink">{p.venue}</span>
+                {p.authors}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="mist" labelledBy="lab-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <H2 id="lab-title">From the lab to the road</H2>

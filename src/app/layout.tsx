@@ -15,14 +15,14 @@ const arvo = Arvo({ subsets: ["latin"], weight: ["400", "700"], variable: "--fon
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "InfiniCity Labs — Computer vision for road agencies and engineers",
+    default: "InfiniCity Labs | AI road and traffic data for agencies",
     template: "%s · InfiniCity Labs",
   },
   description: site.description,
   openGraph: {
     type: "website",
     siteName: site.name,
-    url: site.url,
+    locale: "en_US",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "InfiniCity Labs" }],
   },
   twitter: { card: "summary_large_image", creator: "@InfiniCityLabs" },
@@ -34,6 +34,9 @@ export const viewport: Viewport = { themeColor: "#12151b" };
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${site.url}/#organization`,
+  alternateName: ["InfiniCity", "Infinicity Labs"],
+  knowsAbout: ["Pavement condition assessment", "Roadway asset inventory", "Turning movement counts", "Traffic data collection", "Traffic management", "Computer vision"],
   name: site.name,
   url: site.url,
   logo: `${site.url}/icon.png`,
@@ -42,6 +45,8 @@ const orgJsonLd = {
   sameAs: site.social.map((s) => s.href),
 };
 
+const siteJsonLd = { "@context": "https://schema.org", "@type": "WebSite", name: site.name, alternateName: "InfiniCity", url: site.url };
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${plex.variable} ${arvo.variable}`} suppressHydrationWarning>
@@ -49,7 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <RevealScript />
       </head>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([orgJsonLd, siteJsonLd]) }} />
         <SiteHeader />
         <main id="main" className="pt-20">
           {children}

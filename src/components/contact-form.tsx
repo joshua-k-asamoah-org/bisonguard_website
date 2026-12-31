@@ -137,7 +137,7 @@ export default function ContactForm({ defaultTopic, tone = "light" }: { defaultT
         </F>
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
-        <F id={fieldId("organization")} error={errors.organization} label="Organisation" optional>
+        <F id={fieldId("organization")} error={errors.organization} label="Organization" optional>
           <input type="text" autoComplete="organization" className={input} {...aria("organization")} />
         </F>
         <F id={fieldId("topic")} error={errors.topic} label="What is it about?">

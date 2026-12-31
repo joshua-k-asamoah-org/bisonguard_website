@@ -5,6 +5,7 @@ import { productFaqs } from "@/content/faqs";
 import { BeforeAfter } from "@/components/site/before-after";
 import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { ScrollZoom } from "@/components/site/patterns";
+import { ProductJsonLd } from "@/components/json-ld";
 import { getPlatform } from "@/content/catalog";
 import { DeskAndPhone, Desktop, app, real } from "@/components/site/devices";
 import { PhotoHero } from "@/components/site/photo-hero";
@@ -12,9 +13,9 @@ import { PhotoHero } from "@/components/site/photo-hero";
 const p = getPlatform("roadlogger");
 
 export const metadata: Metadata = {
-  title: "RoadLogger",
+  title: "RoadLogger mobile road survey app",
   description:
-    "RoadLogger turns a smartphone into a roadway data collection instrument. Crews record video, GPS and motion data and report defects that become cases in the Road Operation Center.",
+    "RoadLogger turns a smartphone into a road survey tool. Crews record video, GPS and motion data, and report defects that become repair cases.",
   alternates: { canonical: p.href },
 };
 
@@ -36,6 +37,7 @@ const sensors = [
 export default function RoadLoggerPage() {
   return (
     <>
+      <ProductJsonLd product={p} />
       {/* HERO */}
       <PhotoHero
         photo={{ src: "/media/site/guardrail.webp", alt: "A freshly paved road curving between pine trees under a clear sky", position: "50% 60%" }}
@@ -76,10 +78,13 @@ export default function RoadLoggerPage() {
           </div>
           <dl data-reveal="stagger" suppressHydrationWarning className="mt-14 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {sensors.map((s, i) => (
-              <div key={s.name} style={{ ["--i" as string]: i }} className="group relative overflow-hidden bg-navy p-7 lg:min-h-[15rem]">
-                <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-orange transition-transform duration-500 group-hover:scale-x-100" />
-                <p className="font-serif text-lg font-bold text-orange">{String(i + 1).padStart(2, "0")}</p>
-                <dt className="mt-6 font-serif text-[2rem] leading-none font-normal">{s.name}</dt>
+              <div key={s.name} style={{ ["--i" as string]: i }} className="relative overflow-hidden bg-navy p-7 after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:origin-left after:scale-x-0 after:bg-orange after:transition-transform after:duration-500 hover:after:scale-x-100 lg:min-h-[15rem]">
+                <dt className="font-serif text-[2rem] leading-none font-normal">
+                  <span aria-hidden className="mb-6 block text-lg font-bold text-orange">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {s.name}
+                </dt>
                 <dd className="mt-3 text-white/70">{s.text}</dd>
               </div>
             ))}

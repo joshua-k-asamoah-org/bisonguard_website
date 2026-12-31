@@ -51,7 +51,7 @@ export const nav: NavItem[] = [
         {
           links: [
             { label: "Pavement analysis", href: "/research#pavement", description: "Condition indices from images, roughness from phone sensors" },
-            { label: "Traffic safety", href: "/research#traffic-safety", description: "Anomalies, violations and driver behaviour in video" },
+            { label: "Traffic safety", href: "/research#traffic-safety", description: "Anomalies, violations and driver behavior in video" },
             { label: "Multimodal AI", href: "/research#multimodal", description: "Vision-language models that answer questions about road video" },
             { label: "Mobility", href: "/research#mobility", description: "Traffic prediction and traffic parameters from sensors" },
           ],

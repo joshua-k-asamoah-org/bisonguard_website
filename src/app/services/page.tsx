@@ -7,9 +7,9 @@ import { services } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Roadway and traffic data services",
   description:
-    "Roadway data collection, traffic data collection, transportation intelligence and traffic management for transportation agencies, municipalities and engineering firms.",
+    "Pavement surveys, asset inventories, turning movement counts, safety analysis and traffic management for road agencies and engineering firms.",
   alternates: { canonical: "/services" },
 };
 
@@ -32,7 +32,7 @@ export default function ServicesPage() {
     <>
       {/* HERO */}
       <PhotoHero
-        photo={{ src: "/hero/road-5.webp", alt: "A highway interchange and the neighbourhoods around it, seen from the air", position: "50% 55%" }}
+        photo={{ src: "/hero/road-5.webp", alt: "A highway interchange and the neighborhoods around it, seen from the air", position: "50% 55%" }}
         section="Services"
         title="Roadway data and engineering services"
         lead="We collect the data, an engineer checks it, and you get what you need to plan maintenance, design projects and run the network."
@@ -45,7 +45,7 @@ export default function ServicesPage() {
             <H2 id="lines-title" className="lg:col-span-7">
               Four services, one team in the field and at the desk
             </H2>
-            <Lead className="lg:col-span-5">Keep scrolling: each service slides in with what it covers and what you receive.</Lead>
+            <Lead className="lg:col-span-5">What each service covers, and what you receive at the end of it.</Lead>
           </div>
         }
       >
@@ -94,7 +94,7 @@ export default function ServicesPage() {
               <div className="zoom border border-rule bg-white shadow-frame">
                 <Image
                   src="/images/real/adams-annotate-r3-7-r8-3.webp"
-                  alt="The AdAMS annotation tool on a road frame, with a sign marked and labelled R3-7 and R8-3 by a reviewer"
+                  alt="The AdAMS annotation tool on a road frame, with a sign marked and labeled R3-7 and R8-3 by a reviewer"
                   width={1285}
                   height={727}
                   sizes="(min-width: 1024px) 55vw, 100vw"
@@ -106,7 +106,7 @@ export default function ServicesPage() {
             <H2 id="review-title">A person checks every result before it leaves us</H2>
             <p className="mt-5 text-[1.0625rem] leading-relaxed text-white/80">
               Models do the first pass on every frame. Then a trained reviewer goes through the detections: signs are confirmed against their MUTCD code, distress ratings
-              against ASTM D6433, counts against the video. Anything the reviewer cannot confirm is corrected or left out.
+              against the index your agency uses, counts against the video. Anything the reviewer cannot confirm is corrected or left out.
             </p>
           </OffsetSplit>
         </div>

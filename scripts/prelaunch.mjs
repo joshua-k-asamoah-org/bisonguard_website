@@ -28,8 +28,9 @@ const noYear = (pubs.match(/year: null/g) || []).length;
 if (noYear) problems.push(`${noYear} publications have no confirmed year`);
 
 const env = { ...process.env };
-if (existsSync(".env.production")) {
-  for (const line of read(".env.production").split(/\r?\n/)) {
+for (const file of [".env", ".env.production"]) {
+  if (!existsSync(file)) continue;
+  for (const line of read(file).split(/\r?\n/)) {
     const m = line.match(/^([A-Z_]+)=(.*)$/);
     if (m) env[m[1]] = m[2];
   }

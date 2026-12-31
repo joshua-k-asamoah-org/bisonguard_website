@@ -3,7 +3,7 @@ export const site = {
   url: "https://infinicitylabs.org",
   email: "info@infinicitylabs.org",
   description:
-    "InfiniCity Labs builds computer-vision software that turns road and traffic video into the records engineers maintain: sign inventories, pavement condition, turning-movement counts and incident logs.",
+    "InfiniCity Labs turns road and traffic video into pavement condition data, asset inventories and turning movement counts for transportation agencies.",
   social: [
     { name: "LinkedIn", href: "https://www.linkedin.com/company/infinicity-labs/" },
     { name: "GitHub", href: "https://github.com/InfiniCityLabs" },

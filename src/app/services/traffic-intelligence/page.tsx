@@ -4,13 +4,15 @@ import { ConflictPoints } from "@/components/site/figures";
 import Image from "next/image";
 import { ClosingCta, H2, Lead, Section } from "@/components/site/ui";
 import { StickyStory } from "@/components/site/patterns";
+import { FaqJsonLd } from "@/components/faq";
+import { ServiceJsonLd } from "@/components/json-ld";
 import { getService } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 const s = getService("traffic-intelligence");
 
 export const metadata: Metadata = {
-  title: "Transportation intelligence assessment and analysis",
+  title: "Traffic safety and maintenance analysis",
   description:
     "Intersection safety audits with TTC and PET, signal retiming and coordination, maintenance prioritization and network performance reporting.",
   alternates: { canonical: s.href },
@@ -48,6 +50,8 @@ const faqs = [
 export default function TrafficIntelligencePage() {
   return (
     <>
+      <ServiceJsonLd service={s} />
+      <FaqJsonLd items={faqs} />
       {/* HERO */}
       <PhotoHero
         photo={{ src: "/hero/road-2.webp", alt: "A busy city intersection with turning traffic, seen from directly above", position: "50% 50%" }}

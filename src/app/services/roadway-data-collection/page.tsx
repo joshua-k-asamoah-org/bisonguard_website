@@ -4,15 +4,17 @@ import Image from "next/image";
 import { DeskAndPhone, real } from "@/components/site/devices";
 import { ClosingCta, H2, Lead, Section } from "@/components/site/ui";
 import { AssetIcon } from "@/components/site/asset-icons";
+import { FaqJsonLd } from "@/components/faq";
+import { ServiceJsonLd } from "@/components/json-ld";
 import { getService } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 const s = getService("roadway-data-collection");
 
 export const metadata: Metadata = {
-  title: "Roadway data collection and engineering services",
+  title: "Roadway and pavement data collection",
   description:
-    "Roadway data collected on routine drives, with computer vision that finds pavement distress, rates surface condition and catalogs signs, markings and other roadside assets.",
+    "Pavement condition surveys and roadway asset inventories from routine drives. Computer vision finds distress, scores each segment and catalogs signs.",
   alternates: { canonical: s.href },
 };
 
@@ -21,7 +23,7 @@ const img = {
     src: "/media/services/roadway/sign-detection.webp",
     width: 2000,
     height: 1031,
-    alt: "A survey frame at an intersection with a railroad crossing sign, a yield sign and a two-way arrow sign boxed and labelled by the detection model",
+    alt: "A survey frame at an intersection with a railroad crossing sign, a yield sign and a two-way arrow sign boxed and labeled by the detection model",
   },
   map: {
     src: "/media/services/roadway/assets-map.webp",
@@ -79,7 +81,7 @@ const assetTypes = [
 ];
 
 const faqs = [
-  { q: "How is pavement condition rated?", a: "Distress type, severity and extent are rated in line with ASTM D6433, and each segment gets a Pavement Condition Index from 0 to 100. An engineer reviews the ratings before delivery." },
+  { q: "How is pavement condition rated?", a: "Detected distress is rolled up into a condition score for every road segment. Scores can follow the rating index your agency already uses, such as the Pavement Condition Index, and an engineer reviews them before delivery." },
   { q: "Do we need a survey vehicle?", a: "Not necessarily. We can drive the network with a mounted camera, or your crews can collect with RoadLogger on a smartphone during their routine drives." },
   { q: "Can you extract assets from imagery we already have?", a: "Yes. We can work from our own collection runs or from video and imagery you already hold." },
   { q: "How do we receive the results?", a: "As GIS-ready layers for your asset management system, with reference imagery for each asset and a network condition report. The same results can be opened in AdAMS." },
@@ -88,6 +90,8 @@ const faqs = [
 export default function RoadwayPage() {
   return (
     <>
+      <ServiceJsonLd service={s} />
+      <FaqJsonLd items={faqs} />
       {/* HERO */}
       <PhotoHero
         photo={{ src: "/media/hero/roadway-survey.webp", alt: "A surveyor in a high-visibility vest setting up an instrument behind a survey vehicle on a highway shoulder", position: "50% 45%" }}
@@ -95,7 +99,7 @@ export default function RoadwayPage() {
         sectionHref="/services"
         crumb="Roadway data"
         title="Roadway data collection and engineering services"
-        lead="Pavement rated to ASTM D6433, every sign and roadside asset on a map, and a phone your crews can drive with."
+        lead="Pavement condition scored segment by segment, every sign and roadside asset on a map, and a phone your crews can drive with."
         cta={{ label: "Ask for a survey quote", href: "/contact" }}
       />
 

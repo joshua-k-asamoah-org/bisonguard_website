@@ -44,12 +44,12 @@ export async function POST(req: Request) {
   const subject = `[Website] ${topic} — ${name}${organization ? `, ${organization}` : ""}`;
   const text = `${message}\n\n— ${name}\n${email}${organization ? `\n${organization}` : ""}\nTopic: ${topic}\nSent from infinicitylabs.org`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#111311;max-width:600px">
-<p style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#00704a;margin:0 0 16px">Website enquiry · ${esc(topic)}</p>
+<p style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#00704a;margin:0 0 16px">Website inquiry · ${esc(topic)}</p>
 <p style="white-space:pre-wrap;margin:0 0 24px">${esc(message)}</p>
 <table style="border-top:1px solid #dcdad3;padding-top:12px;font-size:14px;color:#4a4d48">
 <tr><td style="padding:2px 16px 2px 0">Name</td><td>${esc(name)}</td></tr>
 <tr><td style="padding:2px 16px 2px 0">Email</td><td><a href="mailto:${esc(email)}">${esc(email)}</a></td></tr>
-${organization ? `<tr><td style="padding:2px 16px 2px 0">Organisation</td><td>${esc(organization)}</td></tr>` : ""}
+${organization ? `<tr><td style="padding:2px 16px 2px 0">Organization</td><td>${esc(organization)}</td></tr>` : ""}
 </table></div>`;
 
   // Development: log instead of sending.

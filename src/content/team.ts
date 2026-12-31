@@ -33,7 +33,7 @@ export const team: Member[] = [
     name: "Kelvin Kwakye, PhD",
     role: "Chief Operating Officer",
     image: "/media/team/kelvin.webp",
-    bio: "Industrial and systems engineer specialising in AI. Leads federally funded work on AI-driven safety training and driver behaviour.",
+    bio: "Industrial and systems engineer specializing in AI. Leads federally funded work on AI-driven safety training and driver behavior.",
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/kelvin-kwasi-kwakye-ph-d-94a98216b/" },
       { label: "Website", href: "https://www.kelvinkwakye.com/" },

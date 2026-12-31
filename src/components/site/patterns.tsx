@@ -144,6 +144,15 @@ export function HRail({ head, children, tone = "white", className }: { head: Rea
           <motion.div
             ref={track}
             style={pinned ? { x } : undefined}
+            {...(pinned ? {} : { tabIndex: 0, role: "group", "aria-label": "Cards, scroll sideways for more" })}
+            onFocusCapture={(e) => {
+              const t = track.current;
+              const card = [...(t?.children ?? [])].find((c) => c.contains(e.target)) as HTMLElement | undefined;
+              if (!pinned || !t || !card || !outer.current || !(e.target as HTMLElement).matches(":focus-visible")) return;
+              const first = t.children[0] as HTMLElement;
+              const to = Math.min(dist, card.offsetLeft - first.offsetLeft);
+              window.scrollTo({ top: outer.current.getBoundingClientRect().top + window.scrollY + to, behavior: "instant" });
+            }}
             className={cn(
               "flex gap-5 lg:gap-8",
               !pinned && "-mx-5 snap-x snap-mandatory overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden",

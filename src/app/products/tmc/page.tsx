@@ -4,13 +4,14 @@ import { productFaqs } from "@/content/faqs";
 import Image from "next/image";
 import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { ScreenTabs } from "@/components/site/patterns";
+import { ProductJsonLd } from "@/components/json-ld";
 import { getPlatform } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 const p = getPlatform("tmc");
 
 export const metadata: Metadata = {
-  title: "TMC, Traffic Management Control System",
+  title: "TMC traffic camera management software",
   description: "TMC brings your traffic cameras into one workspace: watch them live, record on a schedule, and turn footage into volume, speed, occupancy and density.",
   alternates: { canonical: p.href },
 };
@@ -24,6 +25,20 @@ const features = [
   { title: "Alerts and reports", text: "Operational alerts for your team and a report for every analysis." },
 ];
 
+const measures = [
+  { name: "Volume", text: "Vehicles counted over any interval, for corridor studies and signal timing." },
+  { name: "Speed", text: "A speed profile across the camera's field of view." },
+  { name: "Occupancy", text: "How much of the time each approach is occupied." },
+  { name: "Density", text: "How many vehicles share the roadway at once." },
+];
+
+const connect = [
+  { title: "Share your camera list", text: "The cameras you want connected and where they are." },
+  { title: "Agree access to the feeds", text: "We arrange the connection with your IT team." },
+  { title: "Set your recordings", text: "The studies and periods you want on a schedule." },
+  { title: "Bring in your operators", text: "The people who will use TMC day to day. We can train them, or run it for you." },
+];
+
 const wall = [
   { src: "/media/products/tmc/cam-shrewsbury.webp", w: 661, h: 326, alt: "Highway camera with a truck boxed by the detection model" },
   { src: "/media/products/tmc/cam-141.webp", w: 434, h: 229, alt: "Highway camera at night with oncoming headlights" },
@@ -34,6 +49,7 @@ const wall = [
 export default function TmcPage() {
   return (
     <>
+      <ProductJsonLd product={p} />
       {/* HERO */}
       <PhotoHero
         photo={{ src: "/media/hero/tmc.webp", alt: "A traffic camera on its arm against a clear sky", position: "50% 45%" }}
@@ -69,7 +85,7 @@ export default function TmcPage() {
               The live wall
             </h2>
           </div>
-          <ul data-reveal="stagger" suppressHydrationWarning className="mt-8 grid max-w-[68rem] grid-cols-2 gap-1.5 md:grid-cols-3">
+          <ul data-reveal="stagger" suppressHydrationWarning className="mt-8 grid grid-cols-2 gap-1.5 lg:grid-cols-4">
             {wall.map((c, i) => (
               <li key={c.src} style={{ ["--i" as string]: i }} className="zoom relative aspect-video overflow-hidden bg-black">
                 <Image src={c.src} alt={c.alt} fill className="object-cover" sizes="(min-width: 1024px) 360px, (min-width: 768px) 33vw, 50vw" />
@@ -97,6 +113,47 @@ export default function TmcPage() {
             ]}
           />
         </div>
+      </Section>
+
+      {/* Measures */}
+      <Section tone="mist" labelledBy="measures-title">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="measures-title" className="lg:col-span-6">
+            Four measures from every recording
+          </H2>
+          <Lead className="lg:col-span-6">Vehicles are detected and classified in the footage, and the detections are drawn on the video so anyone can check them.</Lead>
+        </div>
+        <dl className="mt-10 grid border-t border-l border-rule sm:grid-cols-2 lg:grid-cols-4">
+          {measures.map((m) => (
+            <div key={m.name} className="border-r border-b border-rule bg-white p-7">
+              <dt className="font-serif text-2xl leading-tight font-bold">{m.name}</dt>
+              <dd className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">{m.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      {/* Connecting */}
+      <Section tone="navy" labelledBy="connect-title">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="connect-title" className="lg:col-span-6">
+            What it takes to connect
+          </H2>
+          <Lead tone="navy" className="lg:col-span-6">
+            TMC works with the intersection and corridor cameras you already operate. This is what we need to get started.
+          </Lead>
+        </div>
+        <ol data-reveal="stagger" suppressHydrationWarning className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {connect.map((c, i) => (
+            <li key={c.title} style={{ ["--i" as string]: i }} className="border border-line bg-surface p-7">
+              <p aria-hidden className="font-mono text-[0.8125rem] text-orange">
+                0{i + 1}
+              </p>
+              <h3 className="mt-3 text-lg font-semibold text-white">{c.title}</h3>
+              <p className="mt-1.5 text-[0.9375rem] leading-[1.55] text-white/70">{c.text}</p>
+            </li>
+          ))}
+        </ol>
       </Section>
 
       {/* Who uses it */}

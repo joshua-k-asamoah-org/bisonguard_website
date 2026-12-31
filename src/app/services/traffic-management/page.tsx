@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
 import { Button, ClosingCta, H2, Lead, Section } from "@/components/site/ui";
+import { FaqJsonLd } from "@/components/faq";
+import { ServiceJsonLd } from "@/components/json-ld";
 import { getService } from "@/content/catalog";
+import { LoopVideo } from "@/components/site/loop-video";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 const s = getService("traffic-management");
 
 export const metadata: Metadata = {
-  title: "Traffic management solutions",
+  title: "Traffic management and camera monitoring",
   description:
-    "The Traffic Management Control System brings an agency's traffic cameras into one view, with a live camera wall, a camera map, automated counts and AI event detection.",
+    "Bring your traffic cameras into one view: a live camera wall, a camera map, automated counts and AI event detection for traffic management centers.",
   alternates: { canonical: s.href },
 };
 
@@ -37,7 +40,7 @@ const levels = [
 const controlRoom = [
   { title: "Live camera wall", text: "Every feed on one screen, with a featured view for the camera that needs attention most." },
   { title: "Interactive camera map", text: "See where each camera sits on the network and open any feed straight from the map." },
-  { title: "Status at a glance", text: "Each feed is labelled with its current state, such as free flow, congested, counting or monitoring." },
+  { title: "Status at a glance", text: "Each feed is labeled with its current state, such as free flow, congested, counting or monitoring." },
   { title: "AI tracking, day and night", text: "Vehicles are detected and tracked continuously, including on low-light night-time feeds." },
   { title: "Scheduled and incident recordings", text: "Record on a schedule for studies, or capture footage when an incident happens for later review." },
   { title: "Automated counts from live feeds", text: "Turn any camera into a counting station, with volumes and turning movements produced automatically." },
@@ -46,7 +49,7 @@ const controlRoom = [
 const events = [
   { title: "Congestion and queues", text: "Slowdowns and growing queues on corridors and approaches." },
   { title: "Stopped vehicles", text: "Vehicles stalled in a live lane or on the shoulder." },
-  { title: "Wrong-way movements", text: "Vehicles travelling against the flow or making prohibited turns." },
+  { title: "Wrong-way movements", text: "Vehicles traveling against the flow or making prohibited turns." },
   { title: "Crashes and near misses", text: "Collisions and close calls captured for review and safety analysis." },
   { title: "People on the roadway", text: "Pedestrians where they should not be, such as on a freeway." },
   { title: "Unusual patterns", text: "Traffic that departs from what is normal for that place and time." },
@@ -86,6 +89,8 @@ const eyebrow = "font-mono text-xs tracking-[0.22em] uppercase";
 export default function TrafficManagementPage() {
   return (
     <>
+      <ServiceJsonLd service={s} />
+      <FaqJsonLd items={faqs} />
       {/* HERO */}
       <PhotoHero
         photo={{ src: "/media/site/markings.webp", alt: "Fresh white lane markings on dark asphalt in daylight", position: "50% 50%" }}
@@ -119,16 +124,12 @@ export default function TrafficManagementPage() {
             </div>
           </div>
           <figure data-reveal="up" suppressHydrationWarning className="lg:col-span-6">
-            <video
+            <LoopVideo
               src="/media/services/traffic-management/camera-wall.mp4"
               poster="/media/services/traffic-management/camera-wall-poster.jpg"
-              autoPlay
-              muted
-              loop
-              playsInline
               width={1216}
               height={796}
-              aria-label="Live camera wall with six continuous traffic feeds, each labelled with its status such as flow, congested, count and AI live tracking"
+              label="Live camera wall with six continuous traffic feeds, each labeled with its status such as flow, congested, count and AI live tracking"
               className="block h-auto w-full border border-rule bg-white"
             />
             <figcaption className="mt-2.5 text-sm text-ink-3">

@@ -32,7 +32,7 @@ export default function TermsPage() {
         <h2>Product sign-in</h2>
         <p>
           The sign-in links on this site lead to our applications. Use of those applications is governed by the agreement between your
-          organisation and InfiniCity Labs.
+          organization and InfiniCity Labs.
         </p>
         <h2>Links to other sites</h2>
         <p>We link to papers, partners and social profiles we do not control. We are not responsible for their content.</p>

@@ -4,6 +4,7 @@ import { productFaqs } from "@/content/faqs";
 import Image from "next/image";
 import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink } from "@/components/site/ui";
 import { Bento, OffsetSplit, StickyStory } from "@/components/site/patterns";
+import { ProductJsonLd } from "@/components/json-ld";
 import { getPlatform } from "@/content/catalog";
 import { DeskAndPhone, Desktop, app, real } from "@/components/site/devices";
 import { PhotoHero } from "@/components/site/photo-hero";
@@ -11,7 +12,7 @@ import { PhotoHero } from "@/components/site/photo-hero";
 const p = getPlatform("adams");
 
 export const metadata: Metadata = {
-  title: "AdAMS, Advanced Asset and Infrastructure Management System",
+  title: "AdAMS road asset management software",
   description: "AdAMS brings pavement condition, asset inventories, field recordings and work orders together on one map for the roads you manage.",
   alternates: { canonical: p.href },
 };
@@ -40,6 +41,7 @@ const severity = [
 export default function AdamsPage() {
   return (
     <>
+      <ProductJsonLd product={p} />
       {/* HERO */}
       <PhotoHero
         photo={{ src: "/media/site/paving.webp", alt: "A paving machine laying fresh asphalt on a residential street, with the crew beside it", position: "50% 55%" }}
@@ -83,8 +85,8 @@ export default function AdamsPage() {
             },
             {
               title: "Review",
-              text: "Reviewers confirm what the models found in the annotation tool, as with the two signs on one post labelled R3-7 and R8-3, before they enter the inventory.",
-              media: <div className="w-full overflow-hidden border border-rule bg-white shadow-frame"><Image src="/images/real/adams-annotate-r3-7-r8-3.webp" alt="The AdAMS annotation tool with two signs labelled R3-7 and R8-3 by a reviewer" width={1285} height={727} sizes="(min-width: 1024px) 55vw, 100vw" className="block h-auto w-full" /></div>,
+              text: "Reviewers confirm what the models found in the annotation tool, as with the two signs on one post labeled R3-7 and R8-3, before they enter the inventory.",
+              media: <div className="w-full overflow-hidden border border-rule bg-white shadow-frame"><Image src="/images/real/adams-annotate-r3-7-r8-3.webp" alt="The AdAMS annotation tool with two signs labeled R3-7 and R8-3 by a reviewer" width={1285} height={727} sizes="(min-width: 1024px) 55vw, 100vw" className="block h-auto w-full" /></div>,
             },
             {
               title: "Act",
@@ -109,7 +111,7 @@ export default function AdamsPage() {
         <Bento
           className="mt-12"
           items={[
-            { src: "/media/products/adams/sign-detect.webp", alt: "A downtown street frame with a stop sign detected and labelled by the model", w: 1621, h: 560, span: "col-span-2 row-span-1 lg:col-span-4", title: "Found in the video" },
+            { src: "/media/products/adams/sign-detect.webp", alt: "A downtown street frame with a stop sign detected and labeled by the model", w: 1621, h: 560, span: "col-span-2 row-span-1 lg:col-span-4", title: "Found in the video" },
             { src: "/media/rec74-summary.webp", alt: "The sign detection summary for one recording, with a count for each sign class", w: 746, h: 1007, span: "col-span-1 row-span-2 lg:col-span-2", fit: "contain", pos: "50% 0%" },
             { src: "/media/sign-card-r7-1.webp", alt: "The record for one sign: MUTCD R7-1, track 23, its frame and its GPS position", w: 480, h: 374, span: "col-span-1 row-span-1 lg:col-span-2", fit: "contain" },
             { src: "/media/products/adams/hero-stop.webp", alt: "A downtown street from a survey vehicle, with a stop sign detected ahead", w: 1920, h: 1080, span: "col-span-2 row-span-1 lg:col-span-2", title: "Kept with its frame" },

@@ -27,7 +27,7 @@ const detail = [
   {
     you: ["Nothing. This step is ours."],
     we: ["Run detection on every frame", "Have a trained reviewer check each detection", "Correct or drop anything that cannot be confirmed"],
-    img: { src: "/images/real/adams-annotate-r3-7-r8-3.webp", w: 1285, h: 727, alt: "A reviewer labelling a sign as R3-7 and R8-3 in the AdAMS annotation tool" },
+    img: { src: "/images/real/adams-annotate-r3-7-r8-3.webp", w: 1285, h: 727, alt: "A reviewer labeling a sign as R3-7 and R8-3 in the AdAMS annotation tool" },
   },
   {
     you: ["Review the draft with us", "Tell us what your stakeholders need to see"],

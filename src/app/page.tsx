@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Hero from "@/components/home/hero";
 import { PlatformTabs } from "@/components/site/platform-tabs";
@@ -32,7 +33,7 @@ const faqs = [
   },
   {
     q: "Which standards do you follow?",
-    a: "Pavement distress is rated in line with ASTM D6433 to produce a Pavement Condition Index. Signs are coded to the MUTCD. Vehicles are classified with the FHWA 13-category scheme.",
+    a: "Pavement scores follow the rating index your agency already uses, such as the Pavement Condition Index. Signs are coded to the MUTCD. Vehicles are classified with the FHWA 13-category scheme.",
   },
   {
     q: "What do we receive at the end?",
@@ -55,7 +56,7 @@ const SHOW_FAQ = false;
 const clientPhotos: Record<string, { src: string; alt: string; position: string }> = {
   "state-dots": { src: "/hero/road-5.webp", alt: "A highway interchange with several levels of ramps, seen from the air", position: "50% 50%" },
   "local-agencies": { src: "/hero/road-3.webp", alt: "A downtown intersection with crosswalks, seen from directly above", position: "55% 50%" },
-  mpos: { src: "/hero/road-2.webp", alt: "A large signalised intersection with queues on every approach, seen from above", position: "50% 50%" },
+  mpos: { src: "/hero/road-2.webp", alt: "A large signalized intersection with queues on every approach, seen from above", position: "50% 50%" },
   "engineering-firms": { src: "/media/hero/roadway-survey.webp", alt: "A surveyor in a high-visibility vest setting up an instrument behind a survey vehicle", position: "78% 50%" },
 };
 
@@ -67,6 +68,8 @@ const reasons: { icon: ReasonIconName; title: string; text: string }[] = [
   { icon: "service", title: "Team collaboration", text: "Collaborate seamlessly with your team members on asset management tasks." },
   { icon: "standards", title: "Customizable workflows", text: "Tailor the platform to match your specific asset management processes." },
 ];
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   return (

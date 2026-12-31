@@ -6,6 +6,7 @@ import { TurningMovements } from "@/components/site/figures";
 import { BrowserFrame, ClosingCta, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
 import { HRail } from "@/components/site/patterns";
 import Image from "next/image";
+import { ProductJsonLd } from "@/components/json-ld";
 import { getPlatform } from "@/content/catalog";
 import { Desktop, app, real } from "@/components/site/devices";
 import { PhotoHero } from "@/components/site/photo-hero";
@@ -13,7 +14,7 @@ import { PhotoHero } from "@/components/site/photo-hero";
 const p = getPlatform("turnflow");
 
 export const metadata: Metadata = {
-  title: "Turnflow",
+  title: "Turnflow turning movement count software",
   description: "Turnflow counts turning movements from intersection video, keeps the evidence for every passage and produces an engineering report.",
   alternates: { canonical: p.href },
 };
@@ -61,7 +62,7 @@ const results = [
     src: "/media/services/traffic/dash-detection-classes.webp",
     width: 1509,
     height: 657,
-    alt: "Corridor video with detected vehicles boxed and labelled, beside a vehicle classification chart",
+    alt: "Corridor video with detected vehicles boxed and labeled, beside a vehicle classification chart",
   },
   {
     title: "Volume and speed",
@@ -76,6 +77,7 @@ const results = [
 export default function TurnflowPage() {
   return (
     <>
+      <ProductJsonLd product={p} />
       {/* HERO */}
       <PhotoHero
         photo={{ src: "/hero/road-3.webp", alt: "A downtown intersection with crosswalks and parked cars, seen from directly above", position: "50% 50%" }}
@@ -104,7 +106,7 @@ export default function TurnflowPage() {
             before={{ src: "/media/products/turnflow/camera9-source.webp", alt: "The raw frame from an intersection camera", label: "Camera" }}
             after={{
               src: "/media/products/turnflow/camera9-annotated.webp",
-              alt: "The same frame after Turnflow: each vehicle boxed and labelled, with the running movement counts",
+              alt: "The same frame after Turnflow: each vehicle boxed and labeled, with the running movement counts",
               label: "Counted",
             }}
           />

@@ -10,7 +10,7 @@ import { PhotoHero } from "@/components/site/photo-hero";
 export const metadata: Metadata = {
   title: "About us",
   description:
-    "InfiniCity Labs is a smart infrastructure company: automated data collection, AI-driven analysis and engineering consulting for transportation agencies and municipalities.",
+    "InfiniCity Labs is a smart infrastructure company. Meet the team behind our road data collection, AI analysis and engineering for transportation agencies.",
   alternates: { canonical: "/about" },
 };
 
@@ -91,7 +91,7 @@ export default function AboutPage() {
             <p className="font-serif text-[3rem] leading-none font-normal text-ink/15">01</p>
             <h3 className="mt-3 font-serif text-[1.75rem] font-normal">Accurate, verifiable data</h3>
             <p className="mt-3 leading-relaxed text-ink-2">
-              Every number we deliver can be traced to the frame or clip it came from. Ratings follow published standards such as ASTM D6433, signs carry their MUTCD code
+              Every number we deliver can be traced to the frame or clip it came from. Pavement scores follow the index each agency uses, signs carry their MUTCD code
               and a trained reviewer checks every detection.
             </p>
           </div>

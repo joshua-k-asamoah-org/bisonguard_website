@@ -32,7 +32,7 @@ export const services: Service[] = [
     group: "Roads and assets",
     line: "Pavement condition, roadway assets and field reporting, collected and rated",
     summary:
-      "Pavement condition surveys rated to ASTM D6433, roadway asset inventories with MUTCD sign codes, and smartphone collection with RoadLogger. Every result is checked by an engineer before it reaches you.",
+      "Pavement condition surveys scored on the index your agency uses, roadway asset inventories with MUTCD sign codes, and smartphone collection with RoadLogger. Every result is checked by an engineer before it reaches you.",
     overview:
       "We collect and process roadway data as often as your drives happen, not once a year. Capture is flexible: RoadLogger turns a smartphone into a survey tool, and our processing works with the camera setup that best fits each network and project. Computer vision then rates pavement surfaces and catalogs signs, markings and other roadside assets. The result is an up-to-date, objective picture of your roads, ready to guide maintenance planning and investment.",
     covers: ["Pavement condition surveys and PCI", "Asset extraction and sign inventories", "RoadLogger mobile data collection"],
@@ -126,7 +126,7 @@ export const platforms: Platform[] = [
     fullName: "Advanced Asset and Infrastructure Management System",
     line: "Pavement condition, asset inventories, recordings and work orders on one map",
     summary:
-      "A cloud platform for monitoring, analysing and managing a roadway network. Pavement condition, asset inventories, field recordings and work orders sit together on one map.",
+      "A cloud platform for monitoring, analyzing and managing a roadway network. Pavement condition, asset inventories, field recordings and work orders sit together on one map.",
     capabilities: [
       "Signs located and coded to MUTCD, with the frame each was found in",
       "Pavement distress and condition segments mapped across the network",

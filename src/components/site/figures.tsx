@@ -4,7 +4,7 @@
  */
 import { cn } from "@/lib/utils";
 
-/** Pavement Condition Index bands, as rated under ASTM D6433. */
+/** Pavement Condition Index bands. */
 export const pciBands = [
   { name: "Good", range: "86–100", from: 86, to: 100, color: "#1f7a3c" },
   { name: "Satisfactory", range: "71–85", from: 71, to: 85, color: "#76b043" },
@@ -31,7 +31,7 @@ export function PciScale({ className, dark = false }: { className?: string; dark
     <figure className={className}>
       <figcaption className={cn("flex items-baseline justify-between text-base font-medium", dark ? "text-white" : "text-ink")}>
         <span>Pavement Condition Index</span>
-        <span className={cn("font-normal", dark ? "text-white/60" : "text-ink-3")}>0 to 100, ASTM D6433</span>
+        <span className={cn("font-normal", dark ? "text-white/60" : "text-ink-3")}>0 to 100</span>
       </figcaption>
       <ol data-reveal="stagger" suppressHydrationWarning className={cn("mt-4 border-t", dark ? "border-white/15" : "border-rule")}>
         {pciBands.map((b, i) => (
@@ -108,8 +108,8 @@ export function TurningMovements({ className, dark = false }: { className?: stri
   );
   return (
     <figure className={className} data-reveal="draw" suppressHydrationWarning>
-      <svg viewBox="0 0 400 400" role="img" aria-labelledby="tm-title" className="h-auto w-full">
-        <title id="tm-title">
+      <svg viewBox="0 0 400 400" role="img" aria-labelledby="tm-figure" className="h-auto w-full">
+        <title id="tm-figure">
           A four-leg intersection with twelve movements: left, through and right for the northbound, southbound, eastbound and westbound approaches
         </title>
         <defs>
@@ -162,8 +162,8 @@ export function ConflictPoints({ className, dark = false }: { className?: string
   ];
   return (
     <figure className={className} data-reveal="draw" suppressHydrationWarning>
-      <svg viewBox="0 0 400 400" role="img" aria-labelledby="cp-title" className="h-auto w-full">
-        <title id="cp-title">Conflict points at a four-leg intersection: 16 crossing, 8 merging and 8 diverging</title>
+      <svg viewBox="0 0 400 400" role="img" aria-labelledby="cp-figure" className="h-auto w-full">
+        <title id="cp-figure">Conflict points at a four-leg intersection: 16 crossing, 8 merging and 8 diverging</title>
         <rect x="150" y="0" width="100" height="400" fill={road} />
         <rect x="0" y="150" width="400" height="100" fill={road} />
         <path d="M150 0 V150 H0 M250 0 V150 H400 M150 400 V250 H0 M250 400 V250 H400" stroke={edge} strokeWidth="1.5" fill="none" />

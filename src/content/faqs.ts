@@ -99,7 +99,7 @@ export const productFaqs: Record<string, Faq[]> = {
     },
     {
       q: "How is pavement condition graded?",
-      a: "Each defect is graded from Level 1 (minor) to Level 5 (critical), and every segment you drive gets a roughness (IRI) score, colour-coded from excellent to poor.",
+      a: "Each defect is graded from Level 1 (minor) to Level 5 (critical), and every segment you drive gets a roughness (IRI) score, color-coded from excellent to poor.",
     },
     {
       q: "How do we record a survey?",

@@ -7,8 +7,8 @@ import { platforms } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
 export const metadata: Metadata = {
-  title: "Products",
-  description: "AdAMS, TMC, RoadLogger and Turnflow: the software behind our services, available to agencies that want to run studies and manage their network in-house.",
+  title: "Road asset and traffic software",
+  description: "AdAMS, TMC, RoadLogger and Turnflow: road asset management, traffic monitoring, field reporting and turning count software for agencies.",
   alternates: { canonical: "/products" },
 };
 
@@ -23,7 +23,7 @@ const panelImg: Record<string, { src: string; alt: string }> = {
   adams: { src: "/images/app/adams-10-dashboard.webp", alt: "The AdAMS dashboard with project, work order, analysis and recording totals above a map of traffic signs" },
   tmc: { src: "/media/products/tmc/cam-shrewsbury.webp", alt: "A highway camera in TMC with a truck detected and classified" },
   roadlogger: { src: "/media/products/roadlogger/visit-1.webp", alt: "A crack reported from RoadLogger, photographed at the roadside" },
-  turnflow: { src: "/media/products/turnflow/camera9-annotated.webp", alt: "Turnflow output for an intersection camera, with every tracked vehicle boxed and labelled" },
+  turnflow: { src: "/media/products/turnflow/camera9-annotated.webp", alt: "Turnflow output for an intersection camera, with every tracked vehicle boxed and labeled" },
 };
 
 export default function ProductsPage() {
