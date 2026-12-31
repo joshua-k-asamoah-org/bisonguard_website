@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Arvo, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
@@ -7,10 +7,19 @@ import CookieConsent from "@/components/cookie-consent";
 import { site } from "@/content/site";
 import { RevealScript } from "@/components/site/reveal-script";
 
+// Fonts are stored in ./fonts so a build never depends on Google Fonts. Both use the SIL Open Font License.
 // Body, navigation, buttons and small headings.
-const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex", display: "swap" });
+const plex = localFont({ src: "./fonts/ibm-plex-sans-latin.woff2", weight: "400 600", variable: "--font-plex", display: "swap" });
 // Slab serif for large headings only.
-const arvo = Arvo({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-arvo", display: "swap" });
+const arvo = localFont({
+  src: [
+    { path: "./fonts/arvo-latin-400.woff2", weight: "400" },
+    { path: "./fonts/arvo-latin-700.woff2", weight: "700" },
+  ],
+  variable: "--font-arvo",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

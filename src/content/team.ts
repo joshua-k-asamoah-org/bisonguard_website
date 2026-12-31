@@ -10,23 +10,23 @@ export type Member = {
 
 export const team: Member[] = [
   {
+    id: "armstrong-aboah",
+    name: "Armstrong Aboah, PhD",
+    role: "Founder & President",
+    image: "/media/team/armstrong.webp",
+    bio: "Transportation engineer. Eight years building computer-vision and machine-reasoning systems for mobility analytics and traffic management.",
+    links: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/armstrong-aboah-ph-d-5ab809142/" },
+      { label: "Website", href: "https://aboaharmstrong.vercel.app/" },
+    ],
+  },
+  {
     id: "andrews-danyo",
     name: "Andrews Danyo",
     role: "Co-Founder & CEO",
     image: "/media/team/andrews.webp",
     bio: "Civil engineer and data scientist (KNUST; University of Hull). Directs strategy, product roadmaps and the engineering team.",
     links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/andrews-danyo-55608775/" }],
-  },
-  {
-    id: "armstrong-aboah",
-    name: "Armstrong Aboah, PhD",
-    role: "Co-Founder & President",
-    image: "/media/team/armstrong.webp",
-    bio: "Transportation engineer. Eight years building computer-vision and machine-reasoning systems for mobility analytics and traffic management.",
-    links: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/armstrong-aboah-ph-d-5ab809142/" },
-      { label: "Website", href: "https://aboah1994.github.io/" },
-    ],
   },
   {
     id: "kelvin-kwakye",
