@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/adams", destination: "/products/adams", permanent: true },
       { source: "/tmc", destination: "/products/tmc", permanent: true },
-      { source: "/team", destination: "/about", permanent: true },
+      { source: "/team", destination: "/about#team", permanent: true },
       { source: "/fms", destination: "/", permanent: true },
       { source: "/products/traffic-management", destination: "/products/tmc", permanent: true },
       // The products pages used to live under /platforms.

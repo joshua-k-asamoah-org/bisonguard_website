@@ -70,6 +70,7 @@ export const nav: NavItem[] = [
         {
           links: [
             { label: "About us", href: "/about", description: "Who we are, where we come from and how we work" },
+            { label: "Our team", href: "/about#team", description: "The engineers and researchers behind the work" },
             { label: "Our approach", href: "/approach", description: "The four steps of every engagement" },
             { label: "Who we serve", href: "/who-we-serve", description: "State DOTs, local agencies, MPOs and engineering firms" },
             { label: "Contact", href: "/contact", description: "Mon to Fri, 8:00 AM to 5:00 PM CT" },

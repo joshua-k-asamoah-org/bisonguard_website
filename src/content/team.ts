@@ -1,18 +1,14 @@
-/**
- * Team list. Empty for launch (agreed). Development seed data is loaded only
- * when NEXT_PUBLIC_TEAM_SEED=1 so the page can be designed with real content;
- * `npm run prelaunch` fails if that flag is set.
- */
+/** The team, shown on the About page. Members without a photo get their initials. */
 export type Member = {
   id: string;
   name: string;
   role: string;
   image?: string;
-  bio: string;
+  bio?: string;
   links?: { label: string; href: string }[];
 };
 
-const seed: Member[] = [
+export const team: Member[] = [
   {
     id: "andrews-danyo",
     name: "Andrews Danyo",
@@ -25,7 +21,7 @@ const seed: Member[] = [
     id: "armstrong-aboah",
     name: "Armstrong Aboah, PhD",
     role: "Co-Founder & President",
-    image: "/aboah.jpg",
+    image: "/media/team/armstrong.webp",
     bio: "Transportation engineer. Eight years building computer-vision and machine-reasoning systems for mobility analytics and traffic management.",
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/armstrong-aboah-ph-d-5ab809142/" },
@@ -38,7 +34,10 @@ const seed: Member[] = [
     role: "Chief Operating Officer",
     image: "/media/team/kelvin.webp",
     bio: "Industrial and systems engineer specialising in AI. Leads federally funded work on AI-driven safety training and driver behaviour.",
-    links: [{ label: "Website", href: "https://www.kelvinkwakye.com/" }],
+    links: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/kelvin-kwasi-kwakye-ph-d-94a98216b/" },
+      { label: "Website", href: "https://www.kelvinkwakye.com/" },
+    ],
   },
   {
     id: "blessing-agyei-kyem",
@@ -46,7 +45,10 @@ const seed: Member[] = [
     role: "Chief Technology Officer",
     image: "/media/team/blessing.webp",
     bio: "Leads the computer-vision and multimodal systems behind traffic monitoring and pavement assessment.",
-    links: [{ label: "Website", href: "https://blessing-agyei-kyem.github.io/" }],
+    links: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/blessing-agyei-kyem-b258121a8" },
+      { label: "Website", href: "https://blessing-agyei-kyem.github.io/" },
+    ],
   },
   {
     id: "joshua-asamoah",
@@ -54,6 +56,18 @@ const seed: Member[] = [
     role: "Chief Research Scientist",
     image: "/joshua.jpeg",
     bio: "Researches multi-camera tracking, spatio-temporal graph models and natural-language vehicle retrieval.",
+    links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/joshua-kofi-asamoah-1ba4091a2/" }],
+  },
+  {
+    id: "eugene-denteh",
+    name: "Eugene Denteh",
+    role: "Data Scientist",
+    image: "/media/team/eugene.webp",
+    bio: "Civil engineer (KNUST). Applies machine learning and computer vision to traffic video, travel behavior and the condition of pavements and structures.",
+    links: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/eugene-denteh-50aa0217a" },
+      { label: "Website", href: "https://eugenedenteh.github.io/" },
+    ],
   },
   {
     id: "christian-shardey",
@@ -62,5 +76,3 @@ const seed: Member[] = [
     bio: "Designs the architectures that connect our products to the systems agencies already run.",
   },
 ];
-
-export const team: Member[] = process.env.NEXT_PUBLIC_TEAM_SEED === "1" ? seed : [];

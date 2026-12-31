@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Fails while anything that must not reach production remains:
- * unverified figures, team seed data, pending pages, apps without URLs,
+ * unverified figures, pending pages, apps without URLs,
  * missing mail/analytics configuration. Run: npm run prelaunch
  */
 import { readFileSync, existsSync } from "node:fs";
@@ -34,7 +34,6 @@ if (existsSync(".env.production")) {
     if (m) env[m[1]] = m[2];
   }
 }
-if (env.NEXT_PUBLIC_TEAM_SEED === "1") problems.push("NEXT_PUBLIC_TEAM_SEED=1 — team seed data would ship");
 if (env.NEXT_PUBLIC_SHOW_DRAFT_MARKERS === "1") problems.push("NEXT_PUBLIC_SHOW_DRAFT_MARKERS=1 — draft markers would ship");
 if (env.CONTACT_TRANSPORT === "console") problems.push("CONTACT_TRANSPORT=console — the form would not send email");
 for (const k of ["EMAIL_SERVER_HOST", "EMAIL_SERVER_USER", "EMAIL_SERVER_PASSWORD", "NEXT_PUBLIC_GA_ID"]) {

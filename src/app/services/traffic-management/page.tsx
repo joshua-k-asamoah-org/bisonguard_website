@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Accordion } from "@/components/site/motion-bits";
-import Image from "next/image";
-import { ClosingCta, Deliverables, H2, Lead, Section, TextLink, Ticks } from "@/components/site/ui";
-import { ProgressTimeline } from "@/components/site/patterns";
+import { Button, ClosingCta, H2, Lead, Section } from "@/components/site/ui";
 import { getService } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
 
@@ -11,48 +9,79 @@ const s = getService("traffic-management");
 export const metadata: Metadata = {
   title: "Traffic management solutions",
   description:
-    "We set up and run the Traffic Management Control System on your camera network: live and recorded feeds, operations monitoring, automated counts and safety event review.",
+    "The Traffic Management Control System brings an agency's traffic cameras into one view, with a live camera wall, a camera map, automated counts and AI event detection.",
   alternates: { canonical: s.href },
 };
 
-const wall = [
-  { src: "/media/products/tmc/cam-shrewsbury.webp", w: 661, h: 326, alt: "A highway camera with a truck boxed by the detection model", span: "" },
-  { src: "/media/products/tmc/cam-141.webp", w: 434, h: 229, alt: "A highway camera at night with headlights approaching", span: "" },
-  { src: "/media/products/tmc/cam-lindbergh.webp", w: 360, h: 229, alt: "A highway camera at night with tail lights and headlights", span: "" },
-  { src: "/media/products/turnflow/camera9-source.webp", w: 1920, h: 1080, alt: "An intersection camera with all four approaches in view", span: "" },
-];
-
-const setup = [
+const levels = [
   {
-    title: "Connect your cameras",
-    text: "We add the intersection and corridor cameras you already operate. Each one appears on the camera map with its status, and in the live wall.",
-    img: { src: "/media/products/tmc/camera-map.webp", w: 1456, h: 345, alt: "The TMC camera map with connected cameras pinned across a metro area", title: "TMC · Camera map" },
+    n: "01",
+    title: "Control center oversight",
+    text: "A centralized dashboard gives operators one view of the network, so they can monitor conditions, make informed decisions and step in when something needs attention.",
+    tags: ["Centralized dashboard", "Real-time monitoring", "Decision support", "Operator intervention"],
   },
   {
-    title: "Record on a schedule or when something happens",
-    text: "Recordings run on the schedule your studies need, or start on demand when an operator sees an incident. Each one is stored by camera and time.",
-    img: { src: "/media/products/tmc/record-manager.webp", w: 1740, h: 865, alt: "The TMC recording manager with live camera previews and the list of recordings", title: "TMC · Recordings" },
+    n: "02",
+    title: "Real-time analysis",
+    text: "AI processes every live feed to detect patterns, spot congestion as it builds and identify potential risks the moment they appear, so operators are not left scanning screens one at a time.",
+    tags: ["AI algorithms", "Pattern detection", "Congestion prediction", "Risk assessment"],
   },
   {
-    title: "Analyse any recording",
-    text: "Run an analysis on a recording to get volume, speed, occupancy and density, with vehicles classified and the detections drawn on the video.",
-    img: { src: "/media/products/tmc/analyses.webp", w: 1719, h: 865, alt: "The TMC analyses list, with each analysis job, its camera and its status", title: "TMC · Analyses" },
+    n: "03",
+    title: "Reporting and optimization",
+    text: "Reports and performance metrics turn what the cameras see into evidence for traffic planning, infrastructure investment and long-term transportation strategy.",
+    tags: ["Performance metrics", "Traffic planning", "Infrastructure analysis", "Strategic insights"],
   },
 ];
 
-const measures = [
-  { name: "Volume", text: "Vehicles counted over any interval" },
-  { name: "Speed", text: "Speed profile across the camera's view" },
-  { name: "Occupancy", text: "How long each lane is occupied" },
-  { name: "Density", text: "How many vehicles share the roadway" },
+const controlRoom = [
+  { title: "Live camera wall", text: "Every feed on one screen, with a featured view for the camera that needs attention most." },
+  { title: "Interactive camera map", text: "See where each camera sits on the network and open any feed straight from the map." },
+  { title: "Status at a glance", text: "Each feed is labelled with its current state, such as free flow, congested, counting or monitoring." },
+  { title: "AI tracking, day and night", text: "Vehicles are detected and tracked continuously, including on low-light night-time feeds." },
+  { title: "Scheduled and incident recordings", text: "Record on a schedule for studies, or capture footage when an incident happens for later review." },
+  { title: "Automated counts from live feeds", text: "Turn any camera into a counting station, with volumes and turning movements produced automatically." },
+];
+
+const events = [
+  { title: "Congestion and queues", text: "Slowdowns and growing queues on corridors and approaches." },
+  { title: "Stopped vehicles", text: "Vehicles stalled in a live lane or on the shoulder." },
+  { title: "Wrong-way movements", text: "Vehicles travelling against the flow or making prohibited turns." },
+  { title: "Crashes and near misses", text: "Collisions and close calls captured for review and safety analysis." },
+  { title: "People on the roadway", text: "Pedestrians where they should not be, such as on a freeway." },
+  { title: "Unusual patterns", text: "Traffic that departs from what is normal for that place and time." },
+];
+
+const steps = [
+  { title: "Connect", text: "Bring existing cameras into the system, or add new ones where coverage is limited." },
+  { title: "Monitor", text: "Watch every feed on the camera wall and map, with live status on each one." },
+  { title: "Detect", text: "AI analyzes the video in real time and flags events as they happen." },
+  { title: "Respond", text: "Operators verify each event, record the footage and decide how to act." },
+  { title: "Improve", text: "Reports and trends feed planning, operations and investment decisions." },
+];
+
+const coverage = [
+  {
+    label: "Existing network",
+    title: "Get more from cameras already in place",
+    text: "Connect the traffic cameras your agency already operates and add AI monitoring, counting and event detection on top, without replacing field equipment.",
+  },
+  {
+    label: "New deployment",
+    title: "Fill the gaps in coverage",
+    text: "Where coverage is limited or missing, we deploy new cameras and bring them into the same view as the rest of your network.",
+  },
 ];
 
 const faqs = [
-  { q: "Which cameras can TMC use?", a: "The intersection and corridor cameras you already operate. We connect them with your IT team." },
-  { q: "Can we record only the periods we need?", a: "Yes. Recordings run on a schedule for studies, or on demand when an operator sees an incident." },
-  { q: "What does TMC measure?", a: "Volume, speed, occupancy and density from the footage, with vehicles classified." },
-  { q: "Can our own staff run it?", a: "Yes. We can run TMC for you or train your operations team to run it themselves." },
+  { q: "Do operators stay in control?", a: "Yes. The AI watches the feeds and flags events, and operators review each one and decide what to do." },
+  { q: "Do we need to replace our cameras?", a: "No. The system connects to existing camera networks, and new cameras are only needed where coverage is limited or missing." },
+  { q: "Does it work at night?", a: "Yes. AI tracking runs continuously on day and night-time feeds." },
+  { q: "Can recordings be scheduled?", a: "Yes. Set recordings for planned studies, or capture footage when an incident happens." },
+  { q: "How are reports delivered?", a: "Through the dashboard, with performance metrics, trends and summaries available to download and share." },
 ];
+
+const eyebrow = "font-mono text-xs tracking-[0.22em] uppercase";
 
 export default function TrafficManagementPage() {
   return (
@@ -64,115 +93,172 @@ export default function TrafficManagementPage() {
         sectionHref="/services"
         crumb="Traffic management"
         title="Traffic management solutions"
-        lead="We set up and run the Traffic Management Control System on your camera network: every feed in one place, recordings kept, and footage turned into counts and safety events."
-        cta={{ label: "See TMC in a demo", href: "/request-a-demo" }}
+        lead="A live camera wall, an interactive camera map and AI that watches every feed around the clock, with your operators in control of every decision."
+        cta={{ label: "Request a demo", href: "/request-a-demo" }}
       />
-
-      <section className="bg-navy py-16 text-white lg:py-20">
-        <div className="wrap">
-          <h2 className="t-h2 max-w-[22ch]">Every feed on one wall</h2>
-          <ul className="mt-10 grid grid-cols-2 gap-2 lg:grid-cols-4">
-            {wall.map((c) => (
-              <li key={c.src} className="relative aspect-video overflow-hidden bg-black">
-                <Image src={c.src} alt={c.alt} fill className="object-cover" sizes="(min-width: 1024px) 310px, 50vw" />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
       {/* /HERO */}
 
-      {/* Setup: a line fills as the three steps go by */}
-      <Section labelledBy="setup-title">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <H2 id="setup-title" className="lg:col-span-6">
-            How we set it up
-          </H2>
-          <Lead className="lg:col-span-6">Three steps, done with your operations team. After that we can keep running it for you or train your staff to run it themselves.</Lead>
-        </div>
-        <ProgressTimeline
-          className="mt-16"
-          items={setup.map((st) => ({
-            title: st.title,
-            body: st.text,
-            aside: (
-              <div className="overflow-hidden border border-rule bg-white shadow-frame">
-                <Image src={st.img.src} alt={st.img.alt} width={st.img.w} height={st.img.h} sizes="(min-width: 1024px) 55vw, 100vw" className="block h-auto w-full" />
-              </div>
-            ),
-          }))}
-        />
-      </Section>
-
-      {/* Measures: four words in large type, the result beside them */}
-      <section aria-labelledby="measures-title" className="bg-navy py-20 text-white lg:py-28">
-        <div className="wrap grid gap-14 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <h2 id="measures-title" className="text-lg font-medium text-white/75">
-              Four measures from every camera
-            </h2>
-            <dl className="mt-6">
-              {measures.map((m, i) => (
-                <div key={m.name} data-reveal="up" suppressHydrationWarning style={{ ["--d" as string]: `${i * 110}ms` }} className="group border-b border-white/15 py-5 first:border-t">
-                  <dt className="font-serif text-[2.5rem] leading-none font-normal transition-colors duration-300 group-hover:text-orange sm:text-[3.25rem]">{m.name}</dt>
-                  <dd className="mt-2 text-white/70">{m.text}</dd>
-                </div>
-              ))}
-            </dl>
+      {/* What the system is, and the live camera wall video */}
+      <Section labelledBy="intro-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-6">
+            <p className={`${eyebrow} text-orange-btn`}>Traffic management solutions</p>
+            <H2 id="intro-title" className="mt-4">
+              One view of every camera, intersection and incident
+            </H2>
+            <Lead className="mt-5">
+              Our Traffic Management Control System brings an agency&apos;s traffic cameras into one view, with a live camera wall and an interactive camera map for
+              monitoring network operations. AI watches every feed around the clock, turning live video into traffic counts, congestion status and safety alerts, while
+              operators stay in control of every decision.
+            </Lead>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button href="/request-a-demo">Request a demo</Button>
+              <Button href="#levels" kind="outline-dark">
+                Explore the solution
+              </Button>
+            </div>
           </div>
-          <div data-reveal="clip-x" suppressHydrationWarning className="lg:col-span-7">
-            <Image src={s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} sizes="(min-width: 1024px) 55vw, 100vw" className="block h-auto w-full border border-white/10" />
-          </div>
-        </div>
-      </section>
-
-      <Section tone="mist" labelledBy="ops-title">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div data-reveal="left" suppressHydrationWarning className="lg:col-span-6">
-            <H2 id="ops-title">What your operations team gets</H2>
-            <Ticks
-              className="mt-8"
-              items={[
-                "A live camera wall and a camera map, with the status of each camera",
-                "Recordings on a schedule for studies and on demand for incidents",
-                "Turning movement counts and traffic studies from recorded footage",
-                "Safety events flagged for review instead of found by chance",
-              ]}
+          <figure data-reveal="up" suppressHydrationWarning className="lg:col-span-6">
+            <video
+              src="/media/services/traffic-management/camera-wall.mp4"
+              poster="/media/services/traffic-management/camera-wall-poster.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              width={1216}
+              height={796}
+              aria-label="Live camera wall with six continuous traffic feeds, each labelled with its status such as flow, congested, count and AI live tracking"
+              className="block h-auto w-full border border-rule bg-white"
             />
-            <Deliverables className="mt-8">{s.deliverables}</Deliverables>
-          </div>
-          <div data-reveal="right" suppressHydrationWarning style={{ ["--d" as string]: "150ms" }} className="bg-white p-7 lg:col-span-5 lg:col-start-8 lg:p-9">
-            <h3 className="font-serif text-2xl font-normal">What we need from you</h3>
-            <ol className="mt-6 border-t border-ink/20">
-              {[
-                "A list of the cameras you want connected and where they are",
-                "Access to the feeds, agreed with your IT team",
-                "The studies and periods you want recorded",
-                "The people on your team who will use TMC day to day",
-              ].map((t, i) => (
-                <li key={t} className="flex gap-4 border-b border-rule py-4 text-ink-2">
-                  <span className="font-mono text-sm text-ink-3">{i + 1}</span>
-                  {t}
-                </li>
-              ))}
-            </ol>
-            <TextLink href="/services/traffic-data-collection" className="mt-6">
-              Need counts without a camera network?
-            </TextLink>
-          </div>
+            <figcaption className="mt-2.5 text-sm text-ink-3">
+              Live camera wall: continuous feeds, day and night, each showing its current status at a glance.
+            </figcaption>
+          </figure>
         </div>
       </Section>
 
+      {/* Three levels */}
+      <Section tone="mist" id="levels" labelledBy="levels-title">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="levels-title" className="lg:col-span-6">
+            From live video to better decisions
+          </H2>
+          <Lead className="lg:col-span-6">
+            The system works on three levels: what operators see right now, what the AI finds in the video, and what the data says about the network over time.
+          </Lead>
+        </div>
+        <div data-reveal="stagger" suppressHydrationWarning className="mt-10 grid gap-5 lg:grid-cols-3">
+          {levels.map((l, i) => (
+            <article key={l.n} style={{ ["--i" as string]: i }} className="lift flex flex-col border border-t-[3px] border-rule border-t-orange bg-white p-8">
+              <p className="font-mono text-[0.8125rem] text-orange-btn">{l.n}</p>
+              <h3 className="mt-4 font-serif text-2xl leading-tight font-bold">{l.title}</h3>
+              <p className="mt-3 leading-relaxed text-ink-2">{l.text}</p>
+              <ul className="mt-auto flex flex-wrap gap-2 pt-6">
+                {l.tags.map((t) => (
+                  <li key={t} className="border border-rule px-3 py-1.5 text-[0.8125rem] font-medium text-ink">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      {/* Control room */}
+      <Section labelledBy="room-title">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="room-title" className="lg:col-span-6">
+            Inside the control room
+          </H2>
+          <Lead className="lg:col-span-6">Everything an operator needs to watch the network and act on what they see, in one place.</Lead>
+        </div>
+        <div className="mt-10 grid border-t border-l border-rule sm:grid-cols-2 lg:grid-cols-3">
+          {controlRoom.map((c) => (
+            <div key={c.title} className="border-r border-b border-rule p-8">
+              <h3 className="font-serif text-xl leading-tight font-bold">{c.title}</h3>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">{c.text}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Event detection */}
+      <Section tone="navy" labelledBy="events-title">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
+            <p className={`${eyebrow} text-orange`}>AI event detection</p>
+            <H2 id="events-title" className="mt-4">
+              Know the moment something changes
+            </H2>
+          </div>
+          <Lead tone="navy" className="lg:col-span-6">
+            No operator can watch every screen at once. The AI keeps watch on all of them and flags events for review, so attention goes where it is needed.
+          </Lead>
+        </div>
+        <div data-reveal="stagger" suppressHydrationWarning className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {events.map((e, i) => (
+            <div key={e.title} style={{ ["--i" as string]: i }} className="border border-line bg-surface p-7">
+              <h3 className="text-lg font-semibold text-white">{e.title}</h3>
+              <p className="mt-1.5 text-[0.9375rem] leading-[1.55] text-white/70">{e.text}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Five steps */}
+      <Section labelledBy="steps-title">
+        <H2 id="steps-title">From camera to decision</H2>
+        <ol data-reveal="stagger" suppressHydrationWarning className="mt-10 grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-5">
+          {steps.map((st, i) => {
+            const last = i === steps.length - 1;
+            return (
+              <li key={st.title} style={{ ["--i" as string]: i }}>
+                <div aria-hidden className="flex items-center gap-2.5">
+                  <span className={`flex h-10 w-10 flex-none items-center justify-center rounded-full font-mono text-[0.8125rem] text-white ${last ? "bg-orange-btn" : "bg-navy"}`}>
+                    0{i + 1}
+                  </span>
+                  {!last && <span className="flex-auto border-t-2 border-dashed border-rule" />}
+                </div>
+                <h3 className="mt-3 font-serif text-xl font-bold">{st.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">{st.text}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </Section>
+
+      {/* Existing cameras or new ones */}
+      <Section tone="mist" labelledBy="coverage-title">
+        <H2 id="coverage-title" className="max-w-[28ch]">
+          Works with the cameras you have, or the ones you need
+        </H2>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {coverage.map((c) => (
+            <div key={c.label} className="border border-rule bg-white p-8 lg:p-9">
+              <p className={`${eyebrow} text-orange-btn`}>{c.label}</p>
+              <h3 className="mt-3 font-serif text-[1.375rem] leading-tight font-bold">{c.title}</h3>
+              <p className="mt-3 leading-relaxed text-ink-2">{c.text}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Questions */}
       <Section labelledBy="sfaq-title">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <H2 id="sfaq-title">Questions about traffic management</H2>
+            <H2 id="sfaq-title">Common questions</H2>
+            <p className="mt-4 leading-relaxed text-ink-2">
+              Built for traffic management centers, city and county traffic operations, and state and regional road agencies.
+            </p>
           </div>
           <Accordion items={faqs} className="lg:col-span-8" />
         </div>
       </Section>
 
-      <ClosingCta title="See your cameras in TMC" lead="Book a demo and we will walk through the live wall, recordings and analyses, and what it takes to connect your feeds." />
+      <ClosingCta title="See your network in one view" lead="Book a demo of the Traffic Management Control System with your own camera locations in mind." />
     </>
   );
 }
