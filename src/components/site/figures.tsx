@@ -140,62 +140,6 @@ export function TurningMovements({ className, dark = false }: { className?: stri
   );
 }
 
-/**
- * Conflict points at a four-leg intersection with two-way approaches:
- * 16 crossing, 8 merging and 8 diverging, 32 in all.
- */
-export function ConflictPoints({ className, dark = false }: { className?: string; dark?: boolean }) {
-  const road = dark ? "#2a2f3b" : "#e6e8ec";
-  const edge = dark ? "rgba(255,255,255,0.25)" : "#c9ced6";
-  const label = dark ? "#ffffff" : "#12151c";
-  // Crossing points: a 4 x 4 grid where the through and left paths cross inside the box.
-  const crossing: [number, number][] = [];
-  for (const x of [164, 188, 212, 236]) for (const y of [164, 188, 212, 236]) crossing.push([x, y]);
-  // Merging and diverging: two on each leg, at the mouth of the intersection.
-  const merging: [number, number][] = [
-    [178, 140], [222, 260], [140, 222], [260, 178],
-    [190, 128], [210, 272], [128, 210], [272, 190],
-  ];
-  const diverging: [number, number][] = [
-    [222, 140], [178, 260], [140, 178], [260, 222],
-    [234, 128], [166, 272], [128, 166], [272, 234],
-  ];
-  return (
-    <figure className={className} data-reveal="draw" suppressHydrationWarning>
-      <svg viewBox="0 0 400 400" role="img" aria-labelledby="cp-figure" className="h-auto w-full">
-        <title id="cp-figure">Conflict points at a four-leg intersection: 16 crossing, 8 merging and 8 diverging</title>
-        <rect x="150" y="0" width="100" height="400" fill={road} />
-        <rect x="0" y="150" width="400" height="100" fill={road} />
-        <path d="M150 0 V150 H0 M250 0 V150 H400 M150 400 V250 H0 M250 400 V250 H400" stroke={edge} strokeWidth="1.5" fill="none" />
-        <path d="M200 0 V120 M200 280 V400 M0 200 H120 M280 200 H400" stroke={edge} strokeWidth="1.5" strokeDasharray="8 8" fill="none" />
-        {crossing.map(([x, y], i) => (
-          <circle key={`c${i}`} className="pop" style={{ ["--i" as string]: i }} cx={x} cy={y} r="6" fill="#ff5f1f" />
-        ))}
-        {merging.map(([x, y], i) => (
-          <rect key={`m${i}`} className="pop" style={{ ["--i" as string]: 16 + i }} x={x - 5} y={y - 5} width="10" height="10" fill={label} />
-        ))}
-        {diverging.map(([x, y], i) => (
-          <path key={`d${i}`} className="pop" style={{ ["--i" as string]: 24 + i }} d={`M${x} ${y - 6} L${x + 6} ${y + 5} L${x - 6} ${y + 5} Z`} fill="none" stroke={label} strokeWidth="2" />
-        ))}
-      </svg>
-      <figcaption className={cn("mt-4 flex flex-wrap gap-x-6 gap-y-2 text-base", dark ? "text-white/75" : "text-ink-2")}>
-        <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="h-3 w-3 rounded-full bg-orange" />16 crossing
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <span aria-hidden className={cn("h-3 w-3", dark ? "bg-white" : "bg-ink")} />8 merging
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3">
-            <path d="M6 1 L11 11 L1 11 Z" fill="none" stroke={label} strokeWidth="1.6" />
-          </svg>
-          8 diverging
-        </span>
-      </figcaption>
-    </figure>
-  );
-}
-
 /* ───────────── FHWA vehicle classes, drawn to one scale ─────────────
    Side views facing right, in feet (1 unit = 1 ft), ground at y = 14.
    Each drawing has the axle count of its class. */

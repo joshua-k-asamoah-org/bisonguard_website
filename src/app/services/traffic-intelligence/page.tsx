@@ -1,51 +1,98 @@
 import type { Metadata } from "next";
-import { Accordion } from "@/components/site/motion-bits";
-import { ConflictPoints } from "@/components/site/figures";
 import Image from "next/image";
-import { ClosingCta, H2, Lead, Section } from "@/components/site/ui";
-import { StickyStory } from "@/components/site/patterns";
+import { Accordion } from "@/components/site/motion-bits";
+import { ConflictPointsFigure, CorridorFigure, LifeCycleFigure } from "@/components/site/intelligence-figures";
+import { Button, ClosingCta, H2, Lead, Section } from "@/components/site/ui";
 import { FaqJsonLd } from "@/components/faq";
 import { ServiceJsonLd } from "@/components/json-ld";
 import { getService } from "@/content/catalog";
 import { PhotoHero } from "@/components/site/photo-hero";
+import { cn } from "@/lib/utils";
 
 const s = getService("traffic-intelligence");
 
 export const metadata: Metadata = {
   title: "Traffic safety and maintenance analysis",
   description:
-    "Intersection safety audits with TTC and PET, signal retiming and coordination, maintenance prioritization and network performance reporting.",
+    "Intersection safety reviews, signal timing and coordination, maintenance prioritization and network performance reporting for transportation agencies.",
   alternates: { canonical: s.href },
 };
 
-const chapters = [
-  { id: "safety", n: "01", title: "Intersection safety audits" },
-  { id: "signals", n: "02", title: "Signal retiming and coordination" },
-  { id: "maintenance", n: "03", title: "Maintenance prioritization" },
-  { id: "reporting", n: "04", title: "Network performance reporting" },
+const inputs = [
+  { title: "Pavement condition", text: "Distress and condition scores", edge: "border-l-[#3a7a44]" },
+  { title: "Roadway assets", text: "Signs, markings and roadside inventory", edge: "border-l-[#2f5fd0]" },
+  { title: "Traffic", text: "Volumes, movements, speeds and delay", edge: "border-l-[#e5c24e]" },
+  { title: "Safety", text: "Near misses and crash history", edge: "border-l-[#c04a33]" },
 ];
 
-const sources = [
-  { kind: "Pavement", what: "PCI by segment, distress type and severity", from: "Pavement condition surveys, AdAMS" },
-  { kind: "Assets", what: "Sign and roadside asset inventory with condition", from: "Asset extraction, AdAMS" },
-  { kind: "Traffic", what: "Turning movements, classes, speed, delay and queues", from: "Traffic data collection, Turnflow, TMC" },
-  { kind: "Safety", what: "Conflicts measured in video, alongside your crash history", from: "Video analysis, your crash records" },
+const areas = [
+  {
+    label: "01 · Safety",
+    title: "Intersection safety reviews",
+    text: "Waiting for crashes to build up before acting is slow and reactive. We analyze intersection video for near misses and conflicts using surrogate safety measures such as time-to-collision and post-encroachment time, then combine them with crash history to find where risk is concentrated and which countermeasures will help most.",
+    tags: ["Conflict hotspot maps", "Crash pattern review", "Countermeasure recommendations", "Before-and-after evaluation"],
+    figure: <ConflictPointsFigure />,
+  },
+  {
+    label: "02 · Operations",
+    title: "Signal timing and coordination",
+    text: "Signal timing falls out of step as traffic patterns change. Using measured turning movement counts, we develop cycle lengths, splits and offsets that fit current demand, coordinate signals so traffic moves through a corridor in green bands, and measure delay, stops and travel time before and after the change.",
+    tags: ["Time-of-day timing plans", "Corridor progression", "Pedestrian timing review", "Before-and-after evaluation"],
+    figure: <CorridorFigure />,
+  },
+  {
+    label: "03 · Investment",
+    title: "Maintenance prioritization",
+    text: "Condition data shows where your roads are today; deterioration trends show where they are heading. We combine pavement and asset condition with traffic and risk to rank needs, time treatments before roads reach costly failure, and show how different budget levels change network condition over the years ahead.",
+    tags: ["Ranked project lists", "Treatment timing", "Budget scenarios", "Capital program support"],
+    figure: <LifeCycleFigure />,
+  },
+  {
+    label: "04 · Performance",
+    title: "Network performance reporting",
+    text: "Dashboards and reports track condition, safety and operations across the network over time, so progress is visible, the effect of every project can be measured, and funding requests are backed by evidence.",
+    tags: ["Performance dashboards", "Trend analysis", "Before-and-after studies", "Board-ready summaries"],
+    figure: (
+      <figure>
+        <Image
+          src="/media/services/traffic/dash-volume-speed.webp"
+          alt="Performance dashboard showing hourly traffic volume, speed over time, and speed, flow and lane utilization summaries"
+          width={1504}
+          height={921}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="block h-auto w-full border border-rule"
+        />
+        <figcaption className="mt-2.5 text-sm text-ink-3">Volume, speed, flow and lane use tracked in one dashboard.</figcaption>
+      </figure>
+    ),
+  },
 ];
 
-function Screen({ src, alt, w, h }: { src: string; alt: string; w: number; h: number }) {
-  return (
-    <div className="w-full overflow-hidden border border-rule bg-white shadow-frame">
-      <Image src={src} alt={alt} width={w} height={h} sizes="(min-width: 1024px) 55vw, 100vw" className="block h-auto w-full" />
-    </div>
-  );
-}
+const connected = ["Pavement condition surveys", "Roadway asset inventories", "Traffic counts and speeds", "Near-miss and conflict data", "Crash records", "Live camera feeds"];
+
+const steps = [
+  { title: "Define the question", text: "We agree on the decision the analysis must support, the network it covers and how success will be measured." },
+  { title: "Bring the data together", text: "New field data is combined with the records you already hold, checked and mapped to the same network." },
+  { title: "Analyze and prioritize", text: "We identify risks, needs and opportunities, then rank them by impact, urgency and cost." },
+  { title: "Report and track", text: "Findings arrive as reports and dashboards, and results are tracked as projects are delivered." },
+];
+
+const outputs = [
+  { title: "Technical reports", text: "Methods, findings and evidence documented for engineering review." },
+  { title: "Prioritized recommendations", text: "Ranked locations and actions, with the reasoning behind each." },
+  { title: "Interactive dashboards", text: "Results to explore, filter and share across your team." },
+  { title: "GIS layers", text: "Findings mapped for use in your own GIS and asset systems." },
+  { title: "Decision summaries", text: "Clear, visual briefings for councils, boards and funding partners." },
+];
 
 const faqs = [
-  { q: "What are TTC and PET?", a: "Surrogate safety measures. Time to collision is how long until two road users would collide if both kept their speed and path. Post-encroachment time is the gap between one road user leaving a conflict area and the next arriving in it." },
-  { q: "Do you use our crash records?", a: "Yes. Conflicts measured in video are read alongside your crash history before we recommend countermeasures." },
-  { q: "Do you evaluate a new timing plan after it goes in?", a: "Yes. Signal retiming includes a before-and-after evaluation of corridor performance." },
-  { q: "What does the deliverable look like?", a: "Technical reports, a prioritized list of recommendations and performance dashboards your stakeholders can use directly." },
+  { q: "Can you use data we already have?", a: "Yes. We combine new field data with your existing records, such as crash data, condition histories and asset inventories." },
+  { q: "Do we need years of crash data for a safety review?", a: "No. Crash history helps, but near-miss and conflict analysis from video shows where risk is building without waiting for crashes to happen." },
+  { q: "Can the analysis follow our local standards?", a: "Yes. Condition indices, design guidance and reporting formats are matched to the practice of each agency and market." },
+  { q: "How often can results be updated?", a: "As often as new data arrives. Repeat surveys and continuous camera data keep dashboards and priorities current." },
 ];
+
+const eyebrow = "font-mono text-xs tracking-[0.22em] uppercase";
 
 export default function TrafficIntelligencePage() {
   return (
@@ -60,109 +107,155 @@ export default function TrafficIntelligencePage() {
         crumb="Transportation intelligence"
         title="Transportation intelligence assessment and analysis"
         lead="Where the risk is, how the network is performing and where the next dollar should go."
-        cta={{ label: "Discuss a study", href: "/contact" }}
+        cta={{ label: "Discuss a project", href: "/contact" }}
       />
       {/* /HERO */}
 
-      {/* Four analyses: the picture changes as each one scrolls by */}
-      <Section labelledBy="work-title">
-        <H2 id="work-title">Four kinds of analysis</H2>
-        <StickyStory
-          className="mt-6"
-          steps={[
-            {
-              title: chapters[0].title,
-              text: (
-                <>
-                  <p>
-                    Crashes are rare, so waiting for them to pile up is a slow way to find a dangerous intersection. We measure near misses in video with surrogate
-                    safety measures, read them alongside your crash history and recommend countermeasures in order of priority.
-                  </p>
-                  <dl className="mt-6 space-y-4 text-[0.9375rem]">
-                    <div className="border-l-2 border-orange pl-4">
-                      <dt className="font-medium text-ink">TTC, time to collision</dt>
-                      <dd className="mt-1">How long until two road users would collide if both kept their speed and path.</dd>
-                    </div>
-                    <div className="border-l-2 border-orange pl-4">
-                      <dt className="font-medium text-ink">PET, post-encroachment time</dt>
-                      <dd className="mt-1">The gap between one road user leaving a conflict area and the next one arriving in it.</dd>
-                    </div>
-                  </dl>
-                </>
-              ),
-              media: (
-                <div className="w-full max-w-[26rem] bg-mist p-6">
-                  <ConflictPoints />
+      {/* What it is: four kinds of data in, prioritized decisions out */}
+      <Section labelledBy="intro-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-6">
+            <p className={`${eyebrow} text-orange-btn`}>Transportation intelligence</p>
+            <H2 id="intro-title" className="mt-4">
+              Turn transportation data into decisions
+            </H2>
+            <Lead className="mt-5">{s.overview}</Lead>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button href="/contact">Discuss a project</Button>
+              <Button href="#areas" kind="outline-dark">
+                See what we analyze
+              </Button>
+            </div>
+          </div>
+          <div data-reveal="up" suppressHydrationWarning className="grid gap-5 border border-rule bg-mist p-5 sm:grid-cols-[1fr_auto_minmax(0,11rem)] sm:items-center sm:p-8 lg:col-span-6">
+            <ul className="grid gap-2.5">
+              {inputs.map((d) => (
+                <li key={d.title} className={cn("border border-l-4 border-rule bg-white px-4 py-3.5", d.edge)}>
+                  <p className="text-[0.9375rem] font-semibold">{d.title}</p>
+                  <p className="text-[0.8125rem] text-ink-3">{d.text}</p>
+                </li>
+              ))}
+            </ul>
+            <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mx-auto h-10 w-10 rotate-90 text-orange-btn sm:rotate-0">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+            <div className="bg-navy px-5 py-6 text-white">
+              <p className="font-mono text-[0.6875rem] tracking-[0.12em] text-orange uppercase">Outcome</p>
+              <p className="mt-1.5 font-serif text-xl leading-tight font-bold">Prioritized decisions</p>
+              <p className="mt-2 text-[0.8125rem] leading-normal text-white/75">Where to act, what to do and what it will achieve</p>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* Four analyses, text and figure trading sides */}
+      <Section tone="mist" id="areas" labelledBy="areas-title">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="areas-title" className="lg:col-span-6">
+            Four ways we analyze your network
+          </H2>
+          <Lead className="lg:col-span-6">
+            Each analysis can stand alone or draw on the others, so a safety finding can shape a timing plan and a condition trend can shape a capital program.
+          </Lead>
+        </div>
+        {areas.map((a, i) => (
+          <article key={a.title} className="mt-12 grid gap-10 border-t border-ink/15 pt-12 lg:mt-16 lg:grid-cols-2 lg:items-center lg:gap-16 lg:pt-16">
+            <div className={cn(i % 2 === 1 && "lg:order-2")}>
+              <p className="font-mono text-[0.8125rem] tracking-[0.12em] text-orange-btn-hover uppercase">{a.label}</p>
+              <h3 className="mt-4 font-serif text-[1.75rem] leading-[1.15] font-bold lg:text-[2.125rem]">{a.title}</h3>
+              <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">{a.text}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {a.tags.map((t) => (
+                  <li key={t} className="border border-rule bg-white px-3 py-1.5 text-[0.8125rem] font-medium text-ink">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div data-reveal="up" suppressHydrationWarning className="min-w-0">
+              {a.figure}
+            </div>
+          </article>
+        ))}
+      </Section>
+
+      {/* One connected picture */}
+      <Section tone="navy" labelledBy="picture-title">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-6">
+            <p className={`${eyebrow} text-orange`}>One connected picture</p>
+            <H2 id="picture-title" className="mt-4">
+              Optimize your transportation data into network intelligence
+            </H2>
+            <Lead tone="navy" className="mt-5">
+              Condition, inventory, traffic and safety data are often collected by different teams at different times. We bring them into one analysis, alongside the
+              records your agency already keeps, so decisions reflect the whole network.
+            </Lead>
+          </div>
+          <ul data-reveal="stagger" suppressHydrationWarning className="flex flex-wrap gap-2.5 lg:col-span-6">
+            {connected.map((c, i) => (
+              <li key={c} style={{ ["--i" as string]: i }} className="border border-line bg-surface px-4 py-3 text-[0.9375rem] font-medium text-white">
+                {c}
+              </li>
+            ))}
+            <li style={{ ["--i" as string]: connected.length }} className="border border-orange-btn bg-orange-btn px-4 py-3 text-[0.9375rem] font-medium text-white">
+              Your existing agency data
+            </li>
+          </ul>
+        </div>
+      </Section>
+
+      {/* Four steps */}
+      <Section labelledBy="steps-title">
+        <H2 id="steps-title">How an assessment comes together</H2>
+        <ol data-reveal="stagger" suppressHydrationWarning className="mt-10 grid gap-x-7 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((st, i) => {
+            const last = i === steps.length - 1;
+            return (
+              <li key={st.title} style={{ ["--i" as string]: i }}>
+                <div aria-hidden className="flex items-center gap-2.5">
+                  <span className={cn("flex h-10 w-10 flex-none items-center justify-center rounded-full font-mono text-[0.8125rem] text-white", last ? "bg-orange-btn" : "bg-navy")}>
+                    0{i + 1}
+                  </span>
+                  {!last && <span className="flex-auto border-t-2 border-dashed border-rule" />}
                 </div>
-              ),
-            },
-            {
-              title: chapters[1].title,
-              text: "Timing plans drift out of step with traffic as a corridor changes. We build time-of-day plans and arterial coordination from current turning movement counts, then measure the corridor again after the change so you can see what it did.",
-              media: <Screen src="/media/products/turnflow/results.webp" alt="Turnflow count results for a camera: vehicles counted, movement passages and the run details" w={1380} h={868} />,
-            },
-            {
-              title: chapters[2].title,
-              text: "Pavement and asset needs ranked by condition, risk and budget. The result is a list your team can defend in a maintenance plan or a capital improvement program, with every segment traceable to the survey that rated it.",
-              media: <Screen src="/media/products/adams/iri-map.webp" alt="An AdAMS map of surveyed roads coloured by condition, with the condition filter open" w={1719} h={864} />,
-            },
-            {
-              title: chapters[3].title,
-              text: "Dashboards and reports that track condition, safety and operations across your network over time. Each survey and study adds to the same record, so the trend is visible to council, leadership and funders without anyone rebuilding a spreadsheet.",
-              media: <Screen src="/media/products/tmc/dashboard.webp" alt="The TMC operations dashboard: camera, recording and analysis totals above a map of connected cameras" w={1500} h={560} />,
-            },
-          ]}
-        />
+                <h3 className="mt-3 font-serif text-xl font-bold">{st.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">{st.text}</p>
+              </li>
+            );
+          })}
+        </ol>
       </Section>
 
-      {/* Sources: four inputs slide in toward the study */}
-      <Section tone="mist" labelledBy="sources-title">
-        <div className="max-w-[44rem]">
-          <H2 id="sources-title">What goes into the analysis</H2>
-          <Lead className="mt-5">Most studies draw on more than one of these. Where you already hold the data, we start from yours.</Lead>
+      {/* What you receive */}
+      <Section tone="mist" labelledBy="outputs-title">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <H2 id="outputs-title" className="lg:col-span-6">
+            What you receive
+          </H2>
+          <Lead className="lg:col-span-6">Outputs built for the people who make and approve transportation decisions, from engineers to elected officials.</Lead>
         </div>
-        <div className="mt-14 grid gap-4 lg:grid-cols-[1fr_minmax(14rem,18rem)_1fr] lg:items-center">
-          <div className="grid gap-4">
-            {sources.slice(0, 2).map((r, i) => (
-              <div key={r.kind} data-reveal="left" suppressHydrationWarning style={{ ["--d" as string]: `${i * 120}ms` }} className="lift border border-rule bg-white p-6">
-                <p className="font-serif text-xl font-bold">{r.kind}</p>
-                <p className="mt-2 text-ink-2">{r.what}</p>
-                <p className="mt-3 text-[0.9375rem] text-ink-2">
-                  <span className="font-medium text-ink">From: </span>
-                  {r.from}
-                </p>
-              </div>
-            ))}
-          </div>
-          <div data-reveal="scale" suppressHydrationWarning style={{ ["--d" as string]: "300ms" }} className="flex aspect-square flex-col items-center justify-center bg-navy p-6 text-center text-white">
-            <p className="font-serif text-[1.75rem] leading-tight font-normal">Your study</p>
-            <p className="mt-3 text-[0.9375rem] leading-snug text-white/75">Technical reports, prioritized recommendations and performance dashboards</p>
-          </div>
-          <div className="grid gap-4">
-            {sources.slice(2).map((r, i) => (
-              <div key={r.kind} data-reveal="right" suppressHydrationWarning style={{ ["--d" as string]: `${i * 120}ms` }} className="lift border border-rule bg-white p-6">
-                <p className="font-serif text-xl font-bold">{r.kind}</p>
-                <p className="mt-2 text-ink-2">{r.what}</p>
-                <p className="mt-3 text-[0.9375rem] text-ink-2">
-                  <span className="font-medium text-ink">From: </span>
-                  {r.from}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <ul data-reveal="stagger" suppressHydrationWarning className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {outputs.map((o, i) => (
+            <li key={o.title} style={{ ["--i" as string]: i }} className="border border-t-[3px] border-rule border-t-orange bg-white p-6">
+              <h3 className="text-lg leading-snug font-semibold">{o.title}</h3>
+              <p className="mt-2 text-[0.9375rem] leading-[1.55] text-ink-2">{o.text}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
+      {/* Questions */}
       <Section labelledBy="sfaq-title">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <H2 id="sfaq-title">Questions about our analysis</H2>
+            <H2 id="sfaq-title">Common questions</H2>
           </div>
           <Accordion items={faqs} className="lg:col-span-8" />
         </div>
       </Section>
 
-      <ClosingCta title="Have a question about your network?" lead="Tell us what you need to decide and the data you already hold. We will suggest the study that answers it." />
+      <ClosingCta title="Make your next decision with the full picture" lead="Tell us the question you need answered, and we will show you what the data can do." />
     </>
   );
 }
